@@ -1,4 +1,4 @@
-#include "item.h"
+﻿#include "item.h"
 #include "res_mgr.h"
 
 Item::Item(Vector2 p) {
@@ -79,7 +79,7 @@ void Item::init() {
 	block_box->set_layer_dst(CollisionLayer::Item);
 	block_box->set_enabled(is_block);
 
-	// �༭ģʽ
+	// 编辑模式
     if (animation && block_box_size == Vector2(0,0)) {
         Vector2 size = animation->get_size();
         block_box_size = size;

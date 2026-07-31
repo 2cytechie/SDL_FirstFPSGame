@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "singleton.h"
 #include "player.h"
@@ -17,7 +17,7 @@ public:
 
 	Player* get_player();
 
-	// ±à¼­Æ÷Ä£Ê½
+	// ç¼–è¾‘å™¨æ¨¡å¼
 	void add_enemy(Enemy* enemy) {
 		enemy_list.push_back(enemy);
 	}
@@ -58,7 +58,7 @@ private:
 	Timer timer_show_name;
 	bool show_level_name = true;
 	Animation* background = nullptr;
-	Text* level_name = nullptr;					// ¹Ø¿¨Ãû×Ö
-	Level* current_level = nullptr;				// µ±Ç°¹Ø¿¨
+	Text* level_name = nullptr;					// å…³å¡åå­—
+	Level* current_level = nullptr;				// å½“å‰å…³å¡
 
 };

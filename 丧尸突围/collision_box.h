@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "vector2.h"
 #include "collision_layer.h"
@@ -11,10 +11,10 @@ class CollisionBox {
 	friend class CollisionMgr;
 
 private:
-	Vector2 size;				// ³ß´ç
-	Vector2 pos;				// ÖĞĞÄµãÎ»ÖÃ
-	int damage = 0;				// ÉËº¦
-	bool enabled = true;		// ÊÇ·ñ²ÎÓëÅö×²¼ì²â
+	Vector2 size;				// å°ºå¯¸
+	Vector2 pos;				// ä¸­å¿ƒç‚¹ä½ç½®
+	int damage = 0;				// ä¼¤å®³
+	bool enabled = true;		// æ˜¯å¦å‚ä¸ç¢°æ’æ£€æµ‹
 	std::function<void(const CollisionBox* box)> on_collide;
 	CollisionLayer layer_src = CollisionLayer::None;
 	CollisionLayer layer_dst = CollisionLayer::None;

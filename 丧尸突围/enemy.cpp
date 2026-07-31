@@ -1,4 +1,4 @@
-#include "enemy.h"
+ï»¿#include "enemy.h"
 #include "res_mgr.h"
 #include "enemy_state_node.h"
 
@@ -172,7 +172,7 @@ void Enemy::on_render(Camera& camera) {
 	Character::on_render(camera);
 	
 	if (is_render_hp) {
-		// »æÖÆÑªÌõ
+		// ç»˜åˆ¶è¡€æ¡
 		SDL_Color color_rect = { 200,0,0,255 };
 		SDL_Color color_hp = { 255,0,0,255 };
 
@@ -199,17 +199,17 @@ void Enemy::switch_state(const std::string& id) {
 }
 
 void Enemy::on_hurt() {
-	// ÊÇ·ñ»æÖÆÑªÌõ
+	// æ˜¯å¦ç»˜åˆ¶è¡€æ¡
 	is_render_hp = true;
 	if (is_invulnerable) return;
 
-	// ×ª»»ÊÜ»÷¶¯»­
+	// è½¬æ¢å—å‡»åŠ¨ç”»
 	is_attacking = false;
 	is_attack_cd_comp = true;
 	if (hp > 0) {
 		state_machine.switch_state("TakeHit");
 	}
-	// ÊÜ»÷ÒôÐ§
+	// å—å‡»éŸ³æ•ˆ
 	Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
 }
 

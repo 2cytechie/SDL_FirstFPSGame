@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 #include <fstream>
@@ -63,7 +63,7 @@ public:
                 }
 
                 Enemy* enemy = new Enemy(enemy_piece);
-                // ±à¼­Ä£Ê½ÏÂ²»ÉèÖÃÖØÁ¦
+                // ç¼–è¾‘æ¨¡å¼ä¸‹ä¸è®¾ç½®é‡åŠ›
                 //enemy->set_gravity_enabled(false);
 
                 enemy_list.push_back(enemy);

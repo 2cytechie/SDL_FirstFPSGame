@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 
@@ -18,12 +18,12 @@ public:
 	void update();
 
 private:
-	Vector2 window_size = { 1280,720 };		// ´°¿Ú´óĞ¡
+	Vector2 window_size = { 1280,720 };		// çª—å£å¤§å°
 
 	int select_player = 0;
-	std::vector<Text> instructions;				// ËµÃ÷
-	Text player_name;							// Íæ¼ÒÃû×Ö
-	Animation* attack_animation = nullptr;		// ¹¥»÷¶¯»­
+	std::vector<Text> instructions;				// è¯´æ˜
+	Text player_name;							// ç©å®¶åå­—
+	Animation* attack_animation = nullptr;		// æ”»å‡»åŠ¨ç”»
 
 	TTF_Font* font_max = nullptr;
 	TTF_Font* font = nullptr;

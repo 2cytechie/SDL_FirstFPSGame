@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "scene.h"
 #include "collision_box.h"
 #include "enemy.h"
@@ -18,13 +18,13 @@ public:
 private:
 	const int EDIT_LEVEL = 2;
 
-	Vector2 mouse_pos;					// Êó±êÏà¶Ô´°¿ÚÎ»ÖÃ
-	Vector2 window_pos;					// ´°¿ÚÎ»ÖÃ
+	Vector2 mouse_pos;					// é¼ æ ‡ç›¸å¯¹çª—å£ä½ç½®
+	Vector2 window_pos;					// çª—å£ä½ç½®
 
-	bool is_left_button_down = false;	// Êó±ê×ó¼üÊÇ·ñ°´ÏÂ
-	bool is_right_button_down = false;	// Êó±êÓÒ¼üÊÇ·ñ°´ÏÂ
-	Enemy* selected_enemy = nullptr;	// Ñ¡ÖĞµÄµĞÈË
-	Item* selected_item = nullptr;		// Ñ¡ÖĞµÄÎïÆ·
+	bool is_left_button_down = false;	// é¼ æ ‡å·¦é”®æ˜¯å¦æŒ‰ä¸‹
+	bool is_right_button_down = false;	// é¼ æ ‡å³é”®æ˜¯å¦æŒ‰ä¸‹
+	Enemy* selected_enemy = nullptr;	// é€‰ä¸­çš„æ•Œäºº
+	Item* selected_item = nullptr;		// é€‰ä¸­çš„ç‰©å“
 
 	bool mouse_in_box(CollisionBox* box);
 

@@ -1,4 +1,4 @@
-#define SDL_MAIN_HANDLED
+ï»¿#define SDL_MAIN_HANDLED
 
 #include <SDL.h>
 #include <SDL_ttf.h>
@@ -39,7 +39,7 @@ int main(int argc, char** argv)
 {
     using namespace std::chrono;
 
-    // ³õÊ¼»¯
+    // åˆå§‹åŒ–
     SDL_Init(SDL_INIT_EVERYTHING);
     IMG_Init(IMG_INIT_JPG | IMG_INIT_PNG);
     Mix_Init(MIX_INIT_MP3);
@@ -47,16 +47,16 @@ int main(int argc, char** argv)
 
     Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
 
-    SDL_Window* window = SDL_CreateWindow(u8"¡¶É¥Ê¬Í»Î§¡·",
+    SDL_Window* window = SDL_CreateWindow(u8"ã€Šä¸§å°¸çªå›´ã€‹",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         1280, 720, SDL_WINDOW_SHOWN);
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
-    // ½ûÓÃÊäÈë·¨
+    // ç¦ç”¨è¾“å…¥æ³•
     SDL_StopTextInput();
 
-    // ¼ÓÔØÊı¾İ
+    // åŠ è½½æ•°æ®
     ResMgr::instance()->load(renderer);
     scene_init();
     
@@ -64,7 +64,7 @@ int main(int argc, char** argv)
     SDL_Event event;
     bool is_quit = false;
 
-    // ²¥·Å±³¾°ÒôÀÖ
+    // æ’­æ”¾èƒŒæ™¯éŸ³ä¹
     Mix_PlayChannel(0, ResMgr::instance()->find_audio("bgm"), -1);
 
     const nanoseconds frame_duration(100000000 / 144);
@@ -84,11 +84,11 @@ int main(int argc, char** argv)
         steady_clock::time_point frame_start = steady_clock::now();
         duration<float> delta = duration<float>(frame_start - last_tick);
           
-        // ¸üĞÂÓÎÏ·Êı¾İ
+        // æ›´æ–°æ¸¸æˆæ•°æ®
         SceneMgr::instance()->on_update(delta.count());
         camera->on_update(delta.count());
 
-        // Çå³ıÉÏÒ»´ÎÊı¾İ²¢äÖÈ¾
+        // æ¸…é™¤ä¸Šä¸€æ¬¡æ•°æ®å¹¶æ¸²æŸ“
         SDL_RenderClear(renderer);
         SceneMgr::instance()->on_render(*camera);
         SDL_RenderPresent(renderer);
@@ -99,7 +99,7 @@ int main(int argc, char** argv)
             std::this_thread::sleep_for(sleep_duration);
     }
 
-    // ÊÍ·Å×ÊÔ´
+    // é‡Šæ”¾èµ„æº
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 

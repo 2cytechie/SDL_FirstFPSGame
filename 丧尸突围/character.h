@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "vector2.h"
 #include "animation.h"
@@ -116,26 +116,26 @@ public:
 
 
 protected:
-	const float GRAVITY = 980 * 2;									// ÖØÁ¦´óĞ¡
+	const float GRAVITY = 980 * 2;									// é‡åŠ›å¤§å°
 
 protected:
-	std::string name;												// ½ÇÉ«Ãû×Ö
-	int hp = 0;														// ½ÇÉ«ÉúÃüÖµ
-	int max_hp = 0;													// ½ÇÉ«×î´óÉúÃüÖµ
-	int attack = 0;													// ½ÇÉ«¹¥»÷Á¦
-	Vector2 pos;													// ½ÇÉ«½Åµ×Î»ÖÃ
-	Vector2 velocity;												// ½ÇÉ«ËÙ¶È
-	bool on_floor = false;											// ½ÇÉ«ÊÇ·ñÔÚµØ°åÉÏ
-	bool is_facing_right = true;									// ½ÇÉ«ÊÇ·ñÃæ³¯ÓÒ
-	bool enable_gravity = true;										// ÆôÓÃÖØÁ¦Ä£Äâ
-	bool is_invulnerable = false;									// ½ÇÉ«ÊÇ·ñ½øÈëÎŞµĞ×´Ì¬
-	Timer timer_invulnerable_status;								// ÎŞµĞ×´Ì¬¶¨Ê±Æ÷
-	CollisionBox* block_box = nullptr;								// ×èµ²Åö×²Ïä
-	CollisionBox* hit_box = nullptr;								// ¹¥»÷Åö×²Ïä
-	CollisionBox* hurt_box = nullptr;								// ÊÜ»÷Åö×²Ïä
-	Animation* current_animation = nullptr;							// µ±Ç°½ÇÉ«¶¯»­
-	std::unordered_map<std::string, Animation*> animation_pool;		// ¶¯»­³Ø
-	float animation_magnification = 1;								// ¶¯»­·Å´ó±¶Êı
-	float animation_frame_delta = 0.15;								// ¶¯»­Ö¡Ê±¼ä
+	std::string name;												// è§’è‰²åå­—
+	int hp = 0;														// è§’è‰²ç”Ÿå‘½å€¼
+	int max_hp = 0;													// è§’è‰²æœ€å¤§ç”Ÿå‘½å€¼
+	int attack = 0;													// è§’è‰²æ”»å‡»åŠ›
+	Vector2 pos;													// è§’è‰²è„šåº•ä½ç½®
+	Vector2 velocity;												// è§’è‰²é€Ÿåº¦
+	bool on_floor = false;											// è§’è‰²æ˜¯å¦åœ¨åœ°æ¿ä¸Š
+	bool is_facing_right = true;									// è§’è‰²æ˜¯å¦é¢æœå³
+	bool enable_gravity = true;										// å¯ç”¨é‡åŠ›æ¨¡æ‹Ÿ
+	bool is_invulnerable = false;									// è§’è‰²æ˜¯å¦è¿›å…¥æ— æ•ŒçŠ¶æ€
+	Timer timer_invulnerable_status;								// æ— æ•ŒçŠ¶æ€å®šæ—¶å™¨
+	CollisionBox* block_box = nullptr;								// é˜»æŒ¡ç¢°æ’ç®±
+	CollisionBox* hit_box = nullptr;								// æ”»å‡»ç¢°æ’ç®±
+	CollisionBox* hurt_box = nullptr;								// å—å‡»ç¢°æ’ç®±
+	Animation* current_animation = nullptr;							// å½“å‰è§’è‰²åŠ¨ç”»
+	std::unordered_map<std::string, Animation*> animation_pool;		// åŠ¨ç”»æ± 
+	float animation_magnification = 1;								// åŠ¨ç”»æ”¾å¤§å€æ•°
+	float animation_frame_delta = 0.15;								// åŠ¨ç”»å¸§æ—¶é—´
 
 };

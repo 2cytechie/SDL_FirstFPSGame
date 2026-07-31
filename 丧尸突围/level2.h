@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "level.h"
 
 class Level2 : public Level {
 	void load() override {
-		level_name = u8"ÓàÓ°½¥ÍØ";
+		level_name = u8"ä½™å½±æ¸æ‹“";
 		level_config_path = "resources\\level\\level2.json";
 
 		Level::load();
@@ -11,7 +11,7 @@ class Level2 : public Level {
 
 
 	void death_buff() override {
-		// Ôö¼Ó¹¥»÷Á¦
+		// å¢åŠ æ”»å‡»åŠ›
 		if (DEBUG) {
 			SDL_Log("Enemy plus attack");
 		}

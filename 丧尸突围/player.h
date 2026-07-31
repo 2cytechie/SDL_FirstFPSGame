@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "res_mgr.h"
 #include "character.h"
 
@@ -12,7 +12,7 @@ public:
 	void init();
 
 	int get_move_axis()const {
-		// 1¡¢ÏòÓÒÒÆ¶¯  -1¡¢Ïò×óÒÆ¶¯   0¡¢¾²Ö¹
+		// 1ã€å‘å³ç§»åŠ¨  -1ã€å‘å·¦ç§»åŠ¨   0ã€é™æ­¢
 		return is_right_key_down - is_left_key_down;
 	}
 
@@ -74,22 +74,22 @@ public:
 	void hp_returning(int return_hp);
 
 private:
-	StateMachine<Player> state_machine;			// Íæ¼ÒÂß¼­×´Ì¬»ú
+	StateMachine<Player> state_machine;			// ç©å®¶é€»è¾‘çŠ¶æ€æœº
 
-	int jump_count = 0;							// ÌøÔ¾´ÎÊı
-	int max_jump_count = 2;						// ×î´óÌøÔ¾´ÎÊı
+	int jump_count = 0;							// è·³è·ƒæ¬¡æ•°
+	int max_jump_count = 2;						// æœ€å¤§è·³è·ƒæ¬¡æ•°
 
 	Timer timer_dash_cd;
 	bool is_dashing = false;
-	bool is_dash_cd_comp = true;				// ÉÁ±ÜÀäÈ´ÊÇ·ñ½áÊø
+	bool is_dash_cd_comp = true;				// é—ªé¿å†·å´æ˜¯å¦ç»“æŸ
 
 	Timer timer_attack_cd;
 	bool is_attacking = false;
-	bool is_attack_cd_comp = true;				// ¹¥»÷ÀäÈ´ÊÇ·ñ½áÊø
+	bool is_attack_cd_comp = true;				// æ”»å‡»å†·å´æ˜¯å¦ç»“æŸ
 
-	TTF_Font* font = nullptr;					// ×ÖÌå
-	Text text_hp;								// ÑªÁ¿
-	Text text_attack;							// ¹¥»÷Á¦
+	TTF_Font* font = nullptr;					// å­—ä½“
+	Text text_hp;								// è¡€é‡
+	Text text_attack;							// æ”»å‡»åŠ›
 
 	bool is_left_key_down = false;
 	bool is_right_key_down = false;

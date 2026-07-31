@@ -1,4 +1,4 @@
-#include "menu_scene.h"
+ï»¿#include "menu_scene.h"
 #include "scene_mgr.h"
 #include "character_name.h"
 #include "res_mgr.h"
@@ -12,9 +12,9 @@ void MenuScene::on_enter() {
 	select_game = 0;
 
 	font = TTF_OpenFont("resources/IPix.ttf", 30);
-	start_game.set(u8"¿ªÊ¼ÓÎÏ·", font, { window_size.x / 4,window_size.y / 10 * 5 });				// ¿ªÊ¼ÓÎÏ·
-	playing_instrution.set(u8"ÓÎÏ·Íæ·¨", font, { window_size.x / 4,window_size.y / 10 * 6 });		// ÓÎÏ·Íæ·¨
-	exit_game.set(u8"ÍË³öÓÎÏ·", font, { window_size.x / 4,window_size.y / 10 * 7 });				// ÍË³öÓÎÏ·
+	start_game.set(u8"å¼€å§‹æ¸¸æˆ", font, { window_size.x / 4,window_size.y / 10 * 5 });				// å¼€å§‹æ¸¸æˆ
+	playing_instrution.set(u8"æ¸¸æˆç©æ³•", font, { window_size.x / 4,window_size.y / 10 * 6 });		// æ¸¸æˆç©æ³•
+	exit_game.set(u8"é€€å‡ºæ¸¸æˆ", font, { window_size.x / 4,window_size.y / 10 * 7 });				// é€€å‡ºæ¸¸æˆ
 
 	update();
 }
@@ -25,12 +25,12 @@ void MenuScene::on_update(float delta) {
 
 void MenuScene::on_render(Camera& camera) {
 	camera.reset();
-	// ±³¾°
+	// èƒŒæ™¯
 	SDL_Color bg_color{ 135, 206, 235, 255 };
 	SDL_Rect rect{ 0,0,1280,720 };
 	camera.fill_rect(&rect, bg_color);
 
-	// Ñ¡Ôñ¿ò
+	// é€‰æ‹©æ¡†
 	SDL_Color select_color{ 10, 10, 255, 255 };
 	Vector2 size{ 260,50 };
 	SDL_Rect dst{ window_size.x / 4 - size.x / 2, window_size.y / 10 * (5 + select_game) - size.y / 2,size.x,size.y };
@@ -98,5 +98,5 @@ void MenuScene::update() {
 	animation_player->set_pos(window_size.x / 4 * 3, window_size.y / 10 * 7);
 	Vector2 animation_size = animation_player->get_frame_size();
 	animation_player->set_size(200 / animation_size.y);
-	player_name.set(select_player_name, font, { window_size.x / 4 * 3 ,window_size.y / 10 * 7 + 20 });	// ½ÇÉ«Ãû×Ö
+	player_name.set(select_player_name, font, { window_size.x / 4 * 3 ,window_size.y / 10 * 7 + 20 });	// è§’è‰²åå­—
 }

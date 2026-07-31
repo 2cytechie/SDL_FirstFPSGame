@@ -1,4 +1,4 @@
-#include "game_over_scene.h"
+ï»¿#include "game_over_scene.h"
 #include "scene_mgr.h"
 #include "res_mgr.h"
 
@@ -11,10 +11,10 @@ void GameOverScene::on_enter() {
 
 	TTF_Font* font_max = TTF_OpenFont("resources/IPix.ttf", 100);
 	TTF_Font* font = TTF_OpenFont("resources/IPix.ttf", 30);
-	game_over			= Text(u8"ÓÎÏ·½áÊø", font_max, { window_size.x / 2,window_size.y / 10 * 3 });	// ÓÎÏ·½áÊø
-	resume				= Text(u8"¼ÌÐøÓÎÏ·", font, { window_size.x / 2,window_size.y / 10 * 5 });		// ¼ÌÐøÓÎÏ·
-	menu				= Text(u8"ÓÎÏ·²Ëµ¥", font, { window_size.x / 2,window_size.y / 10 * 6 });		// ÓÎÏ·²Ëµ¥
-	exit_game			= Text(u8"ÍË³öÓÎÏ·", font, { window_size.x / 2,window_size.y / 10 * 7 });		// ÍË³öÓÎÏ·
+	game_over			= Text(u8"æ¸¸æˆç»“æŸ", font_max, { window_size.x / 2,window_size.y / 10 * 3 });	// æ¸¸æˆç»“æŸ
+	resume				= Text(u8"ç»§ç»­æ¸¸æˆ", font, { window_size.x / 2,window_size.y / 10 * 5 });		// ç»§ç»­æ¸¸æˆ
+	menu				= Text(u8"æ¸¸æˆèœå•", font, { window_size.x / 2,window_size.y / 10 * 6 });		// æ¸¸æˆèœå•
+	exit_game			= Text(u8"é€€å‡ºæ¸¸æˆ", font, { window_size.x / 2,window_size.y / 10 * 7 });		// é€€å‡ºæ¸¸æˆ
 	
 	Mix_PlayChannel(1, ResMgr::instance()->find_audio("loss"), 0);
 }
@@ -23,12 +23,12 @@ void GameOverScene::on_update(float delta) {
 }
 void GameOverScene::on_render(Camera& camera) {
 	camera.reset();
-	// ±³¾°
+	// èƒŒæ™¯
 	SDL_Color bg_color{ 135, 206, 235, 255 };
 	SDL_Rect rect{ 0,0,1280,720 };
 	camera.fill_rect(&rect, bg_color);
 
-	// Ñ¡Ôñ¿ò
+	// é€‰æ‹©æ¡†
 	SDL_Color select_color{ 10, 10, 255, 255 };
 	Vector2 size{ 260,50 };
 	SDL_Rect dst{ window_size.x / 2 - size.x / 2, window_size.y / 10 * (5 + select_game) - size.y / 2,size.x,size.y };

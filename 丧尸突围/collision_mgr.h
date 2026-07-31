@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "camera.h"
 #include "singleton.h"
@@ -12,7 +12,7 @@ class CollisionMgr :public Singleton<CollisionMgr> {
 public:
 	CollisionBox* creat();
 	void destory(CollisionBox* collision);
-	void process_collide();			// ¼ì²âÅö×²
+	void process_collide();			// æ£€æµ‹ç¢°æ’ž
 	void on_debug_render(Camera& camera);
 
 private:

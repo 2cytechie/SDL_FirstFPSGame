@@ -1,4 +1,4 @@
-#include "edit_scene.h"
+ï»¿#include "edit_scene.h"
 #include "level_mgr.h"
 #include "scene_mgr.h"
 #include "player_ins.h"
@@ -15,10 +15,10 @@ bool EditScene::mouse_in_box(CollisionBox* box) {
 }
 
 void EditScene::on_enter() {
-	// ÉèÖÃ±à¼­¹Ø¿¨
-	// ±à¼­Ê±¼ÇµÃÔÚ Level.h -> enemy ²»ÆôÓÃÖØÁ¦
+	// è®¾ç½®ç¼–è¾‘å…³å¡
+	// ç¼–è¾‘æ—¶è®°å¾—åœ¨ Level.h -> enemy ä¸å¯ç”¨é‡åŠ›
 	LevelMgr::instance()->load_level(EDIT_LEVEL);
-	// Ä¬ÈÏ½ÇÉ«  ²¢²»ÉèÖÃÖØÁ¦
+	// é»˜è®¤è§’è‰²  å¹¶ä¸è®¾ç½®é‡åŠ›
 	LevelMgr::instance()->select_player(1);
 	LevelMgr::instance()->get_player()->set_gravity_enabled(false);
 }
@@ -30,7 +30,7 @@ void EditScene::on_update(float delta) {
 void EditScene::on_render(Camera& camera) {
 	camera.set_pos(window_pos);
 
-	// ±³¾°
+	// èƒŒæ™¯
 	SDL_Color bg_color{ 0,255,255,255 };
 	SDL_Rect rect{
 		0,0,
@@ -40,7 +40,7 @@ void EditScene::on_render(Camera& camera) {
 
 	LevelMgr::instance()->on_render(camera);
 
-	// DEBUG Åö×²Ïä
+	// DEBUG ç¢°æ’ç®±
 	if (DEBUG) {
 		CollisionMgr::instance()->on_debug_render(camera);
 	}
@@ -48,11 +48,11 @@ void EditScene::on_render(Camera& camera) {
 
 void EditScene::on_input(const SDL_Event& msg) {
 	/*
-	¼üÅÌ´Ó 1 ¿ªÊ¼ÎªItem
-	Ğ¡¼üÅÌ´Ó 0 ¿ªÊ¼ÎªEnemy
-	Êó±ê×ó¼üÑ¡ÖĞÎïÆ·
-	ENTER ±£´æÎÄ¼ş·½±ã´´½¨¹Ø¿¨
-	BACK É¾³ıÎïÆ·
+	é”®ç›˜ä» 1 å¼€å§‹ä¸ºItem
+	å°é”®ç›˜ä» 0 å¼€å§‹ä¸ºEnemy
+	é¼ æ ‡å·¦é”®é€‰ä¸­ç‰©å“
+	ENTER ä¿å­˜æ–‡ä»¶æ–¹ä¾¿åˆ›å»ºå…³å¡
+	BACK åˆ é™¤ç‰©å“
 	*/
 	if (msg.type == SDL_KEYDOWN) {
 		std::string item_name;
@@ -113,7 +113,7 @@ void EditScene::on_input(const SDL_Event& msg) {
 
 		}
 
-		// µĞÈË²»ÆôÓÃÖØÁ¦
+		// æ•Œäººä¸å¯ç”¨é‡åŠ›
 		if (!LevelMgr::instance()->get_enemy_list().empty()) {
 			Enemy* enemy = LevelMgr::instance()->get_enemy_list().back();
 			if (enemy) {
@@ -187,7 +187,7 @@ void EditScene::on_input(const SDL_Event& msg) {
 					break;
 				}
 			}
-			// È·±£Ñ¡ÖĞÒ»¸ö
+			// ç¡®ä¿é€‰ä¸­ä¸€ä¸ª
 			if (!is_selected) {
 				for (Item* item : LevelMgr::instance()->get_item_list()) {
 					CollisionBox* box = item->get_block_box();
@@ -218,7 +218,7 @@ void EditScene::on_input(const SDL_Event& msg) {
 				selected_item->set_pos(selected_item->get_pos() + mouse_motion);
 			}
 		}
-		// ÒÆ¶¯´°¿Ú
+		// ç§»åŠ¨çª—å£
         if (is_right_button_down) {
             window_pos -= mouse_motion;
         }
@@ -236,13 +236,13 @@ void EditScene::save() {
 	json["item"] = nlohmann::json::object();
 
 	for (Enemy* enemy : LevelMgr::instance()->get_enemy_list()) {
-		if (!enemy) continue;  // ±ÜÃâ¿ÕÖ¸Õë
+		if (!enemy) continue;  // é¿å…ç©ºæŒ‡é’ˆ
 
 		nlohmann::json enemy_json = enemy->to_json();
 		std::string enemy_name = enemy_json["name"];
 		auto& enemy_entry = json["enemy"][enemy_name];
 
-		// ³õÊ¼»¯ĞèÒªpush_backµÄÊı×é
+		// åˆå§‹åŒ–éœ€è¦push_backçš„æ•°ç»„
 		if (!enemy_entry["pos_revive"].is_array()) {
 			enemy_entry["pos_revive"] = nlohmann::json::array();
 		}
@@ -253,7 +253,7 @@ void EditScene::save() {
 		enemy_entry["pos_revive"].push_back(enemy_json["pos_revive"]);
 		enemy_entry["animation_magnification"].push_back(enemy_json["animation_magnification"]);
 
-		// ½öÊ×´ÎÉèÖÃ
+		// ä»…é¦–æ¬¡è®¾ç½®
 		if (enemy_entry["hit_box_size"].is_null()) {
 			enemy_entry["hit_box_size"] = enemy_json["hit_box_size"];
 		}
@@ -275,13 +275,13 @@ void EditScene::save() {
 	}
 
 	for (Item* item : LevelMgr::instance()->get_item_list()) {
-		if (!item) continue;  // ±ÜÃâ¿ÕÖ¸Õë
+		if (!item) continue;  // é¿å…ç©ºæŒ‡é’ˆ
 
 		nlohmann::json item_json = item->to_json();
 		std::string item_name = item_json["name"];
 		auto& item_entry = json["item"][item_name];
 
-		// ³õÊ¼»¯Êı×é
+		// åˆå§‹åŒ–æ•°ç»„
 		if (!item_entry["pos"].is_array()) {
 			item_entry["pos"] = nlohmann::json::array();
 		}
@@ -292,7 +292,7 @@ void EditScene::save() {
 		item_entry["pos"].push_back(item_json["pos"]);
 		item_entry["animation_magnification"].push_back(item_json["animation_magnification"]);
 
-		// ·ÇÊı×é×Ö¶ÎÊ×´ÎÉèÖÃ
+		// éæ•°ç»„å­—æ®µé¦–æ¬¡è®¾ç½®
 		if (item_entry["is_block"].is_null()) {
 			item_entry["is_block"] = item_json["is_block"];
 		}

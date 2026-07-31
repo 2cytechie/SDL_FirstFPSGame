@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "text.h"
 #include "scene.h"
@@ -16,15 +16,15 @@ public:
 	void update();
 
 private:
-	Vector2 window_size = { 1280,720 };		// ´°¿Ú´óĞ¡
+	Vector2 window_size = { 1280,720 };		// çª—å£å¤§å°
 
-	int select_game = 0;						// Ñ¡Ôñ¿ò
-	Text start_game;							// ¿ªÊ¼ÓÎÏ·
-	Text playing_instrution;					// ÓÎÏ·Íæ·¨
-	Text exit_game;								// ÍË³öÓÎÏ·
+	int select_game = 0;						// é€‰æ‹©æ¡†
+	Text start_game;							// å¼€å§‹æ¸¸æˆ
+	Text playing_instrution;					// æ¸¸æˆç©æ³•
+	Text exit_game;								// é€€å‡ºæ¸¸æˆ
 
-	int select_player = 0;						// Ñ¡Ôñ½ÇÉ«(²Î¼ûname.h)
-	Animation* animation_player = nullptr;		// ½ÇÉ«¶¯»­
-	Text player_name;							// ½ÇÉ«Ãû×Ö
-	TTF_Font* font = nullptr;					// ×ÖÌå·½±ã½øĞĞÏú»Ù
+	int select_player = 0;						// é€‰æ‹©è§’è‰²(å‚è§name.h)
+	Animation* animation_player = nullptr;		// è§’è‰²åŠ¨ç”»
+	Text player_name;							// è§’è‰²åå­—
+	TTF_Font* font = nullptr;					// å­—ä½“æ–¹ä¾¿è¿›è¡Œé”€æ¯
 };

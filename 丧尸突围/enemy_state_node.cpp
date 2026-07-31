@@ -1,4 +1,4 @@
-#include "enemy_state_node.h"
+ï»¿#include "enemy_state_node.h"
 #include "level_mgr.h"
 #include "scene_mgr.h"
 #include "util.h"
@@ -79,7 +79,7 @@ void EnemyDeathState::on_enter(Enemy* enemy)
     timer.set_one_shot(true);
     timer.set_on_timeout([enemy]()
         {
-            // É±ËÀµÐÈË¹Ì¶¨»Ø¸´5µãÉúÃü
+            // æ€æ­»æ•Œäººå›ºå®šå›žå¤5ç‚¹ç”Ÿå‘½
             LevelMgr::instance()->get_player()->hp_returning(5);
 
             if (DEBUG) {

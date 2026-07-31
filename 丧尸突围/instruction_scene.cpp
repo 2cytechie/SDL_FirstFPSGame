@@ -1,4 +1,4 @@
-#include "instruction_scene.h"
+ï»¿#include "instruction_scene.h"
 #include "scene_mgr.h"
 #include "res_mgr.h"
 #include "character_name.h"
@@ -11,15 +11,15 @@ void InstructionScene::on_enter() {
 	font_max = TTF_OpenFont("resources/IPix.ttf", 40);
 	font = TTF_OpenFont("resources/IPix.ttf", 30);
 	font_min = TTF_OpenFont("resources/IPix.ttf", 20);
-	instructions.push_back(Text(u8"Enter  ·µ»Ø²Ëµ¥½çÃæ", font, { 50,window_size.y / 16 * 1 }, Text::TextType::Left, { 200,20,20,255 }));
+	instructions.push_back(Text(u8"Enter  è¿”å›èœå•ç•Œé¢", font, { 50,window_size.y / 16 * 1 }, Text::TextType::Left, { 200,20,20,255 }));
 
-	instructions.push_back(Text(u8"ÓÎÏ·Íæ·¨:", font_max, { window_size.x / 16, window_size.y / 16 * 4 }, Text::TextType::Left));
-	instructions.push_back(Text(u8"  ÒÆ¶¯:    A  D  ×óÓÒÒÆ¶¯", font, { window_size.x / 16,window_size.y / 16 * 6 }, Text::TextType::Left));
-	instructions.push_back(Text(u8"  ÌøÔ¾:    ¿Õ¸ñ »ò W", font, { window_size.x / 16,window_size.y / 16 * 7 }, Text::TextType::Left));
-	instructions.push_back(Text(u8"  ÉÁ±Ü:    ×ó Shift »ò S", font, { window_size.x / 16,window_size.y / 16 * 8 }, Text::TextType::Left));
-	instructions.push_back(Text(u8"  ¹¥»÷:    Êó±ê×ó¼ü", font, { window_size.x / 16,window_size.y / 16 * 9 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"æ¸¸æˆç©æ³•:", font_max, { window_size.x / 16, window_size.y / 16 * 4 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  ç§»åŠ¨:    A  D  å·¦å³ç§»åŠ¨", font, { window_size.x / 16,window_size.y / 16 * 6 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  è·³è·ƒ:    ç©ºæ ¼ æˆ– W", font, { window_size.x / 16,window_size.y / 16 * 7 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  é—ªé¿:    å·¦ Shift æˆ– S", font, { window_size.x / 16,window_size.y / 16 * 8 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  æ”»å‡»:    é¼ æ ‡å·¦é”®", font, { window_size.x / 16,window_size.y / 16 * 9 }, Text::TextType::Left));
 
-	instructions.push_back(Text(u8"ÖÆ×÷ÈËÃûµ¥:", font, { window_size.x / 16,window_size.y / 16 * 13 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"åˆ¶ä½œäººåå•:", font, { window_size.x / 16,window_size.y / 16 * 13 }, Text::TextType::Left));
 	instructions.push_back(Text(u8"2cytechie", font_min, { window_size.x / 16,window_size.y / 16 * 14 }, Text::TextType::Left));
 	instructions.push_back(Text(u8"github:  https://github.com/2cytechie/SDL_FirstFPSGame", font_min, { window_size.x / 16,window_size.y / 16 * 15 }, Text::TextType::Left));
 	
@@ -30,7 +30,7 @@ void InstructionScene::on_update(float delta) {
 }
 void InstructionScene::on_render(Camera& camera) {
     camera.reset();
-	// ±³¾°
+	// èƒŒæ™¯
 	SDL_Color bg_color{ 135, 206, 235, 255 };
 	SDL_Rect rect{ 0,0,1280,720 };
 	camera.fill_rect(&rect, bg_color);

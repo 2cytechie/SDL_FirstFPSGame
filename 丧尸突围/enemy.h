@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "character.h"
 #include <json.hpp>
 
@@ -75,23 +75,23 @@ public:
 	void return_revive();
 
 private:
-	StateMachine<Enemy> state_machine;			// µĞÈËÂß¼­×´Ì¬»ú
+	StateMachine<Enemy> state_machine;			// æ•Œäººé€»è¾‘çŠ¶æ€æœº
 
 	Timer timer_attack_cd;
 	bool is_attacking = false;
-	bool is_attack_cd_comp = true;				// ¹¥»÷ÀäÈ´ÊÇ·ñ½áÊø
+	bool is_attack_cd_comp = true;				// æ”»å‡»å†·å´æ˜¯å¦ç»“æŸ
 
-	Timer timer_render_hp;						// »æÖÆÑªÌõ¼ÆÊ±Æ÷
-	bool is_render_hp = false;					// ÊÇ·ñ»æÖÆÑªÌõ
+	Timer timer_render_hp;						// ç»˜åˆ¶è¡€æ¡è®¡æ—¶å™¨
+	bool is_render_hp = false;					// æ˜¯å¦ç»˜åˆ¶è¡€æ¡
 
-	Vector2 pos_revive;							// ³öÉúµã
+	Vector2 pos_revive;							// å‡ºç”Ÿç‚¹
 	bool is_pursuiting = false;
 
-	float MAX_PURSUIT_DIS = 1000;				// ×î´ó×·»÷¾àÀë
-	const float SPEED_WALK = 150.0f;			// ĞĞ×ßËÙ¶È
-	const float SPEED_PURSUIT = 250.0f;			// ×·»÷ËÙ¶È
-	const float ATTACK_DIS = 100.0f;			// ¹¥»÷¾àÀë
-	const float CD_ATTACK = 2.5f;				// ¹¥»÷CD
-	const float PURSUIT_DIS = 400;				// ×·»÷¾àÀë
+	float MAX_PURSUIT_DIS = 1000;				// æœ€å¤§è¿½å‡»è·ç¦»
+	const float SPEED_WALK = 150.0f;			// è¡Œèµ°é€Ÿåº¦
+	const float SPEED_PURSUIT = 250.0f;			// è¿½å‡»é€Ÿåº¦
+	const float ATTACK_DIS = 100.0f;			// æ”»å‡»è·ç¦»
+	const float CD_ATTACK = 2.5f;				// æ”»å‡»CD
+	const float PURSUIT_DIS = 400;				// è¿½å‡»è·ç¦»
 
 };

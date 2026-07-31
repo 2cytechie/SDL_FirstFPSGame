@@ -1,4 +1,4 @@
-#include "player.h"
+ï»¿#include "player.h"
 #include "res_mgr.h"
 #include "player_state_node.h"
 
@@ -30,7 +30,7 @@ Player::Player() {
         hit_box->set_enabled(false);
 		});
 
-	// ×´Ì¬»ú  Attack  µÄÊ±¼ä²»Í¬·Åµ½²»Í¬½ÇÉ«ÀàÖÐÌí¼Ó
+	// çŠ¶æ€æœº  Attack  çš„æ—¶é—´ä¸åŒæ”¾åˆ°ä¸åŒè§’è‰²ç±»ä¸­æ·»åŠ 
     state_machine.register_state(this, "Attack", new PlayerAttackState());
     state_machine.register_state(this, "Death", new PlayerDeathState());
     state_machine.register_state(this, "Idle", new PlayerIdleState());
@@ -142,7 +142,7 @@ void Player::on_input(const SDL_Event& msg) {
     case SDL_MOUSEBUTTONDOWN:
         if (msg.button.button == SDL_BUTTON_LEFT) {
             is_attack_key_down = true;
-            // ÆôÓÃ¹¥»÷Åö×²Ïä
+            // å¯ç”¨æ”»å‡»ç¢°æ’žç®±
             hit_box->set_enabled(true);
         }
         break;
@@ -150,7 +150,7 @@ void Player::on_input(const SDL_Event& msg) {
     case SDL_MOUSEBUTTONUP:
         if (msg.button.button == SDL_BUTTON_LEFT) {
             is_attack_key_down = false;
-            // ½ûÓÃ¹¥»÷Åö×²Ïä
+            // ç¦ç”¨æ”»å‡»ç¢°æ’žç®±
             hit_box->set_enabled(false);
         }
         break;
@@ -182,13 +182,13 @@ void Player::on_render(Camera& camera) {
     Character::on_render(camera);
 
     // UI
-    // »æÖÆÑªÌõ  ºÍ¹¥»÷Á¦
+    // ç»˜åˆ¶è¡€æ¡  å’Œæ”»å‡»åŠ›
     SDL_Color color_rect = { 128,0,0,255 };
     SDL_Color color_hp = { 200,0,0,255 };
 
     Vector2 window_size = camera.get_window_size();
     Vector2 camera_pos = camera.get_pos();
-    std::string tex_hp = u8"ÑªÁ¿ : " + std::to_string(hp);
+    std::string tex_hp = u8"è¡€é‡ : " + std::to_string(hp);
     text_hp.set(tex_hp.c_str(), font, Vector2(camera_pos.x + 20, camera_pos.y + window_size.y - 30), Text::TextType::Left, color_hp);
     SDL_Rect rect_max_hp = {
         camera_pos.x + 100,
@@ -207,7 +207,7 @@ void Player::on_render(Camera& camera) {
     camera.fill_rect(&rect_hp, color_hp);
 
     SDL_Color color_attack = { 0,0,128,255 };
-    std::string tex_attack = u8"¹¥»÷Á¦ : " + std::to_string(Character::attack);
+    std::string tex_attack = u8"æ”»å‡»åŠ› : " + std::to_string(Character::attack);
     text_attack.set(tex_attack.c_str(), font, Vector2(camera_pos.x + 20, camera_pos.y + window_size.y - 15), Text::TextType::Left, color_attack);
     SDL_Rect rect_attack = {
         camera_pos.x + 100,
@@ -220,7 +220,7 @@ void Player::on_render(Camera& camera) {
 }
 
 void Player::on_hurt() {
-    // ÊÜ»÷ÒôÐ§
+    // å—å‡»éŸ³æ•ˆ
     Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
 }
 

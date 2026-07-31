@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "timer.h"
 #include "text.h"
@@ -34,27 +34,27 @@ public:
 	}
 
 	void on_update(float delta);
-	// ¸úËæµã
+	// è·Ÿéšç‚¹
 	void follow_pos(Vector2 target_pos);
 	void follow_pos(Vector2 follow_pos,bool is_facing_right);
-	// »æÖÆ¾ØĞÎ
+	// ç»˜åˆ¶çŸ©å½¢
 	void fill_rect(const SDL_Rect* rect, SDL_Color color);
-	// »æÖÆ¾ØĞÎ¿ò
+	// ç»˜åˆ¶çŸ©å½¢æ¡†
 	void draw_rect(const SDL_FRect* rect, SDL_Color color);
 	void draw_rect(const SDL_Rect* rect, SDL_Color color);
-	// »æÖÆÎÄ±¾
+	// ç»˜åˆ¶æ–‡æœ¬
 	void draw_text(Text* text);
 	void render_texture(SDL_Texture* texture, const SDL_Rect* rect_src, const SDL_FRect* rect_dst, 
 		double angle, const SDL_FPoint* center, SDL_RendererFlip flip = SDL_RendererFlip::SDL_FLIP_NONE) const;
 
 
 public:
-	Vector2 window_size{ 1280,720 };		// ´°¿Ú´óĞ¡
+	Vector2 window_size{ 1280,720 };		// çª—å£å¤§å°
 
 	SDL_Renderer* renderer;					// 
-	Vector2 pos;							// ÉãÏñ»úÎ»ÖÃ
-	float move_speed = 0.01f;				// ÉãÏñ»úÒÆ¶¯ËÙ¶È
-	float shaking_strength = 0;				// ¶¶¶¯·ù¶È´óĞ¡
+	Vector2 pos;							// æ‘„åƒæœºä½ç½®
+	float move_speed = 0.01f;				// æ‘„åƒæœºç§»åŠ¨é€Ÿåº¦
+	float shaking_strength = 0;				// æŠ–åŠ¨å¹…åº¦å¤§å°
 
 };
 

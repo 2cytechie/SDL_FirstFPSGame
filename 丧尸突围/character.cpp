@@ -1,4 +1,4 @@
-#include "character.h"
+ï»¿#include "character.h"
 #include "collision_mgr.h"
 #include "res_mgr.h"
 
@@ -26,16 +26,16 @@ Character::Character() {
             other_pos.y + other_size.y / 2 - (my_pos.y - my_size.y / 2)
         );
 
-        // È·¶¨Åö×²·½Ïò
+        // ç¡®å®šç¢°æ’æ–¹å‘
         bool from_above = (my_pos.y + my_size.y / 2) > (other_pos.y + other_size.y / 2);
         bool from_below = (my_pos.y - my_size.y / 2) < (other_pos.y - other_size.y / 2);
         bool from_left = (my_pos.x + my_size.x / 2) > (other_pos.x + other_size.x / 2);
         bool from_right = (my_pos.x - my_size.x / 2) < (other_pos.x - other_size.x / 2);
 
-		// Ë®Æ½Æ½»¬´¦Àí
+		// æ°´å¹³å¹³æ»‘å¤„ç†
 		const float SMOOTHNESS = 3.0f;
         if (overlap_x < overlap_y - SMOOTHNESS) {
-            // Ë®Æ½Åö×²½â¾ö
+            // æ°´å¹³ç¢°æ’è§£å†³
             if (from_left && velocity.x < 0) {
                 pos.x += overlap_x;
             }
@@ -44,7 +44,7 @@ Character::Character() {
             }
         }
         else {
-            // ´¹Ö±Åö×²½â¾ö
+            // å‚ç›´ç¢°æ’è§£å†³
             if (from_above && velocity.y < 0) {
                 pos.y += overlap_y;
                 velocity.y = 0;
@@ -57,7 +57,7 @@ Character::Character() {
         }
         });
 
-	// Ã¿ 0.3 Ãë×î¶àÊÜ»÷Ò»´Î
+	// æ¯ 0.3 ç§’æœ€å¤šå—å‡»ä¸€æ¬¡
 	timer_invulnerable_status.set_wait_time(0.3f);
 	timer_invulnerable_status.set_one_shot(true);
 	timer_invulnerable_status.set_on_timeout([&]() {
@@ -109,12 +109,12 @@ void Character::on_update(float delta) {
 }
 
 void Character::on_render(Camera& camera) {
-	// »æÖÆ¶¯»­
+	// ç»˜åˆ¶åŠ¨ç”»
 	if (!current_animation) return;
 	current_animation->on_render(camera, is_facing_right);
 }
 
-// ÊÜ»÷ºó
+// å—å‡»å
 void Character::on_hurt() {
 
 }

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "vector2.h"
 #include "animation.h"
 #include "collision_mgr.h"
@@ -48,12 +48,12 @@ public:
 
 protected:
 	std::string name;
-	Vector2 pos;									// Î»ÖÃ
-	float animation_magnification = 1;				// ·Å´ó±¶Êı
-	float animation_frame_delta = 0.1f;				// ¶¯»­Ã¿Ö¡Ê±¼ä
+	Vector2 pos;									// ä½ç½®
+	float animation_magnification = 1;				// æ”¾å¤§å€æ•°
+	float animation_frame_delta = 0.1f;				// åŠ¨ç”»æ¯å¸§æ—¶é—´
 	bool is_facing_right = true;
-	bool is_block = false;							// ÊÇ·ñ¿ªÆôÅö×²
-	Vector2 block_box_size;							// Åö×²Ïä´óĞ¡
+	bool is_block = false;							// æ˜¯å¦å¼€å¯ç¢°æ’
+	Vector2 block_box_size;							// ç¢°æ’ç®±å¤§å°
 	CollisionBox* block_box = nullptr;
 	Animation* animation = nullptr;
 };

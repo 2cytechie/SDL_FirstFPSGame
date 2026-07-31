@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "scene.h"
 #include "text.h"
@@ -14,14 +14,14 @@ public:
 	void on_exit();
 
 private:
-	Vector2 window_size = { 1280,720 };		// ´°¿Ú´óĞ¡
+	Vector2 window_size = { 1280,720 };		// çª—å£å¤§å°
 
 	int select_game = 0;
-	Text game_over;								// ÓÎÏ·½áÊø
-	Text resume;								// ¼ÌĞøÓÎÏ·
-	Text menu;									// ÓÎÏ·²Ëµ¥
-	Text exit_game;								// ÍË³öÓÎÏ·
-	TTF_Font* font_max = nullptr;				// ×ÖÌå·½±ãÍË³öÊ±Ïú»Ù
+	Text game_over;								// æ¸¸æˆç»“æŸ
+	Text resume;								// ç»§ç»­æ¸¸æˆ
+	Text menu;									// æ¸¸æˆèœå•
+	Text exit_game;								// é€€å‡ºæ¸¸æˆ
+	TTF_Font* font_max = nullptr;				// å­—ä½“æ–¹ä¾¿é€€å‡ºæ—¶é”€æ¯
 	TTF_Font* font = nullptr;
 	
 };

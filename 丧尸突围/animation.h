@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "timer.h"
 #include "camera.h"
@@ -12,8 +12,8 @@ extern const bool DEBUG;
 class Animation {
 public:
 	enum class AnchorMode {
-		Centered,					// ¾ÓÖĞÃªµã
-		BottomCentered				// µ×²¿Ãªµã
+		Centered,					// å±…ä¸­é”šç‚¹
+		BottomCentered				// åº•éƒ¨é”šç‚¹
 	};
 
 public:
@@ -82,7 +82,7 @@ public:
 	}
 
 	void on_render(Camera& camera, bool facing_right = true) {
-		// ÊÇ·ñ·­×ªÍ¼Æ¬
+		// æ˜¯å¦ç¿»è½¬å›¾ç‰‡
 		SDL_RendererFlip flip = facing_right ? SDL_FLIP_NONE : SDL_FLIP_HORIZONTAL;
 
 		if (texture) {
@@ -129,7 +129,7 @@ public:
 		idx_frame = 0;
 	}
 
-	// ÃªµãÄ£Ê½
+	// é”šç‚¹æ¨¡å¼
 	void set_anchor_mode(AnchorMode mode) {
 		anchor_mode = mode;
 	}
@@ -147,7 +147,7 @@ public:
 		this->size = size;
 	}
 
-	// µÈ±ÈÀıËõ·Å
+	// ç­‰æ¯”ä¾‹ç¼©æ”¾
 	void set_size(const float scale) {
 		this->size = frame_size * scale;
 	}
@@ -156,7 +156,7 @@ public:
         return size;
 	}
 
-	// ÊÇ·ñÑ­»·²¥·Å
+	// æ˜¯å¦å¾ªç¯æ’­æ”¾
 	void set_loop(bool flag) {
 		is_loop = flag;
 	}
@@ -166,7 +166,7 @@ public:
 	}
 
 	float get_time() {
-		// ²»ÖªµÀÎªÉ¶
+		// ä¸çŸ¥é“ä¸ºå•¥
 		return timer.get_wait_time() * frame_count / 2;
 	}
 
@@ -187,7 +187,7 @@ private:
 	size_t frame_count = 0;
 	size_t idx_frame = 0;
 	SDL_Texture* texture = nullptr;
-	std::vector<SDL_Texture*> animation_list;					// GIF¸ñÊ½
+	std::vector<SDL_Texture*> animation_list;					// GIFæ ¼å¼
 	std::function<void()> on_finished;
 	AnchorMode anchor_mode = AnchorMode::BottomCentered;
 

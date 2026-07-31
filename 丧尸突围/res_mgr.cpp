@@ -1,4 +1,4 @@
-#include "res_mgr.h"
+ï»¿#include "res_mgr.h"
 #include <SDL_image.h>
 #include <string>
 #include <filesystem>
@@ -34,19 +34,19 @@ void ResMgr::load(SDL_Renderer* renderer)
     using namespace std::filesystem;
 
     for (const auto& entry : directory_iterator("resources")) {
-        // resources ÎÄ¼ş¼ĞÏÂµÄÎÄ¼ş¼Ğ
+        // resources æ–‡ä»¶å¤¹ä¸‹çš„æ–‡ä»¶å¤¹
         if (entry.is_directory()) {
             for (const auto& file : directory_iterator(entry.path())) {
-                // ÎÄ¼şÀïµÄÎÄ¼şÊÇÒ»¸öÆÕÍ¨ÎÄ¼ş
+                // æ–‡ä»¶é‡Œçš„æ–‡ä»¶æ˜¯ä¸€ä¸ªæ™®é€šæ–‡ä»¶
                 if (file.is_regular_file()) {
                     const path& file_path = file.path();
                     if (file_path.extension() == ".png") {
                         std::string file_name = file_path.stem().string();
 
-                        // ²éÕÒ @ ·ûºÅµÄÎ»ÖÃ
+                        // æŸ¥æ‰¾ @ ç¬¦å·çš„ä½ç½®
                         size_t at_pos = file_name.find('@');
                         if (at_pos != std::string::npos && at_pos < file_name.length() - 1) {
-                            // ÌáÈ¡ @ ·ûºÅ  Ç°Ãæ×÷Îª key ºóÃæµÄ²¿·Ö×÷ÎªÖ¡Êı
+                            // æå– @ ç¬¦å·  å‰é¢ä½œä¸º key åé¢çš„éƒ¨åˆ†ä½œä¸ºå¸§æ•°
                             std::string key = file_name.substr(0, at_pos);
                             int animation_frame = std::stoi(file_name.substr(at_pos + 1));
 
@@ -56,7 +56,7 @@ void ResMgr::load(SDL_Renderer* renderer)
                             animation_pool[key] = animation;
                         }
                         else {
-                            // Ã»ÕÒµ½ @ ·ûºÅ
+                            // æ²¡æ‰¾åˆ° @ ç¬¦å·
                             SDL_Texture* texture = IMG_LoadTexture(renderer, file_path.u8string().c_str());
                             Animation* animation = new Animation();
                             animation->load(texture, 1);

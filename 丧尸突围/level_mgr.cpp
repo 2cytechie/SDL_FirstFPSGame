@@ -1,4 +1,4 @@
-#include "level_mgr.h"
+ï»¿#include "level_mgr.h"
 #include "level1.h"
 #include "level2.h"
 #include "player_ins.h"
@@ -53,7 +53,7 @@ void LevelMgr::destory_enemy(Enemy* enemy) {
 		enemy_list.erase(it);
 	}
 
-	// ËÀÍö´¥·¢¹Ø¿¨ÊÂ¼þ
+	// æ­»äº¡è§¦å‘å…³å¡äº‹ä»¶
 	current_level->death_buff();
 }
 
@@ -81,7 +81,7 @@ void LevelMgr::load_level(int n) {
 		background = ResMgr::instance()->find_animation("background");
 	}
 
-	// É¾³ý new µÄ¶ÔÏó
+	// åˆ é™¤ new çš„å¯¹è±¡
 	destory();
 
 	switch (n) {
@@ -97,7 +97,7 @@ void LevelMgr::load_level(int n) {
 	enemy_list = current_level->get_enemy_list();
 	item_list = current_level->get_item_list();
 
-	// Íæ¼ÒÔö¼ÓÑªÁ¿ºÍ¹¥»÷Á¦
+	// çŽ©å®¶å¢žåŠ è¡€é‡å’Œæ”»å‡»åŠ›
 	if (player) {
 		player->reset();
 		player->plus_max_hp(25);
@@ -140,7 +140,7 @@ void LevelMgr::on_update(float delta) {
 	player->on_update(delta);
 }
 void LevelMgr::on_render(Camera& camera) {
-	// ÉèÖÃÉãÏñ»ú¸úËæ
+	// è®¾ç½®æ‘„åƒæœºè·Ÿéš
 	if (player) {
 		Vector2 player_pos = player->get_pos();
 		bool is_facing_right = player->facing_right();

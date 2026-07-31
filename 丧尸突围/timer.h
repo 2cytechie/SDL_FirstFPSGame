@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <functional>
 
@@ -51,11 +51,11 @@ public:
 
 
 private:
-	float pass_time = 0;						//ÒÑ¹ıÊ±¼ä
-	float wait_time = 0;						//µÈ´ıÊ±¼ä
-	bool paused = false;						//ÊÇ·ñÔİÍ£
-	bool shotted = false;						//ÊÇ·ñ´¥·¢
-	bool one_shot = false;						//µ¥´Î´¥·¢
-	std::function<void()> on_timeout;			//´¥·¢»Øµ÷
+	float pass_time = 0;						//å·²è¿‡æ—¶é—´
+	float wait_time = 0;						//ç­‰å¾…æ—¶é—´
+	bool paused = false;						//æ˜¯å¦æš‚åœ
+	bool shotted = false;						//æ˜¯å¦è§¦å‘
+	bool one_shot = false;						//å•æ¬¡è§¦å‘
+	std::function<void()> on_timeout;			//è§¦å‘å›è°ƒ
 
 };

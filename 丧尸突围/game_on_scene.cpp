@@ -1,4 +1,4 @@
-#include "game_on_scene.h"
+ï»¿#include "game_on_scene.h"
 #include "level_mgr.h"
 
 #include "scene_mgr.h"
@@ -13,7 +13,7 @@ void GameOnScene::on_enter() {
 
 void GameOnScene::on_update(float delta) {
 	LevelMgr::instance()->on_update(delta);
-	// ÆôÓÃÅö×²Ïä
+	// å¯ç”¨ç¢°æ’ç®±
 	CollisionMgr::instance()->process_collide();
 
 	if (LevelMgr::instance()->check_win()) {
@@ -28,7 +28,7 @@ void GameOnScene::on_update(float delta) {
 void GameOnScene::on_render(Camera& camera) {
 	LevelMgr::instance()->on_render(camera);
 
-	// DEBUG Åö×²Ïä
+	// DEBUG ç¢°æ’ç®±
 	if (DEBUG) {
 		CollisionMgr::instance()->on_debug_render(camera);
 	}

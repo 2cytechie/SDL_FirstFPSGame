@@ -1,4 +1,4 @@
-#include "camera.h"
+Ôªø#include "camera.h"
 
 Camera::Camera(SDL_Renderer* renderer) {
 	this->renderer = renderer;
@@ -73,7 +73,7 @@ void Camera::draw_text(Text* text) {
 		if (!text->font || text->text.empty()) return;
 
 		SDL_Surface* surface = nullptr;
-		// ¥¥Ω®–¬surface
+		// ÂàõÂª∫Êñ∞surface
 		if (text->background_color.a == 0) {
 			surface = TTF_RenderUTF8_Blended(text->font, text->text.c_str(), text->color);
 		}
@@ -82,7 +82,7 @@ void Camera::draw_text(Text* text) {
 		}
 
 		if (!surface) {
-			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "±Ì√Ê¥¥Ω® ß∞‹: %s", TTF_GetError());
+			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Ë°®Èù¢ÂàõÂª∫Â§±Ë¥•: %s", TTF_GetError());
 			return;
 		}
 
