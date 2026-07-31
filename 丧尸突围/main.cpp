@@ -100,6 +100,7 @@ int main(int argc, char** argv)
     }
 
     // 释放资源
+    delete camera;
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 

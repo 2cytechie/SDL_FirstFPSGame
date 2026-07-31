@@ -9,13 +9,13 @@ GameOverScene::~GameOverScene() = default;
 void GameOverScene::on_enter() {
 	select_game = 0;
 
-	TTF_Font* font_max = TTF_OpenFont("resources/IPix.ttf", 100);
-	TTF_Font* font = TTF_OpenFont("resources/IPix.ttf", 30);
-	game_over			= Text(u8"游戏结束", font_max, { window_size.x / 2,window_size.y / 10 * 3 });	// 游戏结束
-	resume				= Text(u8"继续游戏", font, { window_size.x / 2,window_size.y / 10 * 5 });		// 继续游戏
-	menu				= Text(u8"游戏菜单", font, { window_size.x / 2,window_size.y / 10 * 6 });		// 游戏菜单
-	exit_game			= Text(u8"退出游戏", font, { window_size.x / 2,window_size.y / 10 * 7 });		// 退出游戏
-	
+	font_max = TTF_OpenFont("resources/IPix.ttf", 100);
+	font = TTF_OpenFont("resources/IPix.ttf", 30);
+	game_over.set(u8"游戏结束", font_max, { window_size.x / 2,window_size.y / 10 * 3 });		// 游戏结束
+	resume.set(u8"继续游戏", font, { window_size.x / 2,window_size.y / 10 * 5 });				// 继续游戏
+	menu.set(u8"游戏菜单", font, { window_size.x / 2,window_size.y / 10 * 6 });					// 游戏菜单
+	exit_game.set(u8"退出游戏", font, { window_size.x / 2,window_size.y / 10 * 7 });			// 退出游戏
+
 	Mix_PlayChannel(1, ResMgr::instance()->find_audio("loss"), 0);
 }
 void GameOverScene::on_update(float delta) {
@@ -76,4 +76,6 @@ void GameOverScene::on_input(const SDL_Event& msg) {
 void GameOverScene::on_exit() {
 	TTF_CloseFont(font);
 	TTF_CloseFont(font_max);
+	font = nullptr;
+	font_max = nullptr;
 }
