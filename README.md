@@ -1,4 +1,4 @@
-# 丧尸突围 (Zombie Breakout)
+# SDLFirstGame
 
 ![游戏菜单](img/Menu.png)
 
@@ -10,7 +10,7 @@
 
 ## 游戏简介
 
-《丧尸突围》是一款 2D 横版动作生存游戏，玩家需要操控角色在怪物的重重包围中杀出一条血路，完成多个关卡的挑战。游戏包含完整的场景切换、流畅的角色控制、精确的碰撞检测和刺激的战斗系统，并内置关卡编辑器，让你可以创造属于自己的挑战！
+《SDLFirstGame》是一款 2D 横版动作生存游戏，玩家需要操控角色在怪物的重重包围中杀出一条血路，完成多个关卡的挑战。游戏包含完整的场景切换、流畅的角色控制、精确的碰撞检测和刺激的战斗系统，并内置关卡编辑器，让你可以创造属于自己的挑战！
 
 ## 游戏特性
 
@@ -78,7 +78,7 @@ FirstSDLGame/
 │   ├── GameOn.png
 │   ├── Menu.png
 │   └── PlayingInstrution.png
-├── 丧尸突围/                     # 游戏主项目目录
+├── SDLFirstGame/                # 游戏主项目目录
 │   ├── Thirdparty/              # 第三方库
 │   │   ├── SDL2/                # SDL2 核心库
 │   │   ├── SDL2_image/          # 图像扩展
@@ -121,7 +121,7 @@ FirstSDLGame/
 │   ├── timer.h                  # 计时器
 │   ├── text.h                   # 文本渲染
 │   └── util.h                   # 工具函数
-├── 丧尸突围.sln                  # Visual Studio 解决方案
+├── SDLFirstGame.sln             # Visual Studio 解决方案
 └── README.md                    # 项目说明文档
 ```
 
@@ -161,7 +161,7 @@ FirstSDLGame/
    cd FirstSDLGame
    ```
 2. **打开解决方案**
-   - 双击 `丧尸突围.sln` 用 Visual Studio 打开
+   - 双击 `SDLFirstGame.sln` 用 Visual Studio 打开
 3. **配置项目**
    - 选择 Release / x86 或 x64 配置
    - 确保第三方库路径配置正确（项目已包含在 `Thirdparty/` 目录下）
@@ -193,7 +193,7 @@ FirstSDLGame/
 
 ## 开发说明
 
-- **调试模式**：将 [main.cpp](file:///d:/2025游戏策划/GameCode/FirstSDLGame/丧尸突围/main.cpp#L24) 中的 `DEBUG` 宏设为 `true` 可显示碰撞盒和调试信息
+- **调试模式**：将 [main.cpp](file:///d:/2025游戏策划/GameCode/FirstSDLGame/SDLFirstGame/main.cpp#L24) 中的 `DEBUG` 宏设为 `true` 可显示碰撞盒和调试信息
 - **帧率控制**：游戏以 144 FPS 为目标帧率运行，使用高精度计时器
 - **窗口大小**：默认分辨率为 1280×720
 - **物理系统**：实现了重力、跳跃、地面检测等简单物理

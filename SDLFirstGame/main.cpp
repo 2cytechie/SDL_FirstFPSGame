@@ -47,7 +47,7 @@ int main(int argc, char** argv)
 
     Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
 
-    SDL_Window* window = SDL_CreateWindow(u8"《丧尸突围》",
+    SDL_Window* window = SDL_CreateWindow(u8"《SDLFirstGame》",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         1280, 720, SDL_WINDOW_SHOWN);
 
