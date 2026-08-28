@@ -1,4 +1,4 @@
-﻿"DeployProject"
+"DeployProject"
 {
 "VSVersion" = "3:800"
 "ProjectType" = "8:{978C614F-708E-4E1A-B201-565925725DBA}"
@@ -1078,7 +1078,7 @@
         {
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_03445DEA785042C7AD4C81B8F72F955F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\mushroom5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\mushroom5.png"
             "TargetName" = "8:mushroom5.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1098,7 +1098,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_07E9AE691316415882881465BF3D7E20"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\next_level_left.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\next_level_left.png"
             "TargetName" = "8:next_level_left.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1118,7 +1118,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0B0EA0119BBB45C28CECC354318B36F7"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree1_righ.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree1_righ.png"
             "TargetName" = "8:background_tree1_righ.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1138,7 +1138,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_103069AA31F747A2ABDB3D58806CA83C"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Minotaur_Run@12.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Minotaur_Run@12.png"
             "TargetName" = "8:Minotaur_Run@12.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1158,7 +1158,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_126A059813544FD0B00D046906A4DF2B"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_dash.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_dash.mp3"
             "TargetName" = "8:player_dash.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -1178,7 +1178,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_128F3DF0BE9544C29FCE5A7129CB9576"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\streelight.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\streelight.png"
             "TargetName" = "8:streelight.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1198,7 +1198,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_131177CE72D64EEB8AB687ACC123EE13"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime1_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime1_Run@8.png"
             "TargetName" = "8:Slime1_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1218,7 +1218,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_143045813F584AC4A285BFF4628A41E7"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Fighter_Attack@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Fighter_Attack@4.png"
             "TargetName" = "8:Fighter_Attack@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1238,7 +1238,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_14C4854F1A0741B3B49FD485FAD21FBD"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Fighter_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Fighter_Run@8.png"
             "TargetName" = "8:Fighter_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1258,7 +1258,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_15DE662A2B134D4692E3D1B7A033D846"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Soldier_Run@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Soldier_Run@10.png"
             "TargetName" = "8:Soldier_Run@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1278,7 +1278,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_15F17C6B6705409C8913DDCD8065239F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\lotus.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\lotus.png"
             "TargetName" = "8:lotus.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1298,7 +1298,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_16CA39E88C884E31B9F37F15924317FF"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\taboret.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\taboret.png"
             "TargetName" = "8:taboret.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1318,7 +1318,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_180387C0268D4F8796757D8A9E75ACA7"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\lemongrass.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\lemongrass.png"
             "TargetName" = "8:lemongrass.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1338,7 +1338,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_195F4D823E40429C9E63835836096A5D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\lemongrasses.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\lemongrasses.png"
             "TargetName" = "8:lemongrasses.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1358,7 +1358,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_213D8276E3C542F2B8EF248CBFAA465E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_TakeHit@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_TakeHit@8.png"
             "TargetName" = "8:SpriteSheets_TakeHit@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1378,7 +1378,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_21754520A6EE4F92B86235DFA8539B4A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree2_mid.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree2_mid.png"
             "TargetName" = "8:background_tree2_mid.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1398,7 +1398,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_218B0A97DD50441F8712B7CDDE725095"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime1_Death@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime1_Death@10.png"
             "TargetName" = "8:Slime1_Death@10.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1438,7 +1438,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_234EC55993A142E09B368A0E68C6B068"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime2_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime2_Run@8.png"
             "TargetName" = "8:Slime2_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1458,7 +1458,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2380E1E8F00E47C0BA6CA8D48CBF9114"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\FlyingEye_Death@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\FlyingEye_Death@4.png"
             "TargetName" = "8:FlyingEye_Death@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1478,7 +1478,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2434D6292D94448992F9E34C0F9756D3"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime2_Attack@11.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime2_Attack@11.png"
             "TargetName" = "8:Slime2_Attack@11.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1498,7 +1498,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_249114E816FA42059A7BA7A26CFAA166"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime2_Idle@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime2_Idle@6.png"
             "TargetName" = "8:Slime2_Idle@6.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1518,7 +1518,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_24CE3D551A0E4868AD63798807763D0E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\level\\level1.json"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\level\\level1.json"
             "TargetName" = "8:level1.json"
             "Tag" = "8:"
             "Folder" = "8:_579C12DAC43F4BBE959CAE6CC1FB70FB"
@@ -1538,7 +1538,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_252063B03D0143D5B29DBF3372D1DB52"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Ninja_Death@14.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Ninja_Death@14.png"
             "TargetName" = "8:Ninja_Death@14.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1558,7 +1558,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_276F8AF7987843328D96DDA43CC9444D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_Death@15.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_Death@15.png"
             "TargetName" = "8:SpriteSheets_Death@15.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1578,7 +1578,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2C6775145A2043419FA147C5EDE5CF5E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime1_TakeHit@5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime1_TakeHit@5.png"
             "TargetName" = "8:Slime1_TakeHit@5.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1598,7 +1598,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2D994D8BBE70427EBD180487E7C87B83"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\tree1@16.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\tree1@16.png"
             "TargetName" = "8:tree1@16.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1618,7 +1618,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2F0F4697E76648A086F9729180F2E24D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Goblin_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Goblin_Run@8.png"
             "TargetName" = "8:Goblin_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1638,7 +1638,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_30EB5DFF90D9483C9009D193ABBE968C"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Sprites_Run@16.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Sprites_Run@16.png"
             "TargetName" = "8:Sprites_Run@16.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1658,7 +1658,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_32F2DDD78BA04E878D46E797FE8250C1"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Samurai_Jump@7.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Samurai_Jump@7.png"
             "TargetName" = "8:Samurai_Jump@7.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1678,7 +1678,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_36F0861892E7403E86E2816EAD62819C"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background1.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background1.png"
             "TargetName" = "8:background1.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1698,7 +1698,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_395709EBA08A4689B50949D538EF93FA"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\cherry_tree.gif"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\cherry_tree.gif"
             "TargetName" = "8:cherry_tree.gif"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1718,7 +1718,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3B7E758851D549DDB4018F7CA03DF09A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Fighter_Death_@3.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Fighter_Death_@3.png"
             "TargetName" = "8:Fighter_Death_@3.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1738,7 +1738,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3BA82E800CE3400581FC9F6C2566A2F0"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\BoxCat@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\BoxCat@4.png"
             "TargetName" = "8:BoxCat@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1758,7 +1758,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3BE57D07226B4CD2BB8A3BF47A5D2CA8"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_dead.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_dead.mp3"
             "TargetName" = "8:player_dead.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -1778,7 +1778,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3CE101B877144AC2A0EAD6CE6963DA11"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_Death@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_Death@4.png"
             "TargetName" = "8:Skeleton_Death@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1798,7 +1798,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3F2E26208BEE4DA59B1C60AAD14859B4"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\YellowCat@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\YellowCat@10.png"
             "TargetName" = "8:YellowCat@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1818,7 +1818,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3F971D685B664EEABE93CB64A98883BF"
             {
-            "SourcePath" = "8:..\\丧尸突围\\SDL2_image.dll"
+            "SourcePath" = "8:..\\SDLFirstGame\\SDL2_image.dll"
             "TargetName" = "8:SDL2_image.dll"
             "Tag" = "8:"
             "Folder" = "8:_9A7030568A7D4CE7B26DF448481896D1"
@@ -1838,7 +1838,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_44AE80A54CA647059A64B3276F9E1D6F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Soldier_Attack@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Soldier_Attack@4.png"
             "TargetName" = "8:Soldier_Attack@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -1858,7 +1858,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4560EADF375A493FBB7A66132789CDC4"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Mushroom_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Mushroom_Run@8.png"
             "TargetName" = "8:Mushroom_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1878,7 +1878,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_45F2163085D445A1AE96D32A61FCF523"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Goblin_TakeHit@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Goblin_TakeHit@4.png"
             "TargetName" = "8:Goblin_TakeHit@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1898,7 +1898,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4894E80490C941DFB5B6C9556FE45F60"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree1_left.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree1_left.png"
             "TargetName" = "8:background_tree1_left.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1918,7 +1918,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4924AEA037C6417C8BF9EAA39F8F3C41"
             {
-            "SourcePath" = "8:..\\丧尸突围\\SDL2_ttf.dll"
+            "SourcePath" = "8:..\\SDLFirstGame\\SDL2_ttf.dll"
             "TargetName" = "8:SDL2_ttf.dll"
             "Tag" = "8:"
             "Folder" = "8:_9A7030568A7D4CE7B26DF448481896D1"
@@ -1938,7 +1938,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4C9D299A2585445886AABB21C4B179FA"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\waterfall@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\waterfall@4.png"
             "TargetName" = "8:waterfall@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1958,7 +1958,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4E4BF66852A34274A23F6623FB345B45"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_Idle@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_Idle@4.png"
             "TargetName" = "8:Skeleton_Idle@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -1978,7 +1978,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4FF9C37A560B48AA8A44E1633857AE39"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\bridge_mid.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\bridge_mid.png"
             "TargetName" = "8:bridge_mid.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -1998,7 +1998,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_51114F04933C4DA6AFCE5B31C1029302"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_Idle@11.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_Idle@11.png"
             "TargetName" = "8:SpriteSheets_Idle@11.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2018,7 +2018,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5150EA150EAC4AEBB39D59AD8D481546"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Pexel_Attack@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Pexel_Attack@6.png"
             "TargetName" = "8:Pexel_Attack@6.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2038,7 +2038,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5316B55A7C14455795FE2ECC8D10BA19"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\level\\level4.json"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\level\\level4.json"
             "TargetName" = "8:level4.json"
             "Tag" = "8:"
             "Folder" = "8:_579C12DAC43F4BBE959CAE6CC1FB70FB"
@@ -2058,7 +2058,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_53B11209962A4136A8A35729E3BE68B2"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_cloud2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_cloud2.png"
             "TargetName" = "8:background_cloud2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2078,7 +2078,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_54D587E20A5E4852A0F0414D06EE966E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Minotaur_Idle@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Minotaur_Idle@10.png"
             "TargetName" = "8:Minotaur_Idle@10.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2098,7 +2098,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_558DCC0BC7F84DCF8E3E17A002E6DEEE"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\mushroom3.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\mushroom3.png"
             "TargetName" = "8:mushroom3.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2118,7 +2118,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_586FBC41240B4DDA84AA9BD1AD75D0C2"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree2_left.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree2_left.png"
             "TargetName" = "8:background_tree2_left.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2138,7 +2138,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_59CD569C02F74142971B9A332D6C5382"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Martial_Idle@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Martial_Idle@4.png"
             "TargetName" = "8:Martial_Idle@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2158,7 +2158,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_613A4BA2C931446AAA294CDD01CF11A8"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Mushroom_TakeHit@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Mushroom_TakeHit@4.png"
             "TargetName" = "8:Mushroom_TakeHit@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2178,7 +2178,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_61A479EF5629425787E9A59349EFFEA3"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\plant.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\plant.png"
             "TargetName" = "8:plant.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2198,7 +2198,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6268D907876C41068EDF7845060ECC65"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Mushroom_Death@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Mushroom_Death@4.png"
             "TargetName" = "8:Mushroom_Death@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2218,7 +2218,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_630A379C33D1420C8407994668511805"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\loss.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\loss.mp3"
             "TargetName" = "8:loss.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -2238,7 +2238,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_63DBB37246A942D8B2A5BAB759ED0A38"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Ninja_TakeHit@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Ninja_TakeHit@4.png"
             "TargetName" = "8:Ninja_TakeHit@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2258,7 +2258,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_63FD499670884E199B038947166E8D68"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\FlyingEye_Attack@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\FlyingEye_Attack@8.png"
             "TargetName" = "8:FlyingEye_Attack@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2278,7 +2278,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_64DA6370DF0C4820BE0B94DC75DF3614"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\bridge_right.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\bridge_right.png"
             "TargetName" = "8:bridge_right.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2318,7 +2318,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_65ADF1EE92724A278A0BABB212E34A82"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime1_Idle@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime1_Idle@6.png"
             "TargetName" = "8:Slime1_Idle@6.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2338,7 +2338,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_65E812F608464948A5C0BE83FB1CB653"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_attack_1.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_attack_1.mp3"
             "TargetName" = "8:player_attack_1.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -2358,7 +2358,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_687F0D28A74E4A8AB29C2CFD7A8B1574"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\bridge_left.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\bridge_left.png"
             "TargetName" = "8:bridge_left.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2378,7 +2378,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6AA84B3A97A24D7DB23760A212CFF631"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Soldier_Death@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Soldier_Death@10.png"
             "TargetName" = "8:Soldier_Death@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2398,7 +2398,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6D95A7AA45384E94A6643B1DE4FE2627"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Pexel_Jump@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Pexel_Jump@6.png"
             "TargetName" = "8:Pexel_Jump@6.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2438,7 +2438,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6FED4CEF97AD4DBF898B928B7E8DD4A6"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\bush2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\bush2.png"
             "TargetName" = "8:bush2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2458,7 +2458,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_704DAC07DD3A4FA8ADDA615A0CD0A4BA"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Mushroom_Attack@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Mushroom_Attack@8.png"
             "TargetName" = "8:Mushroom_Attack@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2478,7 +2478,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_73AFF98541254748B3015DC396AA157E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\FlyingEye_TakeHit@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\FlyingEye_TakeHit@4.png"
             "TargetName" = "8:FlyingEye_TakeHit@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2498,7 +2498,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_74B4395C8E484F5DAAEDC88E6177FE74"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_hurt.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_hurt.mp3"
             "TargetName" = "8:player_hurt.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -2518,7 +2518,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_750DCD54156E485EB93B964268D9DCDC"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\next_level_right.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\next_level_right.png"
             "TargetName" = "8:next_level_right.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2538,7 +2538,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_770D44F2BD78412BB0A4287AFDADDAA4"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Minotaur_TakeHit@3.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Minotaur_TakeHit@3.png"
             "TargetName" = "8:Minotaur_TakeHit@3.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2558,7 +2558,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_77F62375CE664AEDA5B8CC59E8613F93"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\rock_1.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\rock_1.png"
             "TargetName" = "8:rock_1.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2578,7 +2578,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_78C1514C41FE4F66860CB7EF47A3BA11"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\rock_2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\rock_2.png"
             "TargetName" = "8:rock_2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2598,7 +2598,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7A7DECBA06EF46039E430EFEAAA83C1F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime2_TakeHit@5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime2_TakeHit@5.png"
             "TargetName" = "8:Slime2_TakeHit@5.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2618,7 +2618,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7A9D9A04A94B4F2FB8C74526736FD4DD"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_Attack@18.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_Attack@18.png"
             "TargetName" = "8:SpriteSheets_Attack@18.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2658,7 +2658,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7AE609971F774FA8929826A8E20B4BF7"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\FlyingEye_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\FlyingEye_Run@8.png"
             "TargetName" = "8:FlyingEye_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2678,7 +2678,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7B96682AB84A48C09BF86B64925AB393"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree1_mid.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree1_mid.png"
             "TargetName" = "8:background_tree1_mid.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2698,7 +2698,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7BD846AF468742C2AA5552A2FF2CA36B"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\sleepBlackCat@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\sleepBlackCat@4.png"
             "TargetName" = "8:sleepBlackCat@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2718,7 +2718,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7D563F6D1E5E46DCAD5330F93BA986ED"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Sprites_Attack@7.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Sprites_Attack@7.png"
             "TargetName" = "8:Sprites_Attack@7.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2738,7 +2738,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7FF9AF1534094CD2B8BB8BA2E8F68BC9"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Soldier_Idle@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Soldier_Idle@10.png"
             "TargetName" = "8:Soldier_Idle@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2758,7 +2758,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_80BB3EB1445940F99CBCFF05C6A8ADC3"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Ninja_Run@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Ninja_Run@10.png"
             "TargetName" = "8:Ninja_Run@10.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2778,7 +2778,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_81071FEF8C704053A459020238993AA2"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Sprites_Death@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Sprites_Death@4.png"
             "TargetName" = "8:Sprites_Death@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2798,7 +2798,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8205170655D1421881EB3EE2D6EAE741"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\mushroom2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\mushroom2.png"
             "TargetName" = "8:mushroom2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2818,7 +2818,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_878B884BCA4F47BFAB00DCE50842A40B"
             {
-            "SourcePath" = "8:..\\丧尸突围\\SDL2.dll"
+            "SourcePath" = "8:..\\SDLFirstGame\\SDL2.dll"
             "TargetName" = "8:SDL2.dll"
             "Tag" = "8:"
             "Folder" = "8:_9A7030568A7D4CE7B26DF448481896D1"
@@ -2838,7 +2838,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_89890DC46A62454BA5DEA09ECEA183C1"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Minotaur_Death@5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Minotaur_Death@5.png"
             "TargetName" = "8:Minotaur_Death@5.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -2878,7 +2878,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8E90196989F64163A8F21ED7A5C74A7E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\mushroom4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\mushroom4.png"
             "TargetName" = "8:mushroom4.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -2898,7 +2898,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9320649FF9F4494EAA4181B7448225DE"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Samurai_Death@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Samurai_Death@6.png"
             "TargetName" = "8:Samurai_Death@6.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2918,7 +2918,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_937DB4298CE341E58BB5BCCF9179FFC6"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_run.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_run.mp3"
             "TargetName" = "8:player_run.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -2938,7 +2938,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_93BCA25DD4FE464B948884C33B8E3D14"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Pexel_Idle@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Pexel_Idle@10.png"
             "TargetName" = "8:Pexel_Idle@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2958,7 +2958,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_93F5F606A05D42CB956D9697632371B0"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Soldier_Jump@3.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Soldier_Jump@3.png"
             "TargetName" = "8:Soldier_Jump@3.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2978,7 +2978,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_96AE02BB36444B46ABF4C6664F1B4EFB"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Sprites_Idle@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Sprites_Idle@10.png"
             "TargetName" = "8:Sprites_Idle@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -2998,7 +2998,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9897629203224C9B8378C693279BA885"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Fighter_Jump@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Fighter_Jump@10.png"
             "TargetName" = "8:Fighter_Jump@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3038,7 +3038,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9CDF3CA140AF4BE2BEB8CAF919387095"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Goblin_Death@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Goblin_Death@4.png"
             "TargetName" = "8:Goblin_Death@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3058,7 +3058,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9DEBE0737CCF4F718D0AEB82DF617E92"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Sprites_Jump@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Sprites_Jump@10.png"
             "TargetName" = "8:Sprites_Jump@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3098,7 +3098,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9FF97EAC4EA64BE2AFB90766C6AE823A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\level\\level2.json"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\level\\level2.json"
             "TargetName" = "8:level2.json"
             "Tag" = "8:"
             "Folder" = "8:_579C12DAC43F4BBE959CAE6CC1FB70FB"
@@ -3118,7 +3118,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A021703ACB1D4E0CA2780DD6898154C1"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_React@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_React@4.png"
             "TargetName" = "8:SpriteSheets_React@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3138,7 +3138,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A6B0A897713F4A6FA22D2EA15831F83E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\SDL2_mixer.dll"
+            "SourcePath" = "8:..\\SDLFirstGame\\SDL2_mixer.dll"
             "TargetName" = "8:SDL2_mixer.dll"
             "Tag" = "8:"
             "Folder" = "8:_9A7030568A7D4CE7B26DF448481896D1"
@@ -3158,7 +3158,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A755353569CB4F6C9F071735CF3E1599"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\mushroom1.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\mushroom1.png"
             "TargetName" = "8:mushroom1.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3178,7 +3178,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A76AC7D94427406EA4A5965B27741023"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Martial_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Martial_Run@8.png"
             "TargetName" = "8:Martial_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3198,7 +3198,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AA8FE153B02B485B881DBAA9F1B4139F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\IPix.ttf"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\IPix.ttf"
             "TargetName" = "8:IPix.ttf"
             "Tag" = "8:"
             "Folder" = "8:_D803F0C456D241808D47E55502A78D9D"
@@ -3218,7 +3218,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AC0B9FF029064401BC5AA44D50D0C95D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\Icon.ico"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\Icon.ico"
             "TargetName" = "8:Icon.ico"
             "Tag" = "8:"
             "Folder" = "8:_D803F0C456D241808D47E55502A78D9D"
@@ -3238,7 +3238,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AE2C5330799244DA88F8D162B8D98EB7"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Samurai_Attack@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Samurai_Attack@4.png"
             "TargetName" = "8:Samurai_Attack@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3258,7 +3258,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B17EE659D6944D9EB49EBE61F5A69A99"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\stump.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\stump.png"
             "TargetName" = "8:stump.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3278,7 +3278,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B1AD8E39FE9F482DBF0790515E820E69"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\FlyingEye_Idle@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\FlyingEye_Idle@8.png"
             "TargetName" = "8:FlyingEye_Idle@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3298,7 +3298,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B4285C0021A541FBBE404BC63AB82C8D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\SpriteSheets_Run@13.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\SpriteSheets_Run@13.png"
             "TargetName" = "8:SpriteSheets_Run@13.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3318,7 +3318,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B6555A9AFE5A4EB7A00D5FD2313EC3F0"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_Run@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_Run@4.png"
             "TargetName" = "8:Skeleton_Run@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3338,7 +3338,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B9F0E428BAB14859A845EF14BA4B872A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\stone1.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\stone1.png"
             "TargetName" = "8:stone1.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3358,7 +3358,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C23E7BCA0A6E4C179EBCC212BD3EBD64"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\stream@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\stream@4.png"
             "TargetName" = "8:stream@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3398,7 +3398,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C293727C56474620BC4EC7C637B6894D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_Attack@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_Attack@8.png"
             "TargetName" = "8:Skeleton_Attack@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3418,7 +3418,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C3C282F14FCA4882B18A4CD0CB19A5EB"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Ninja_Idle@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Ninja_Idle@8.png"
             "TargetName" = "8:Ninja_Idle@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3438,7 +3438,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CA53AAE75C67455CBE6E42A24E472401"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Martial_Jump@2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Martial_Jump@2.png"
             "TargetName" = "8:Martial_Jump@2.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3458,7 +3458,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CC9A9472C41C4E62A5FCF559E996070C"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Fighter_Idle@6.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Fighter_Idle@6.png"
             "TargetName" = "8:Fighter_Idle@6.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3478,7 +3478,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D06FC878585B4AF7974DEF2F5E171A4A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime1_Attack@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime1_Attack@10.png"
             "TargetName" = "8:Slime1_Attack@10.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3498,7 +3498,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D160B5D0944B4F4E81EBBD44076B2961"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_attack_2.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_attack_2.mp3"
             "TargetName" = "8:player_attack_2.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -3518,7 +3518,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D1A594EC8AC442FAB4D21A028E3F0404"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Pexel_Death@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Pexel_Death@10.png"
             "TargetName" = "8:Pexel_Death@10.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3538,7 +3538,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D3123EAF59B2482F9A9E80B949DEA51D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_mountion2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_mountion2.png"
             "TargetName" = "8:background_mountion2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3578,7 +3578,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D5030791E63A4B22A03AE8FD8FFCD4A5"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\red_spider_lily.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\red_spider_lily.png"
             "TargetName" = "8:red_spider_lily.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3598,7 +3598,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D5F3D4C0288C4C2898E72C2EDF313662"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Slime2_Death@10.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Slime2_Death@10.png"
             "TargetName" = "8:Slime2_Death@10.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3618,7 +3618,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D8812175C7594477B931920161D62571"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\bgm.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\bgm.mp3"
             "TargetName" = "8:bgm.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -3638,7 +3638,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D9449A602B0F4FEE97BBAA6C5F3D411B"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_tree2_right.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_tree2_right.png"
             "TargetName" = "8:background_tree2_right.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3658,7 +3658,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DAFDC5962AFA4B5983355C071FF4E063"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Minotaur_Attack@5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Minotaur_Attack@5.png"
             "TargetName" = "8:Minotaur_Attack@5.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3678,7 +3678,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DB6F946ED8524EF6AECE573C4C5C648B"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_TakeHit@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_TakeHit@4.png"
             "TargetName" = "8:Skeleton_TakeHit@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3738,7 +3738,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DF5082CFFAF544B79F969678F4366FD8"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\grass_plant2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\grass_plant2.png"
             "TargetName" = "8:grass_plant2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3758,7 +3758,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DFA01239E1324B45A598507B4FD92772"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_jump.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_jump.mp3"
             "TargetName" = "8:player_jump.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -3798,7 +3798,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E04C471C2C23498D9F861431CD33BD7F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background.png"
             "TargetName" = "8:background.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3818,7 +3818,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E24075297E934B3FB9CDD625D4E39004"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Pexel_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Pexel_Run@8.png"
             "TargetName" = "8:Pexel_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3838,7 +3838,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E2594C2D1F6941ECAFFD64B384A155BE"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Martial_Attack@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Martial_Attack@4.png"
             "TargetName" = "8:Martial_Attack@4.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3858,7 +3858,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E27FEC54E8EA45D4A536D5E6867AE7C2"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\grass_plant.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\grass_plant.png"
             "TargetName" = "8:grass_plant.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3878,7 +3878,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E557171ECC97414EB1A933EB7A19D29F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Samurai_Run@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Samurai_Run@8.png"
             "TargetName" = "8:Samurai_Run@8.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -3898,7 +3898,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E57D84FEE0BA42358A36FA773E6C2F3E"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\ui_switch.wav"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\ui_switch.wav"
             "TargetName" = "8:ui_switch.wav"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -3918,7 +3918,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E71EE7AED3E54476A720A6A26426BCB5"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\rock_3.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\rock_3.png"
             "TargetName" = "8:rock_3.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3938,7 +3938,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E84F896DB4144610AD9B6BC0EA51FB36"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\enemy_takehit.wav"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\enemy_takehit.wav"
             "TargetName" = "8:enemy_takehit.wav"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -3958,7 +3958,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E8AD5B533E714E5E9490AFA547E63D79"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\notebook.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\notebook.png"
             "TargetName" = "8:notebook.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -3978,7 +3978,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EAC7608DEADE4CEBBEDEA79476C8B492"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Goblin_Idle@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Goblin_Idle@4.png"
             "TargetName" = "8:Goblin_Idle@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -3998,7 +3998,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_ED111CBB75B34DB39FEF3F64D5F8EC97"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Skeleton_Shield@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Skeleton_Shield@4.png"
             "TargetName" = "8:Skeleton_Shield@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -4018,7 +4018,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EF828832CBD044EF9EAB24F5DB0F8F48"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background_mountion1.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background_mountion1.png"
             "TargetName" = "8:background_mountion1.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -4038,7 +4038,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F0349C37AACA454F83EA12F58E6EDE7D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\background2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\background2.png"
             "TargetName" = "8:background2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -4058,7 +4058,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F0B25CA9DABE4203A960D89324FE5B03"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\stone2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\stone2.png"
             "TargetName" = "8:stone2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -4098,7 +4098,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F18D397B03C74EDAAF38396155AB5A88"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\plant2.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\plant2.png"
             "TargetName" = "8:plant2.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -4118,7 +4118,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F444D0E82D7E476E81DAC070653BD9E2"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\background\\flower_blue.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\background\\flower_blue.png"
             "TargetName" = "8:flower_blue.png"
             "Tag" = "8:"
             "Folder" = "8:_7BB1A36F681046E5856F992F7EC0666F"
@@ -4138,7 +4138,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F6B487195CD54498A39FB5A0B5B80DCB"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\player_attack_3.mp3"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\player_attack_3.mp3"
             "TargetName" = "8:player_attack_3.mp3"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -4158,7 +4158,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F7DE6806452B448A80B12B348FF8A98D"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Samurai_Idle@5.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Samurai_Idle@5.png"
             "TargetName" = "8:Samurai_Idle@5.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -4178,7 +4178,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F9E2EC992F9C4489AC787138ADF802F3"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Mushroom_Idle@4.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Mushroom_Idle@4.png"
             "TargetName" = "8:Mushroom_Idle@4.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -4198,7 +4198,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FC36729B21834A9E8450AE36BEC8A609"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\sound\\ui_confirm.wav"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\sound\\ui_confirm.wav"
             "TargetName" = "8:ui_confirm.wav"
             "Tag" = "8:"
             "Folder" = "8:_340F7933EFD341849AA2D8435A778E14"
@@ -4218,7 +4218,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FC7799DA82E44784B5AEE12DAA785D4A"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Ninja_Attack@20.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Ninja_Attack@20.png"
             "TargetName" = "8:Ninja_Attack@20.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -4238,7 +4238,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FD423CD62F66443B98B31364F6B9F682"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\level\\level3.json"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\level\\level3.json"
             "TargetName" = "8:level3.json"
             "Tag" = "8:"
             "Folder" = "8:_579C12DAC43F4BBE959CAE6CC1FB70FB"
@@ -4298,7 +4298,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FEDB32E0555B49EA9B52A4B27DF13D58"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\monster\\Goblin_Attack@8.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\monster\\Goblin_Attack@8.png"
             "TargetName" = "8:Goblin_Attack@8.png"
             "Tag" = "8:"
             "Folder" = "8:_8E1F2FE3D48348FCADBC5B41EFA5F9CE"
@@ -4318,7 +4318,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FF3642E0987D4898A6E6EA7E67C93E7F"
             {
-            "SourcePath" = "8:..\\丧尸突围\\resources\\player\\Martial_Death@7.png"
+            "SourcePath" = "8:..\\SDLFirstGame\\resources\\player\\Martial_Death@7.png"
             "TargetName" = "8:Martial_Death@7.png"
             "Tag" = "8:"
             "Folder" = "8:_7765ADBE5ECC4F7995B2C1D10E1FB4BF"
@@ -4994,7 +4994,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_036B05D201DF421BBD55AF019F941EB9"
             {
-            "SourcePath" = "8:..\\x64\\Release\\丧尸突围.exe"
+            "SourcePath" = "8:..\\x64\\Release\\SDLFirstGame.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_9A7030568A7D4CE7B26DF448481896D1"
