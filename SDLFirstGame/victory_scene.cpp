@@ -5,10 +5,6 @@
 
 #include <cstdio>
 
-VictoryScene::VictoryScene() = default;
-
-VictoryScene::~VictoryScene() = default;
-
 void VictoryScene::on_enter() {
 	font_max = TTF_OpenFont("resources/IPix.ttf", 90);
 	font = TTF_OpenFont("resources/IPix.ttf", 30);

@@ -325,7 +325,7 @@ nlohmann::json Enemy::to_json() const {
 		{"max_hp",max_hp},
 		{"animation_magnification", animation_magnification},
 		{"animation_frame_delta", animation_frame_delta},
-		{"attack",attack},
+		{"attack",Character::attack},
 		{"enable_gravity",saved_gravity_enabled}
 	};
 }
