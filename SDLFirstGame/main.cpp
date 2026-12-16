@@ -22,7 +22,10 @@
 #include "exit_scene.h"
 #include "edit_scene.h"
 #include "victory_scene.h"
+#include "settings_scene.h"
 #include "game_config.h"
+#include "input_mgr.h"
+#include "window_mgr.h"
 
 
 const bool DEBUG = false;
@@ -36,6 +39,7 @@ static void scene_init() {
     SceneMgr::instance()->add(SceneMgr::SceneType::Exit, new ExitScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::Edit, new EditScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::Victory, new VictoryScene());
+    SceneMgr::instance()->add(SceneMgr::SceneType::Settings, new SettingsScene());
 
     SceneMgr::instance()->set_current_scene(SceneMgr::SceneType::Menu);
 }
@@ -53,23 +57,26 @@ int main(int argc, char** argv)
 
     Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
 
-    // 先加载配置，以便按 vsync 设置创建渲染器
+    // 先加载配置，以便按窗口/显示设置创建窗口与渲染器
     GameConfig::instance().load("resources/config.json");
     const GameConfig& config = GameConfig::instance();
 
+    int win_w = config.window_width > 320 ? config.window_width : 1280;
+    int win_h = config.window_height > 180 ? config.window_height : 720;
+    Uint32 window_flags = SDL_WINDOW_SHOWN;
+    if (config.fullscreen) {
+        window_flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+    }
     SDL_Window* window = SDL_CreateWindow(u8"《SDLFirstGame》",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-        1280, 720, SDL_WINDOW_SHOWN);
+        win_w, win_h, window_flags);
 
-    Uint32 renderer_flags = SDL_RENDERER_ACCELERATED;
-    if (config.vsync) {
-        renderer_flags |= SDL_RENDERER_PRESENTVSYNC;
+    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    if (!renderer) {
+        // 某些驱动/无头环境不支持硬件加速，回退为软件渲染器
+        renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
     }
-    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, renderer_flags);
-    if (!renderer && config.vsync) {
-        // 某些驱动/无头环境不支持垂直同步，回退为普通渲染器
-        renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-    }
+    WindowMgr::instance().init(window, renderer);
 
     // 禁用输入法
     SDL_StopTextInput();
@@ -78,6 +85,7 @@ int main(int argc, char** argv)
     ResMgr::instance()->load(renderer);
     ResMgr::instance()->set_music_volume(config.music_volume);
     ResMgr::instance()->set_sfx_volume(config.sfx_volume);
+    InputManager::instance()->init();
     scene_init();
     
     Camera* camera = new Camera(renderer);
@@ -87,19 +95,6 @@ int main(int argc, char** argv)
     // 播放背景音乐（Mix_LoadMUS）
     ResMgr::instance()->play_music("bgm", -1);
 
-    // 帧率策略：vsync 由 SDL_RenderPresent 控制节奏；否则按 target_fps 睡眠等待。
-    // 省电模式把目标帧率上限降至 60 FPS，target_fps <= 0 表示不限制。
-    int effective_fps = config.target_fps;
-    if (config.power_saving) {
-        effective_fps = (effective_fps > 0) ? (effective_fps < 60 ? effective_fps : 60) : 60;
-    }
-    if (effective_fps > 1000) {
-        effective_fps = 1000;
-    }
-    const bool use_frame_limit = !config.vsync && effective_fps > 0;
-    const nanoseconds frame_duration = use_frame_limit
-        ? nanoseconds(1000000000LL / effective_fps)
-        : nanoseconds(0);
     steady_clock::time_point last_tick = steady_clock::now();
 
     while (!is_quit)
@@ -108,6 +103,7 @@ int main(int argc, char** argv)
             if (event.type == SDL_QUIT) {
                 is_quit = true;
             }
+            InputManager::instance()->process_event(event);
             // M 键全局静音（编辑器内 M 保留为放置物件快捷键）
             if (event.type == SDL_KEYDOWN && !event.key.repeat &&
                 event.key.keysym.sym == SDLK_m &&
@@ -120,6 +116,8 @@ int main(int argc, char** argv)
                 is_quit = (SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Exit);
             }
         }
+        InputManager::instance()->update();
+
         steady_clock::time_point frame_start = steady_clock::now();
         duration<float> delta = duration<float>(frame_start - last_tick);
         // 限制单帧时间，避免窗口拖动/卡顿后出现巨额步长导致穿墙或动画瞬移
@@ -134,17 +132,32 @@ int main(int argc, char** argv)
         SDL_RenderClear(renderer);
         SceneMgr::instance()->on_render(*camera);
         SDL_RenderPresent(renderer);
+        InputManager::instance()->end_frame();
 
-        last_tick = frame_start;
+        // 帧率策略每帧读取配置：设置页切换 VSync 后立即生效，失败时回退到目标帧率限速
+        const GameConfig& cfg_now = GameConfig::instance();
+        bool vsync_active = cfg_now.vsync && WindowMgr::instance().is_vsync_applied();
+        int effective_fps = cfg_now.target_fps;
+        if (cfg_now.power_saving) {
+            effective_fps = (effective_fps > 0) ? (effective_fps < 60 ? effective_fps : 60) : 60;
+        }
+        if (effective_fps > 1000) {
+            effective_fps = 1000;
+        }
+        bool use_frame_limit = !vsync_active && effective_fps > 0;
         if (use_frame_limit) {
+            nanoseconds frame_duration(1000000000LL / effective_fps);
             nanoseconds sleep_duration = frame_duration - (steady_clock::now() - frame_start);
             if (sleep_duration > nanoseconds(0)) {
                 std::this_thread::sleep_for(sleep_duration);
             }
         }
+
+        last_tick = frame_start;
     }
 
     // 释放资源
+    InputManager::instance()->shutdown();
     delete camera;
     ResMgr::instance()->release();
     SDL_DestroyRenderer(renderer);

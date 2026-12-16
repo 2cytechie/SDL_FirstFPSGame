@@ -123,6 +123,15 @@
     <ClCompile Include="boss.cpp">
       <Filter>源文件\characer\enemy</Filter>
     </ClCompile>
+    <ClCompile Include="input_mgr.cpp">
+      <Filter>源文件\manager</Filter>
+    </ClCompile>
+    <ClCompile Include="window_mgr.cpp">
+      <Filter>源文件\manager</Filter>
+    </ClCompile>
+    <ClCompile Include="settings_scene.cpp">
+      <Filter>源文件\scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="util.h">
@@ -244,6 +253,18 @@
     </ClInclude>
     <ClInclude Include="boss.h">
       <Filter>头文件\character\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="input_mgr.h">
+      <Filter>头文件\manager</Filter>
+    </ClInclude>
+    <ClInclude Include="window_mgr.h">
+      <Filter>头文件\manager</Filter>
+    </ClInclude>
+    <ClInclude Include="settings_scene.h">
+      <Filter>头文件\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="game_rules.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

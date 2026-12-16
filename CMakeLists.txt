@@ -60,3 +60,18 @@ add_custom_command(TARGET SDLFirstGame POST_BUILD
         "$<TARGET_FILE_DIR:SDLFirstGame>/resources"
     COMMENT "Copying game resources next to executable"
 )
+
+# 轻量核心逻辑测试（不依赖 SDL，只使用标准库与 header-only 逻辑）
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(SDLFirstGameTests tests/test_core.cpp)
+    target_include_directories(SDLFirstGameTests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/SDLFirstGame"
+        "${CMAKE_CURRENT_SOURCE_DIR}/SDLFirstGame/Thirdparty/nlohmann"
+    )
+    if(MSVC)
+        target_compile_options(SDLFirstGameTests PRIVATE /utf-8)
+    endif()
+    add_test(NAME core_rules COMMAND SDLFirstGameTests
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/SDLFirstGame")
+endif()

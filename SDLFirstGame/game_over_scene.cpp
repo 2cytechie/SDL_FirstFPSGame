@@ -1,6 +1,9 @@
 ﻿#include "game_over_scene.h"
 #include "scene_mgr.h"
 #include "res_mgr.h"
+#include "input_mgr.h"
+
+#include <cmath>
 
 GameOverScene::GameOverScene() = default;
 
@@ -18,9 +21,51 @@ void GameOverScene::on_enter() {
 
 	ResMgr::instance()->play_sfx_on_channel("loss", 1, 0);
 }
-void GameOverScene::on_update(float delta) {
 
+void GameOverScene::on_update(float delta) {
+	InputManager* input = InputManager::instance();
+	if (input->menu_up_just()) {
+		select_game = select_game <= 0 ? 0 : select_game - 1;
+		ResMgr::instance()->play_sfx("ui_switch");
+	}
+	else if (input->menu_down_just()) {
+		select_game = select_game >= 2 ? 2 : select_game + 1;
+		ResMgr::instance()->play_sfx("ui_switch");
+	}
+
+	auto activate = [&]() {
+		if (select_game == 0) {
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::GameOn);
+		}
+		else if (select_game == 1) {
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
+		}
+		else {
+			ResMgr::instance()->play_sfx("ui_confirm");
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Exit);
+		}
+	};
+
+	if (input->menu_confirm_just()) {
+		if (select_game != 2) ResMgr::instance()->play_sfx("ui_confirm");
+		activate();
+		return;
+	}
+	if (input->mouse_just_clicked()) {
+		Vector2 m = input->mouse_pos();
+		for (int i = 0; i < 3; i++) {
+			float y = window_size.y / 10.0f * (5 + i);
+			if (std::abs(m.x - window_size.x / 2.0f) <= 130 && std::abs(m.y - y) <= 24) {
+				select_game = i;
+				ResMgr::instance()->play_sfx("ui_confirm");
+				activate();
+				return;
+			}
+		}
+	}
+	(void)delta;
 }
+
 void GameOverScene::on_render(Camera& camera) {
 	camera.reset();
 	// 背景
@@ -34,45 +79,16 @@ void GameOverScene::on_render(Camera& camera) {
 	SDL_Rect dst{ window_size.x / 2 - size.x / 2, window_size.y / 10 * (5 + select_game) - size.y / 2,size.x,size.y };
 	camera.draw_rect(&dst, select_color);
 
-	
 	camera.draw_text(&game_over);
 	camera.draw_text(&resume);
 	camera.draw_text(&menu);
 	camera.draw_text(&exit_game);
-
 }
+
 void GameOverScene::on_input(const SDL_Event& msg) {
-	if (msg.type == SDL_KEYDOWN) {
-		switch (msg.key.keysym.sym) {
-		case SDLK_UP:
-		case SDLK_w:
-			select_game = select_game <= 0 ? 0 : select_game - 1;
-			break;
-		case SDLK_DOWN:
-		case SDLK_s:
-			select_game = select_game >= 2 ? 2 : select_game + 1;
-			break;
-		case SDLK_KP_ENTER:
-		case SDLK_RETURN:
-		{
-			if (select_game == 0) {
-				SceneMgr::instance()->switch_to(SceneMgr::SceneType::GameOn);
-			}
-			else if (select_game == 1) {
-				SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
-			}
-			else if (select_game == 2) {
-				ResMgr::instance()->play_sfx("ui_confirm");
-				SceneMgr::instance()->switch_to(SceneMgr::SceneType::Exit);
-			}
-			return;
-		}
-
-		}
-
-		ResMgr::instance()->play_sfx("ui_switch");
-	}
+	(void)msg;
 }
+
 void GameOverScene::on_exit() {
 	TTF_CloseFont(font);
 	TTF_CloseFont(font_max);

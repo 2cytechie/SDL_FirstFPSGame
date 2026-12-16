@@ -25,6 +25,12 @@ public:
 	void render_heal_drops(Camera& camera);
 	void clear_heal_drops();
 
+	// 关卡可拾取临时增益
+	void spawn_level_pickups(int n);
+	void update_pickups(float delta);
+	void render_pickups(Camera& camera);
+	void clear_pickups();
+
 	// 第 4 关 Boss 生成（非编辑模式且配置开启）
 	void spawn_boss();
 	Boss* get_boss() { return boss; }
@@ -54,10 +60,21 @@ public:
 		return hitstop_timer > 0;
 	}
 
-	// 单局统计
+	// 单局统计与关卡目标
 	int get_total_kills() const { return total_kills; }
 	float get_run_time() const { return run_time; }
-	void reset_run_stats() { total_kills = 0; run_time = 0; }
+	int get_total_damage_taken() const { return damage_taken; }
+	int get_total_hits_taken() const { return hits_taken; }
+	int get_level_kills() const { return level_kills; }
+	int get_current_level_number() const { return current_level_number; }
+	void record_player_damage(int amount);
+	void reset_run_stats() {
+		total_kills = 0;
+		run_time = 0;
+		damage_taken = 0;
+		hits_taken = 0;
+		level_kills = 0;
+	}
 	std::vector<Enemy*> get_enemy_list() {
 		return enemy_list;
 	}
@@ -102,6 +119,12 @@ private:
 	float hitstop_timer = 0;					// 命中顿帧剩余时间
 	int total_kills = 0;						// 单局击杀数
 	float run_time = 0;							// 单局用时（秒）
+	int damage_taken = 0;						// 单局累计受伤（HP 损失）
+	int hits_taken = 0;							// 单局受击次数
+	int level_kills = 0;						// 当前关卡击杀数（目标判定）
+	int current_level_number = 1;				// 当前关卡序号
+	TTF_Font* hud_font = nullptr;				// 目标 HUD 字体
+	Text hud_objective;							// 关卡目标提示
 
 	struct HealDrop {
 		Vector2 pos;
@@ -111,8 +134,18 @@ private:
 		Animation* animation = nullptr;
 	};
 	std::vector<HealDrop> heal_drops;
+
+	struct Pickup {
+		int type = 0;
+		Vector2 pos;
+		float age = 0.0f;
+		SDL_Color tint{ 255, 255, 255, 255 };
+		Animation* animation = nullptr;
+	};
+	std::vector<Pickup> pickups;
 	Boss* boss = nullptr;
 
 	void separate_enemies();					// 敌人之间相互分离，避免堆叠
+	void render_objective_hud(Camera& camera);
 
 };

@@ -151,6 +151,9 @@
     <ClCompile Include="particle_mgr.cpp" />
     <ClCompile Include="victory_scene.cpp" />
     <ClCompile Include="boss.cpp" />
+    <ClCompile Include="input_mgr.cpp" />
+    <ClCompile Include="window_mgr.cpp" />
+    <ClCompile Include="settings_scene.cpp" />
     <ClCompile Include="vector2.h" />
   </ItemGroup>
   <ItemGroup>
@@ -194,6 +197,10 @@
     <ClInclude Include="particle_mgr.h" />
     <ClInclude Include="victory_scene.h" />
     <ClInclude Include="boss.h" />
+    <ClInclude Include="input_mgr.h" />
+    <ClInclude Include="window_mgr.h" />
+    <ClInclude Include="settings_scene.h" />
+    <ClInclude Include="game_rules.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

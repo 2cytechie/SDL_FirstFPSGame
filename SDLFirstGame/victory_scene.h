@@ -16,9 +16,14 @@ public:
 private:
 	Vector2 window_size{ 1280,720 };
 	Text title;
+	Text objective_text;
 	Text time_text;
 	Text kill_text;
+	Text damage_text;
+	Text score_text;
+	Text rank_text;
 	Text hint;
 	TTF_Font* font_max = nullptr;
 	TTF_Font* font = nullptr;
+	TTF_Font* font_small = nullptr;
 };

@@ -15,7 +15,8 @@ public:
 		GameOver,
 		Exit,
 		Edit,
-		Victory
+		Victory,
+		Settings
 	};
 
 	void add(SceneType type, Scene* scene) {

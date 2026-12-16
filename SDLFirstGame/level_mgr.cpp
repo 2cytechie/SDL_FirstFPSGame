@@ -40,6 +40,7 @@ void LevelMgr::destory() {
 	level_name = nullptr;
 
 	clear_heal_drops();
+	clear_pickups();
 	boss = nullptr;
 	for (auto& enemy : enemy_list) {
 		delete enemy;
@@ -52,7 +53,94 @@ void LevelMgr::destory() {
 	item_list.clear();
 	pending_remove_enemies.clear();
 	is_win = false;
+	if (hud_font) {
+		TTF_CloseFont(hud_font);
+		hud_font = nullptr;
+	}
 	ParticleMgr::instance()->clear();
+}
+
+void LevelMgr::record_player_damage(int amount) {
+	if (amount <= 0) return;
+	damage_taken += amount;
+	hits_taken++;
+}
+
+void LevelMgr::clear_pickups() {
+	for (auto& pickup : pickups) {
+		delete pickup.animation;
+	}
+	pickups.clear();
+}
+
+void LevelMgr::spawn_level_pickups(int n) {
+	const GameConfig& cfg = GameConfig::instance();
+	const std::vector<float>& list = cfg.get_level_pickups(n);
+	for (size_t i = 0; i + 2 < list.size(); i += 3) {
+		int type = (int)std::lround(list[i]);
+		if (type < 0 || type >= (int)cfg.pickup_assets.size()) continue;
+		if (type >= (int)cfg.pickup_tints.size() || cfg.pickup_tints[type].size() < 3) continue;
+		const std::string& asset = cfg.pickup_assets[type];
+		Animation* anim = ResMgr::instance()->copy_animation(asset);
+		if (!anim) continue;
+		float mag = (type < (int)cfg.pickup_magnifications.size()) ? cfg.pickup_magnifications[type] : 1.5f;
+		if (mag < 0.1f) mag = 1.5f;
+		anim->set_size(mag);
+		Vector2 pos{ list[i + 1], list[i + 2] };
+		anim->set_pos(pos);
+		anim->reset();
+
+		const auto& rgb = cfg.pickup_tints[type];
+		Pickup pickup;
+		pickup.type = type;
+		pickup.pos = pos;
+		pickup.age = 0.0f;
+		pickup.tint = SDL_Color{
+			(Uint8)std::max(0, std::min(255, rgb[0])),
+			(Uint8)std::max(0, std::min(255, rgb[1])),
+			(Uint8)std::max(0, std::min(255, rgb[2])),
+			255
+		};
+		pickup.animation = anim;
+		pickups.push_back(pickup);
+	}
+}
+
+void LevelMgr::update_pickups(float delta) {
+	const GameConfig& cfg = GameConfig::instance();
+	float radius = std::max(1.0f, cfg.pickup_radius);
+	for (size_t i = 0; i < pickups.size();) {
+		Pickup& pickup = pickups[i];
+		pickup.age += delta;
+		if (pickup.animation) {
+			pickup.animation->on_update(delta);
+			float bob = std::sin(pickup.age * 3.0f) * 4.0f;
+			pickup.animation->set_pos(Vector2(pickup.pos.x, pickup.pos.y + bob));
+		}
+		bool remove = false;
+		if (player && player->get_hp() > 0) {
+			Vector2 diff = player->get_pos() - pickup.pos;
+			if (diff.length() <= radius) {
+				player->apply_pickup(pickup.type);
+				ResMgr::instance()->play_sfx("ui_confirm");
+				remove = true;
+			}
+		}
+		if (remove) {
+			delete pickup.animation;
+			pickups.erase(pickups.begin() + (long)i);
+		}
+		else {
+			++i;
+		}
+	}
+}
+
+void LevelMgr::render_pickups(Camera& camera) {
+	for (auto& pickup : pickups) {
+		if (!pickup.animation) continue;
+		pickup.animation->on_render_tinted(camera, true, pickup.tint);
+	}
 }
 
 void LevelMgr::clear_heal_drops() {
@@ -190,6 +278,7 @@ void LevelMgr::destory_enemy(Enemy* enemy) {
 		enemy_list.erase(it);
 	}
 	total_kills++;
+	level_kills++;
 }
 
 void LevelMgr::remove_enemy(Enemy* enemy) {
@@ -254,6 +343,11 @@ void LevelMgr::load_level(int n) {
 	item_list = current_level->get_item_list();
 
 	const GameConfig& cfg = GameConfig::instance();
+	current_level_number = n;
+	level_kills = 0;
+	if (!hud_font) {
+		hud_font = TTF_OpenFont("resources/IPix.ttf", 15);
+	}
 
 	// 正式游戏按配置倍率缩放敌人基线数值；编辑器保持 JSON 基线
 	if (!edit_mode) {
@@ -280,6 +374,11 @@ void LevelMgr::load_level(int n) {
 	// 第 4 关末尾生成多阶段 Boss（带开关，编辑器不生成）
 	if (!edit_mode && cfg.boss_enabled && n == cfg.boss_level) {
 		spawn_boss();
+	}
+
+	// 关卡可拾取临时增益（编辑器不生成）
+	if (!edit_mode) {
+		spawn_level_pickups(n);
 	}
 }
 
@@ -325,6 +424,7 @@ void LevelMgr::clear_objects() {
 	item_list.clear();
 	pending_remove_enemies.clear();
 	clear_heal_drops();
+	clear_pickups();
 	boss = nullptr;
 	if (current_level) {
 		current_level->clear_object_lists();
@@ -391,6 +491,9 @@ void LevelMgr::on_update(float delta) {
 			if (dis.length() < 500 && dis.x < 10) {
 				// Boss 存活时封锁出口，必须击败 Boss 才能过关
 				if (boss) continue;
+				// 关卡目标：达到配置要求的击杀数后才允许通关
+				const GameConfig& cfg = GameConfig::instance();
+				if (level_kills < cfg.get_level_required_kills(current_level_number)) continue;
 				is_win = true;
 				show_level_name = true;
 				break;
@@ -416,6 +519,7 @@ void LevelMgr::on_update(float delta) {
 	if (!edit_mode) {
 		separate_enemies();
 		update_heal_drops(delta);
+		update_pickups(delta);
 	}
 	if (!player) return;
 	player->on_update(delta);
@@ -452,12 +556,48 @@ void LevelMgr::on_render(Camera& camera) {
 		for (auto item : item_list) {
 			item->on_render(camera);
 		}
+		render_pickups(camera);
 		render_heal_drops(camera);
 		for (auto enemy : enemy_list) {
 			enemy->on_render(camera);
 		}
 		if (!player) return;
 		player->on_render(camera);
+		if (!edit_mode) {
+			render_objective_hud(camera);
+		}
 	}
+}
+
+void LevelMgr::render_objective_hud(Camera& camera) {
+	if (!hud_font) return;
+	if (SceneMgr::instance()->get_scene_type() != SceneMgr::SceneType::GameOn) return;
+	const GameConfig& cfg = GameConfig::instance();
+	std::string line = u8"目标: ";
+	bool boss_objective = (current_level_number == cfg.boss_level && cfg.boss_enabled);
+	if (boss_objective) {
+		line += cfg.get_level_objective(current_level_number);
+		if (boss && boss->get_phase_count() > 0) {
+			line += u8"（阶段 " + std::to_string(boss->get_phase() + 1) + "/" + std::to_string(boss->get_phase_count()) + u8"）";
+		}
+	}
+	else {
+		std::string obj = cfg.get_level_objective(current_level_number);
+		if (current_level_number == cfg.boss_level && !cfg.boss_enabled) {
+			obj = u8"抵达右侧出口";
+		}
+		line += obj;
+		int req = cfg.get_level_required_kills(current_level_number);
+		if (req > 0) {
+			line += u8"（击杀 " + std::to_string(std::min(level_kills, req)) + "/" + std::to_string(req) + u8"）";
+		}
+	}
+	Vector2 cam = camera.get_pos() + camera.get_shake_offset();
+	if (hud_objective.text != line || hud_objective.font != hud_font) {
+		hud_objective.set(line.c_str(), hud_font, Vector2(0, 0), Text::TextType::Left,
+			SDL_Color{ 255, 245, 210, 255 }, SDL_Color{ 20, 20, 30, 180 });
+	}
+	hud_objective.position = Vector2(cam.x + 16, cam.y + 18);
+	camera.draw_text(&hud_objective);
 }
 
