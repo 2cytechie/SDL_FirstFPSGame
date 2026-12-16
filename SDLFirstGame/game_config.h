@@ -34,6 +34,11 @@ struct GameConfig {
 	int music_volume = 100;					// 音乐音量
 	int sfx_volume = 100;					// 音效音量
 
+	// 帧率与等待策略
+	bool vsync = false;						// 垂直同步开关（开启时由 SDL_RenderPresent 控制节奏）
+	int target_fps = 144;					// 目标帧率（0 表示不限制，仅 vsync 关闭时生效）
+	bool power_saving = false;				// 省电模式：目标帧率上限降为 60 FPS
+
 	static GameConfig& instance() {
 		static GameConfig config;
 		return config;
@@ -54,6 +59,15 @@ struct GameConfig {
 			auto set_int = [&](const char* key, int& value) {
 				if (j.contains(key) && j[key].is_number_integer()) {
 					value = j[key].get<int>();
+				}
+			};
+			auto set_bool = [&](const char* key, bool& value) {
+				if (!j.contains(key)) return;
+				if (j[key].is_boolean()) {
+					value = j[key].get<bool>();
+				}
+				else if (j[key].is_number_integer()) {
+					value = j[key].get<int>() != 0;
 				}
 			};
 
@@ -77,6 +91,9 @@ struct GameConfig {
 			set_float("camera_vertical_deadzone", camera_vertical_deadzone);
 			set_int("music_volume", music_volume);
 			set_int("sfx_volume", sfx_volume);
+			set_bool("vsync", vsync);
+			set_int("target_fps", target_fps);
+			set_bool("power_saving", power_saving);
 		}
 		catch (...) {
 			// 配置错误时保留默认值

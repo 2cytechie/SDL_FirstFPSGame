@@ -53,20 +53,31 @@ int main(int argc, char** argv)
 
     Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
 
+    // 先加载配置，以便按 vsync 设置创建渲染器
+    GameConfig::instance().load("resources/config.json");
+    const GameConfig& config = GameConfig::instance();
+
     SDL_Window* window = SDL_CreateWindow(u8"《SDLFirstGame》",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         1280, 720, SDL_WINDOW_SHOWN);
 
-    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    Uint32 renderer_flags = SDL_RENDERER_ACCELERATED;
+    if (config.vsync) {
+        renderer_flags |= SDL_RENDERER_PRESENTVSYNC;
+    }
+    SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, renderer_flags);
+    if (!renderer && config.vsync) {
+        // 某些驱动/无头环境不支持垂直同步，回退为普通渲染器
+        renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    }
 
     // 禁用输入法
     SDL_StopTextInput();
 
     // 加载数据
-    GameConfig::instance().load("resources/config.json");
     ResMgr::instance()->load(renderer);
-    ResMgr::instance()->set_music_volume(GameConfig::instance().music_volume);
-    ResMgr::instance()->set_sfx_volume(GameConfig::instance().sfx_volume);
+    ResMgr::instance()->set_music_volume(config.music_volume);
+    ResMgr::instance()->set_sfx_volume(config.sfx_volume);
     scene_init();
     
     Camera* camera = new Camera(renderer);
@@ -76,8 +87,19 @@ int main(int argc, char** argv)
     // 播放背景音乐（Mix_LoadMUS）
     ResMgr::instance()->play_music("bgm", -1);
 
-    constexpr int TARGET_FPS = 144;
-    const nanoseconds frame_duration(1000000000 / TARGET_FPS);
+    // 帧率策略：vsync 由 SDL_RenderPresent 控制节奏；否则按 target_fps 睡眠等待。
+    // 省电模式把目标帧率上限降至 60 FPS，target_fps <= 0 表示不限制。
+    int effective_fps = config.target_fps;
+    if (config.power_saving) {
+        effective_fps = (effective_fps > 0) ? (effective_fps < 60 ? effective_fps : 60) : 60;
+    }
+    if (effective_fps > 1000) {
+        effective_fps = 1000;
+    }
+    const bool use_frame_limit = !config.vsync && effective_fps > 0;
+    const nanoseconds frame_duration = use_frame_limit
+        ? nanoseconds(1000000000LL / effective_fps)
+        : nanoseconds(0);
     steady_clock::time_point last_tick = steady_clock::now();
 
     while (!is_quit)
@@ -114,9 +136,12 @@ int main(int argc, char** argv)
         SDL_RenderPresent(renderer);
 
         last_tick = frame_start;
-        nanoseconds sleep_duration = frame_duration - (steady_clock::now() - frame_start);
-        if (sleep_duration > nanoseconds(0))
-            std::this_thread::sleep_for(sleep_duration);
+        if (use_frame_limit) {
+            nanoseconds sleep_duration = frame_duration - (steady_clock::now() - frame_start);
+            if (sleep_duration > nanoseconds(0)) {
+                std::this_thread::sleep_for(sleep_duration);
+            }
+        }
     }
 
     // 释放资源
