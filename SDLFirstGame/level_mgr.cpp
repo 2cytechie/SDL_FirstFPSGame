@@ -5,8 +5,13 @@
 #include "level4.h"
 #include "player_ins.h"
 #include "particle_mgr.h"
+#include "boss.h"
+#include "res_mgr.h"
+#include "game_config.h"
 
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
 
 LevelMgr::LevelMgr() = default;
 
@@ -34,6 +39,8 @@ void LevelMgr::destory() {
 	current_level = nullptr;
 	level_name = nullptr;
 
+	clear_heal_drops();
+	boss = nullptr;
 	for (auto& enemy : enemy_list) {
 		delete enemy;
 	}
@@ -46,6 +53,87 @@ void LevelMgr::destory() {
 	pending_remove_enemies.clear();
 	is_win = false;
 	ParticleMgr::instance()->clear();
+}
+
+void LevelMgr::clear_heal_drops() {
+	for (auto& drop : heal_drops) {
+		delete drop.animation;
+	}
+	heal_drops.clear();
+}
+
+void LevelMgr::spawn_heal_drop(const Vector2& pos) {
+	const GameConfig& cfg = GameConfig::instance();
+	if (cfg.drop_heal_amount <= 0 || cfg.drop_heal_lifetime <= 0.0f) return;
+
+	int max_active = std::max(1, cfg.drop_heal_max_active);
+	// 同屏上限：超限时淘汰最早生成的掉落，避免刷屏
+	while ((int)heal_drops.size() >= max_active) {
+		delete heal_drops.front().animation;
+		heal_drops.erase(heal_drops.begin());
+	}
+
+	Animation* anim = ResMgr::instance()->copy_animation(cfg.drop_heal_asset);
+	if (!anim) return;
+	float mag = cfg.drop_heal_magnification > 0.1f ? cfg.drop_heal_magnification : 1.0f;
+	anim->set_size(mag);
+	anim->set_pos(pos);
+	anim->reset();
+
+	HealDrop drop;
+	drop.pos = pos;
+	drop.heal = cfg.drop_heal_amount;
+	drop.age = 0.0f;
+	drop.lifetime = cfg.drop_heal_lifetime;
+	drop.animation = anim;
+	heal_drops.push_back(drop);
+}
+
+void LevelMgr::update_heal_drops(float delta) {
+	const GameConfig& cfg = GameConfig::instance();
+	float radius = std::max(1.0f, cfg.drop_heal_pickup_radius);
+	for (size_t i = 0; i < heal_drops.size();) {
+		HealDrop& drop = heal_drops[i];
+		drop.age += delta;
+		if (drop.animation) {
+			drop.animation->set_pos(drop.pos);
+			drop.animation->on_update(delta);
+		}
+		bool remove = drop.age >= drop.lifetime;
+		if (!remove && player && player->get_hp() < player->get_max_hp()) {
+			Vector2 diff = player->get_pos() - drop.pos;
+			if (diff.length() <= radius) {
+				player->hp_returning(drop.heal);
+				ResMgr::instance()->play_sfx("ui_confirm");
+				remove = true;
+			}
+		}
+		if (remove) {
+			delete drop.animation;
+			heal_drops.erase(heal_drops.begin() + (long)i);
+		}
+		else {
+			++i;
+		}
+	}
+}
+
+void LevelMgr::render_heal_drops(Camera& camera) {
+	for (auto& drop : heal_drops) {
+		if (!drop.animation) continue;
+		drop.animation->set_pos(drop.pos);
+		drop.animation->on_render(camera, true);
+	}
+}
+
+void LevelMgr::spawn_boss() {
+	if (boss) return;
+	const GameConfig& cfg = GameConfig::instance();
+	Vector2 spawn_pos = cfg.boss_spawn.size() >= 2
+		? Vector2(cfg.boss_spawn[0], cfg.boss_spawn[1])
+		: Vector2(15900.0f, -646.0f);
+	boss = new Boss(spawn_pos);
+	enemy_list.push_back(boss);
 }
 
 void LevelMgr::queue_enemy_death(Enemy* enemy) {
@@ -62,9 +150,34 @@ void LevelMgr::destory_enemy(Enemy* enemy) {
 		SDL_Log("destory enemy : %s", enemy->get_name().c_str());
 	}
 
-	// 死亡触发关卡事件：先结算 Buff，再删除对象，避免访问已释放的敌人
-	if (current_level) {
-		current_level->death_buff();
+	bool was_boss = enemy->is_boss();
+	bool has_gravity = enemy->is_gravity_enabled();
+	Vector2 death_pos = enemy->get_pos();
+	const GameConfig& cfg = GameConfig::instance();
+
+	if (was_boss) {
+		// Boss 击败：解除出口封锁并直接进入通关结算（不参与全图死亡增益）
+		boss = nullptr;
+		is_win = true;
+		show_level_name = false;
+		if (cfg.boss_drop_guaranteed) {
+			spawn_heal_drop(death_pos);
+		}
+	}
+	else {
+		// 死亡触发关卡事件：先结算 Buff，再删除对象，避免访问已释放的敌人
+		if (current_level) {
+			current_level->death_buff();
+		}
+		// 普通敌人按概率掉落回血物（替换原固定击杀回血）
+		if (cfg.drop_heal_chance > 0.0f && (float)rand() / (float)RAND_MAX < cfg.drop_heal_chance) {
+			Vector2 drop_pos = death_pos;
+			if (!has_gravity && player) {
+				// 空中敌人掉落到玩家高度，保证可拾取
+				drop_pos.y = player->get_pos().y;
+			}
+			spawn_heal_drop(drop_pos);
+		}
 	}
 
 	if (current_level) {
@@ -140,19 +253,33 @@ void LevelMgr::load_level(int n) {
 	enemy_list = current_level->get_enemy_list();
 	item_list = current_level->get_item_list();
 
-	// 玩家增加血量和攻击力
+	const GameConfig& cfg = GameConfig::instance();
+
+	// 正式游戏按配置倍率缩放敌人基线数值；编辑器保持 JSON 基线
+	if (!edit_mode) {
+		float hp_mult = cfg.get_level_enemy_hp_mult(n);
+		float atk_mult = cfg.get_level_enemy_attack_mult(n);
+		for (Enemy* enemy : enemy_list) {
+			if (enemy) enemy->apply_difficulty(hp_mult, atk_mult);
+		}
+	}
+
+	// 玩家过关成长：按关卡配置重算相对基础值，死亡重试不会重复叠加
 	if (player) {
+		player->apply_level_growth(edit_mode ? 0 : n);
 		player->reset();
-		player->plus_max_hp(25);
-		player->plus_attack(5);
 		// 应用关卡元数据中的出生点
 		if (current_level) {
 			player->set_pos(current_level->get_spawn_point());
 		}
-
 		if (DEBUG) {
-			SDL_Log("player plus max_hp and attack");
+			SDL_Log("player level growth: hp=%d attack=%d", player->get_max_hp(), player->get_damagge());
 		}
+	}
+
+	// 第 4 关末尾生成多阶段 Boss（带开关，编辑器不生成）
+	if (!edit_mode && cfg.boss_enabled && n == cfg.boss_level) {
+		spawn_boss();
 	}
 }
 
@@ -197,6 +324,8 @@ void LevelMgr::clear_objects() {
 	}
 	item_list.clear();
 	pending_remove_enemies.clear();
+	clear_heal_drops();
+	boss = nullptr;
 	if (current_level) {
 		current_level->clear_object_lists();
 	}
@@ -216,11 +345,11 @@ void LevelMgr::separate_enemies() {
 	if (enemy_list.size() < 2) return;
 	for (size_t i = 0; i < enemy_list.size(); i++) {
 		Enemy* a = enemy_list[i];
-		if (!a || a->get_hp() <= 0) continue;
+		if (!a || a->get_hp() <= 0 || a->is_boss()) continue;
 		Vector2 a_size = a->get_hurt_box()->get_size();
 		for (size_t j = i + 1; j < enemy_list.size(); j++) {
 			Enemy* b = enemy_list[j];
-			if (!b || b->get_hp() <= 0) continue;
+			if (!b || b->get_hp() <= 0 || b->is_boss()) continue;
 			Vector2 a_pos = a->get_pos();
 			Vector2 b_pos = b->get_pos();
 			if (std::abs(a_pos.y - b_pos.y) > 80.0f) continue;
@@ -260,6 +389,8 @@ void LevelMgr::on_update(float delta) {
 			if (!player) return;
 			Vector2 dis = player->get_pos() - item->get_pos();
 			if (dis.length() < 500 && dis.x < 10) {
+				// Boss 存活时封锁出口，必须击败 Boss 才能过关
+				if (boss) continue;
 				is_win = true;
 				show_level_name = true;
 				break;
@@ -284,6 +415,7 @@ void LevelMgr::on_update(float delta) {
 	}
 	if (!edit_mode) {
 		separate_enemies();
+		update_heal_drops(delta);
 	}
 	if (!player) return;
 	player->on_update(delta);
@@ -320,6 +452,7 @@ void LevelMgr::on_render(Camera& camera) {
 		for (auto item : item_list) {
 			item->on_render(camera);
 		}
+		render_heal_drops(camera);
 		for (auto enemy : enemy_list) {
 			enemy->on_render(camera);
 		}

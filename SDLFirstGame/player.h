@@ -18,6 +18,9 @@ public:
 
 	void reset();
 
+	// 按关卡配置重算基础属性与过关成长（level_number=0 时保持角色基础值）
+	void apply_level_growth(int level_number);
+
 	void set_dashing(bool flag) {
 		is_dashing = flag;
 		if (flag) {
@@ -109,6 +112,9 @@ private:
 	TTF_Font* font = nullptr;					// 字体
 	Text text_hp;								// 血量
 	Text text_attack;							// 攻击力
+
+	int base_max_hp = 75;						// 角色基础生命上限
+	int base_attack = 0;						// 角色基础攻击力
 
 	bool is_left_key_down = false;
 	bool is_right_key_down = false;

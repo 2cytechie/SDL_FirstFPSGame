@@ -1,15 +1,35 @@
 ﻿#pragma once
 #include "character.h"
 #include <json.hpp>
+#include <algorithm>
+#include <cmath>
 
 class Enemy : public Character {
 public:
 	Enemy(Vector2 revive_pos);
 	Enemy(nlohmann::json& json);
 
-	~Enemy();
+	virtual ~Enemy();
 
 	void init();
+
+	// Boss 标记：用于跳过全图死亡增益、独立结算掉落与出口封锁
+	virtual bool is_boss() const { return false; }
+
+	// 按配置倍率缩放基础数值（只在正式游戏加载时调用，编辑器保持 JSON 基线）
+	void apply_difficulty(float hp_mult, float attack_mult) {
+		if (is_boss()) return;
+		max_hp = std::max(1, (int)std::lround(max_hp * hp_mult));
+		hp = max_hp;
+		Character::attack = std::max(0, (int)std::lround(Character::attack * attack_mult));
+		hit_box->set_damage(Character::attack);
+	}
+
+	// 攻击冷却调整（Boss 阶段切换时使用）
+	void set_attack_cd(float cd) {
+		CD_ATTACK = cd > 0.05f ? cd : 0.05f;
+		timer_attack_cd.set_wait_time(CD_ATTACK);
+	}
 
 	float get_current_animation_time() {
 		if (current_animation) {
@@ -88,7 +108,7 @@ public:
 	void pursuit(Vector2& player_pos);
 	void return_revive();
 
-private:
+protected:
 	StateMachine<Enemy> state_machine;			// 敌人逻辑状态机
 
 	Timer timer_attack_cd;
@@ -103,11 +123,11 @@ private:
 	bool saved_gravity_enabled = true;			// 保存关卡时写回的重力设置（编辑模式会临时关闭重力）
 
 	float MAX_PURSUIT_DIS = 1000;				// 最大追击距离
-	const float SPEED_WALK = 150.0f;			// 行走速度
-	const float SPEED_PURSUIT = 250.0f;			// 追击速度
-	const float ATTACK_DIS = 100.0f;			// 攻击距离
-	const float CD_ATTACK = 2.5f;				// 攻击CD
-	const float PURSUIT_DIS = 400;				// 追击距离
-	const float SPEED_FLY_VERTICAL = 180.0f;	// 飞行敌人垂直追击速度
+	float SPEED_WALK = 150.0f;					// 行走速度
+	float SPEED_PURSUIT = 250.0f;				// 追击速度
+	float ATTACK_DIS = 100.0f;					// 攻击距离
+	float CD_ATTACK = 2.5f;						// 攻击CD
+	float PURSUIT_DIS = 400;					// 追击距离
+	float SPEED_FLY_VERTICAL = 180.0f;			// 飞行敌人垂直追击速度
 
 };

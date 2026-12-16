@@ -84,15 +84,11 @@ void EnemyDeathState::on_enter(Enemy* enemy)
     timer.set_one_shot(true);
     timer.set_on_timeout([enemy]()
         {
-            // 杀死敌人固定回复5点生命
-            if (LevelMgr::instance()->get_player()) {
-                LevelMgr::instance()->get_player()->hp_returning(5);
-            }
-
             if (DEBUG) {
                 SDL_Log("Enemy: %s Death !!!",enemy->get_name().c_str());
             }
 
+            // 击杀回复改为死亡结算时按概率掉落回血物（见 LevelMgr::destory_enemy）
             LevelMgr::instance()->queue_enemy_death(enemy);
         });
     timer.restart();

@@ -7,6 +7,8 @@
 #include "level.h"
 #include <vector>
 
+class Boss;
+
 class LevelMgr : public Singleton<LevelMgr> {
 	friend Singleton<LevelMgr>;
 public:
@@ -16,6 +18,16 @@ public:
 	void remove_enemy(Enemy* enemy);		// 仅移除，不触发死亡事件（编辑模式使用）
 	void destory_item(Item* item);
 	void destory();
+
+	// 击杀掉落回血物
+	void spawn_heal_drop(const Vector2& pos);
+	void update_heal_drops(float delta);
+	void render_heal_drops(Camera& camera);
+	void clear_heal_drops();
+
+	// 第 4 关 Boss 生成（非编辑模式且配置开启）
+	void spawn_boss();
+	Boss* get_boss() { return boss; }
 
 	Player* get_player();
 
@@ -90,6 +102,16 @@ private:
 	float hitstop_timer = 0;					// 命中顿帧剩余时间
 	int total_kills = 0;						// 单局击杀数
 	float run_time = 0;							// 单局用时（秒）
+
+	struct HealDrop {
+		Vector2 pos;
+		int heal = 0;
+		float age = 0.0f;
+		float lifetime = 0.0f;
+		Animation* animation = nullptr;
+	};
+	std::vector<HealDrop> heal_drops;
+	Boss* boss = nullptr;
 
 	void separate_enemies();					// 敌人之间相互分离，避免堆叠
 

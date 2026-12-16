@@ -6,6 +6,7 @@
 #include "scene_mgr.h"
 #include "enemy.h"
 #include "item.h"
+#include "game_config.h"
 
 struct LevelBounds {
 	float min_x = -10000.0f;
@@ -60,8 +61,27 @@ public:
 		has_custom_bounds = true;
 	}
 
-    virtual void death_buff() = 0;
+    virtual void death_buff() {
+        // 全图增益参数来自 config.json；Boss 不参与该增益
+        const GameConfig& cfg = GameConfig::instance();
+        int max_buff = cfg.get_death_buff_max(level_number);
+        if (buff_count >= max_buff) return;
+        buff_count++;
+        int hp_buff = cfg.get_death_buff_hp(level_number);
+        int atk_buff = cfg.get_death_buff_attack(level_number);
+        if (DEBUG) {
+            SDL_Log("Level%d death buff %d/%d: +%d attack, +%d hp", level_number, buff_count, max_buff, atk_buff, hp_buff);
+        }
+        for (Enemy* enemy : enemy_list) {
+            if (enemy && !enemy->is_boss() && enemy->get_hp() > 0) {
+                if (atk_buff != 0) enemy->plus_attack(atk_buff);
+                if (hp_buff != 0) enemy->plus_max_hp(hp_buff);
+            }
+        }
+    }
+
 	virtual void load() {
+        buff_count = 0;
         font = TTF_OpenFont("resources/IPix.ttf", 100);
         name = new Text(level_name, font, { 1280 / 2, 720 / 2 });
 
@@ -170,6 +190,8 @@ public:
 protected:
     std::string level_name;
     std::string level_config_path;
+    int level_number = 1;
+    int buff_count = 0;
 	TTF_Font* font = nullptr;
 	Text* name = nullptr;
 	std::vector<Enemy*> enemy_list;

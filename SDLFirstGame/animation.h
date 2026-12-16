@@ -129,6 +129,22 @@ public:
 		}
 	}
 
+	// 调色渲染：对当前帧纹理乘色（Boss 阶段区分），渲染后恢复原色
+	void on_render_tinted(Camera& camera, bool facing_right, SDL_Color tint) {
+		if (texture) {
+			SDL_SetTextureColorMod(texture, tint.r, tint.g, tint.b);
+			on_render(camera, facing_right);
+			SDL_SetTextureColorMod(texture, 255, 255, 255);
+			return;
+		}
+		if (!animation_list.empty()) {
+			SDL_Texture* tex = animation_list[idx_frame];
+			if (tex) SDL_SetTextureColorMod(tex, tint.r, tint.g, tint.b);
+			on_render(camera, facing_right);
+			if (tex) SDL_SetTextureColorMod(tex, 255, 255, 255);
+		}
+	}
+
 	// 仅用白色 alpha 剪影纹理叠加受击闪白：不透明像素变白，透明区域不着色，半透明边缘保留
 	void on_render_flash(Camera& camera, bool facing_right, Uint8 alpha) {
 		if (!flash_texture || !texture || alpha == 0) return;

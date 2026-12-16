@@ -120,6 +120,9 @@
     <ClCompile Include="victory_scene.cpp">
       <Filter>源文件\scene</Filter>
     </ClCompile>
+    <ClCompile Include="boss.cpp">
+      <Filter>源文件\characer\enemy</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="util.h">
@@ -238,6 +241,9 @@
     </ClInclude>
     <ClInclude Include="victory_scene.h">
       <Filter>头文件\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="boss.h">
+      <Filter>头文件\character\enemy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

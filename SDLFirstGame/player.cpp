@@ -52,6 +52,8 @@ Player::~Player() {
 void Player::init() {
     hp = max_hp;
     Character::attack = 1000 / hit_box->get_size().x;
+    base_max_hp = max_hp;
+    base_attack = Character::attack;
     font = TTF_OpenFont("resources/IPix.ttf", 10);
     hit_box->set_damage(Character::attack);
 
@@ -79,6 +81,14 @@ void Player::clear_input() {
     is_attack_key_down = false;
     jump_buffer_timer = 0;
     attack_buffer_timer = 0;
+}
+
+void Player::apply_level_growth(int level_number) {
+    const GameConfig& cfg = GameConfig::instance();
+    max_hp = base_max_hp + cfg.get_player_hp_bonus(level_number);
+    Character::attack = base_attack + cfg.get_player_attack_bonus(level_number);
+    hp = max_hp;
+    hit_box->set_damage(Character::attack);
 }
 
 void Player::reset() {
