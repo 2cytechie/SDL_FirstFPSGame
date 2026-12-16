@@ -89,8 +89,15 @@ void Character::decrease_hp(int damage) {
 		Vector2 box_size = hurt_box->get_size();
 		ParticleMgr::instance()->spawn_damage_number(
 			Vector2(box_pos.x, box_pos.y - box_size.y / 2 - 10), actual_damage, color);
-		ParticleMgr::instance()->spawn_hit_burst(
-			Vector2(box_pos.x, box_pos.y), color, hp <= 0 ? 16 : 6);
+		if (hp <= 0) {
+			// pixelfx 死亡烟尘以脚底为锚点
+			ParticleMgr::instance()->spawn_death_fx(
+				Vector2(box_pos.x, box_pos.y + box_size.y / 2));
+		}
+		else {
+			ParticleMgr::instance()->spawn_hit_fx(
+				Vector2(box_pos.x, box_pos.y));
+		}
 	}
 
 	if (hp > 0) {
@@ -137,19 +144,18 @@ void Character::on_render(Camera& camera) {
 	// 绘制动画
 	if (current_animation) {
 		current_animation->on_render(camera, is_facing_right);
-	}
 
-	// 受击闪白覆盖
-	if (hit_flash_timer > 0) {
-		Vector2 box_pos = hurt_box->get_pos();
-		Vector2 box_size = hurt_box->get_size();
-		SDL_Rect flash_rect{
-			(int)(box_pos.x - box_size.x / 2),
-			(int)(box_pos.y - box_size.y / 2),
-			(int)box_size.x,
-			(int)box_size.y
-		};
-		camera.fill_rect(&flash_rect, SDL_Color{ 255,255,255,170 });
+		// 受击闪白：按当前帧的白色 alpha 剪影叠加，仅影响精灵不透明/半透明像素
+		if (hit_flash_timer > 0) {
+			float duration = GameConfig::instance().hit_flash_time;
+			float ratio = duration > 0 ? hit_flash_timer / duration : 0.0f;
+			if (ratio > 1.0f) ratio = 1.0f;
+			if (ratio < 0.0f) ratio = 0.0f;
+			Uint8 alpha = (Uint8)(170.0f * ratio);
+			if (alpha > 0) {
+				current_animation->on_render_flash(camera, is_facing_right, alpha);
+			}
+		}
 	}
 }
 

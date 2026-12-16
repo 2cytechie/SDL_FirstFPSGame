@@ -13,11 +13,5 @@
   "combo_window": 0.55,
   "combo_time_scale": 0.85,
   "combo_damage_1": 1.15,
-  "combo_damage_2": 1.5,
-  "projectile_speed": 1100.0,
-  "projectile_cooldown": 0.28,
-  "projectile_life": 1.6,
-  "projectile_size": 14.0,
-  "projectile_damage_mult": 1.0,
-  "projectile_max": 64
+  "combo_damage_2": 1.5
 }

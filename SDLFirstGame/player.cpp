@@ -3,7 +3,6 @@
 #include "player_state_node.h"
 #include "level_mgr.h"
 #include "game_config.h"
-#include "projectile_mgr.h"
 
 #include <cmath>
 
@@ -89,7 +88,6 @@ void Player::reset() {
     is_dashing = false;
     is_invulnerable = false;
     is_jump_key_down = false;
-    weapon = Weapon::Melee;
     combo_step = 0;
     combo_timer = 0;
     hit_flash_timer = 0;
@@ -138,11 +136,6 @@ void Player::on_input(const SDL_Event& msg) {
         case SDLK_RIGHT:
         case SDLK_d:
             is_right_key_down = true;
-            break;
-        case SDLK_q:
-            if (!msg.key.repeat) {
-                toggle_weapon();
-            }
             break;
         case SDLK_F1:
             if (DEBUG) {
@@ -199,18 +192,13 @@ void Player::on_input(const SDL_Event& msg) {
 void Player::on_update(float delta) {
     state_machine.on_update(delta);
 
-    // 近战连段保持窗口
-    if (combo_timer > 0) {
+    // 近战连段保持窗口（完整攻击动画播放期间不消耗，避免连段在动画结束前过期）
+    if (!is_attacking && combo_timer > 0) {
         combo_timer -= delta;
         if (combo_timer <= 0 && combo_step != 0) {
             combo_step = 0;
             hit_box->set_damage(Character::attack);
         }
-    }
-
-    // 远程武器射击
-    if (hp > 0 && weapon == Weapon::Ranged && !is_dashing && can_fire_ranged()) {
-        fire_ranged();
     }
 
     jump_buffer_timer -= delta;
@@ -306,21 +294,6 @@ void Player::on_render(Camera& camera) {
     };
     camera.draw_text(&text_attack);
     camera.fill_rect(&rect_attack, color_attack);
-
-    // 武器 / 连段提示
-    SDL_Color color_weapon = { 20,20,20,255 };
-    std::string tex_weapon = u8"武器(Q切换): ";
-    if (weapon == Weapon::Ranged) {
-        tex_weapon += u8"远程";
-    }
-    else {
-        tex_weapon += u8"近战";
-        if (combo_step > 0) {
-            tex_weapon += u8" 连击 x" + std::to_string(combo_step + 1);
-        }
-    }
-    text_weapon.set(tex_weapon.c_str(), font, Vector2(camera_pos.x + 20, camera_pos.y + 20), Text::TextType::Left, color_weapon);
-    camera.draw_text(&text_weapon);
 }
 
 void Player::on_hurt() {
@@ -359,30 +332,6 @@ void Player::attack() {
     is_attack_cd_comp = false;
     attack_buffer_timer = 0;
     hit_box->set_enabled(true);
-}
-
-void Player::fire_ranged() {
-    const GameConfig& cfg = GameConfig::instance();
-    timer_attack_cd.set_wait_time(cfg.projectile_cooldown);
-    timer_attack_cd.restart();
-    is_attack_cd_comp = false;
-    attack_buffer_timer = 0;
-
-    Vector2 spawn_pos = pos;
-    spawn_pos.x += is_facing_right ? 30.0f : -30.0f;
-    spawn_pos.y -= hurt_box->get_size().y * 0.55f;
-    Vector2 vel(is_facing_right ? cfg.projectile_speed : -cfg.projectile_speed, 0.0f);
-    int damage = (int)(Character::attack * cfg.projectile_damage_mult);
-    if (damage < 1) damage = 1;
-    ProjectileMgr::instance()->spawn_player_projectile(spawn_pos, vel, damage);
-    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("player_attack_2"), 0);
-}
-
-void Player::toggle_weapon() {
-    if (is_attacking || is_dashing) return;
-    weapon = (weapon == Weapon::Melee) ? Weapon::Ranged : Weapon::Melee;
-    attack_buffer_timer = 0;
-    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
 }
 
 void Player::jump() {

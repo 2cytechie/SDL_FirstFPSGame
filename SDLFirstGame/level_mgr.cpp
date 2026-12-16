@@ -5,7 +5,6 @@
 #include "level4.h"
 #include "player_ins.h"
 #include "particle_mgr.h"
-#include "projectile_mgr.h"
 
 #include <cmath>
 
@@ -47,7 +46,6 @@ void LevelMgr::destory() {
 	pending_remove_enemies.clear();
 	is_win = false;
 	ParticleMgr::instance()->clear();
-	ProjectileMgr::instance()->clear();
 }
 
 void LevelMgr::queue_enemy_death(Enemy* enemy) {

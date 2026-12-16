@@ -4,7 +4,7 @@
 #include <string>
 #include "json.hpp"
 
-// 战斗表现与武器参数集中配置，可通过 resources/config.json 覆盖默认值
+// 战斗表现参数集中配置，可通过 resources/config.json 覆盖默认值
 struct GameConfig {
 	float enemy_hitstop = 0.035f;			// 命中敌人顿帧
 	float enemy_death_hitstop = 0.06f;		// 击杀顿帧
@@ -24,13 +24,6 @@ struct GameConfig {
 	float combo_time_scale = 0.85f;			// 后续连段动画时长倍率
 	float combo_damage_1 = 1.15f;			// 第二段伤害倍率
 	float combo_damage_2 = 1.5f;			// 第三段伤害倍率
-
-	float projectile_speed = 1100.0f;		// 远程弹道速度
-	float projectile_cooldown = 0.28f;		// 远程射击冷却
-	float projectile_life = 1.6f;			// 弹道存活时间
-	float projectile_size = 14.0f;			// 弹道尺寸
-	float projectile_damage_mult = 1.0f;	// 远程伤害倍率
-	int projectile_max = 64;				// 同屏最大弹道数
 
 	static GameConfig& instance() {
 		static GameConfig config;
@@ -70,12 +63,6 @@ struct GameConfig {
 			set_float("combo_time_scale", combo_time_scale);
 			set_float("combo_damage_1", combo_damage_1);
 			set_float("combo_damage_2", combo_damage_2);
-			set_float("projectile_speed", projectile_speed);
-			set_float("projectile_cooldown", projectile_cooldown);
-			set_float("projectile_life", projectile_life);
-			set_float("projectile_size", projectile_size);
-			set_float("projectile_damage_mult", projectile_damage_mult);
-			set_int("projectile_max", projectile_max);
 		}
 		catch (...) {
 			// 配置错误时保留默认值

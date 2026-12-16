@@ -149,7 +149,6 @@
     <ClCompile Include="player_state_node.cpp" />
     <ClCompile Include="res_mgr.cpp" />
     <ClCompile Include="particle_mgr.cpp" />
-    <ClCompile Include="projectile_mgr.cpp" />
     <ClCompile Include="victory_scene.cpp" />
     <ClCompile Include="vector2.h" />
   </ItemGroup>
@@ -192,7 +191,6 @@
     <ClInclude Include="level3.h" />
     <ClInclude Include="level4.h" />
     <ClInclude Include="particle_mgr.h" />
-    <ClInclude Include="projectile_mgr.h" />
     <ClInclude Include="victory_scene.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

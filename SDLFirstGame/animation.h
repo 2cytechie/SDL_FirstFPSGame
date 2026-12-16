@@ -32,14 +32,19 @@ public:
 
 	~Animation() = default;
 
-	void load(SDL_Texture* texture, int animation_frame) {
+	void load(SDL_Texture* texture, int animation_frame, SDL_Texture* flash_texture = nullptr) {
 		if (this->texture) {
 			SDL_DestroyTexture(this->texture);
 			this->texture = nullptr;
 			SDL_Log("ReLoad Texture !!! ");
 		}
+		if (this->flash_texture) {
+			SDL_DestroyTexture(this->flash_texture);
+			this->flash_texture = nullptr;
+		}
 
 		this->texture = texture;
+		this->flash_texture = flash_texture;
 		frame_count = animation_frame;
 		timer.set_wait_time(0.15f);
 		int width, height;
@@ -66,7 +71,7 @@ public:
 	Animation* copy() {
 		if (texture) {
 			Animation* new_animation = new Animation();
-			new_animation->load(texture, frame_count);
+			new_animation->load(texture, frame_count, flash_texture);
 			return new_animation;
 		}
 		if (animation_list.size() > 0) {
@@ -124,6 +129,29 @@ public:
 		}
 	}
 
+	// 仅用白色 alpha 剪影纹理叠加受击闪白：不透明像素变白，透明区域不着色，半透明边缘保留
+	void on_render_flash(Camera& camera, bool facing_right, Uint8 alpha) {
+		if (!flash_texture || !texture || alpha == 0) return;
+
+		SDL_RendererFlip flip = facing_right ? SDL_FLIP_NONE : SDL_FLIP_HORIZONTAL;
+		SDL_Rect rect_src;
+		rect_src.x = idx_frame * frame_size.x;
+		rect_src.y = 0;
+		rect_src.w = frame_size.x;
+		rect_src.h = frame_size.y;
+
+		SDL_FRect rect_dst;
+		rect_dst.x = (int)pos.x - size.x / 2;
+		rect_dst.y = (anchor_mode == AnchorMode::Centered) ? (int)pos.y - size.y / 2 : (int)pos.y - size.y;
+		rect_dst.w = size.x;
+		rect_dst.h = size.y;
+
+		SDL_SetTextureBlendMode(flash_texture, SDL_BLENDMODE_BLEND);
+		SDL_SetTextureAlphaMod(flash_texture, alpha);
+		camera.render_texture(flash_texture, &rect_src, &rect_dst, 0, nullptr, flip);
+		SDL_SetTextureAlphaMod(flash_texture, 255);
+	}
+
 	void reset() {
 		timer.restart();
 		idx_frame = 0;
@@ -166,8 +194,8 @@ public:
 	}
 
 	float get_time() {
-		// 不知道为啥
-		return timer.get_wait_time() * frame_count / 2;
+		// 整段动画播放一轮所需时间，保证攻击等状态覆盖完整动画帧
+		return timer.get_wait_time() * frame_count;
 	}
 
 	void set_on_finished(std::function<void()> on_finished) {
@@ -187,6 +215,7 @@ private:
 	size_t frame_count = 0;
 	size_t idx_frame = 0;
 	SDL_Texture* texture = nullptr;
+	SDL_Texture* flash_texture = nullptr;						// 受击闪白用白色 alpha 剪影
 	std::vector<SDL_Texture*> animation_list;					// GIF格式
 	std::function<void()> on_finished;
 	AnchorMode anchor_mode = AnchorMode::BottomCentered;
