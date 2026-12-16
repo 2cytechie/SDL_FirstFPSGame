@@ -361,3 +361,47 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ---------------------------------------------------------------------------
+# Project-specific ignores for SDL_FirstFPSGame
+# ---------------------------------------------------------------------------
+
+# Task/tool attachments and uploaded screenshots
+.attachments/
+attachments/
+/.trae/
+
+# Local debug screenshots and captures
+/screenshots/
+/screenshot/
+/captures/
+*.screenshot.png
+
+# Extra IDE / editor files
+.vscode/
+.idea/
+.history/
+*.code-workspace
+
+# Temporary scripts, caches and editor backup files
+/tmp/
+/temp/
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*.autosave
+*.~*
+~$*
+*.pyc
+__pycache__/
+*.cache
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
