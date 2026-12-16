@@ -27,6 +27,7 @@ public:
 	}
 
 	bool can_attack(const Vector2& player_pos) {
+		if (hp <= 0) return false;
 		Vector2 direction = player_pos - pos;
 		bool in_range = (direction.length() <= ATTACK_DIS);
 		bool facing_player = (is_facing_right && direction.x > 0) ||
@@ -34,6 +35,8 @@ public:
 
 		return is_attack_cd_comp && !is_attacking && in_range && facing_player;
 	}
+
+	bool can_move_horizontally(float dir) const;
 
 	bool can_pursuit(const Vector2& player_pos) {
 		if ((pos - pos_revive).length() > MAX_PURSUIT_DIS) {
@@ -48,7 +51,10 @@ public:
 	}
 
 	bool finish_retrun() {
-		return std::abs(pos.x - pos_revive.x) < 10.0f;
+		if (enable_gravity) {
+			return std::abs(pos.x - pos_revive.x) < 10.0f;
+		}
+		return (pos - pos_revive).length() < 16.0f;
 	}
 
 	Vector2& get_revive_pos() {
@@ -94,5 +100,6 @@ private:
 	const float ATTACK_DIS = 100.0f;			// 攻击距离
 	const float CD_ATTACK = 2.5f;				// 攻击CD
 	const float PURSUIT_DIS = 400;				// 追击距离
+	const float SPEED_FLY_VERTICAL = 180.0f;	// 飞行敌人垂直追击速度
 
 };

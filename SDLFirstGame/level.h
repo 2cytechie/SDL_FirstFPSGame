@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <fstream>
+#include <algorithm>
 #include "scene_mgr.h"
 #include "enemy.h"
 #include "item.h"
@@ -10,8 +11,8 @@ class Level {
 public:
 	Level() = default;
 
-	~Level() {
-		TTF_CloseFont(font);
+	virtual ~Level() {
+		if (font) TTF_CloseFont(font);
 		delete name;
         enemy_list.clear();
         item_list.clear();
@@ -29,6 +30,10 @@ public:
 	void clear_object_lists() {
 		enemy_list.clear();
 		item_list.clear();
+	}
+
+	void remove_enemy_from_list(Enemy* enemy) {
+		enemy_list.erase(std::remove(enemy_list.begin(), enemy_list.end(), enemy), enemy_list.end());
 	}
 
     virtual void death_buff() = 0;

@@ -114,6 +114,15 @@
     <ClCompile Include="edit_scene.cpp">
       <Filter>源文件\scene</Filter>
     </ClCompile>
+    <ClCompile Include="particle_mgr.cpp">
+      <Filter>源文件\manager</Filter>
+    </ClCompile>
+    <ClCompile Include="projectile_mgr.cpp">
+      <Filter>源文件\manager</Filter>
+    </ClCompile>
+    <ClCompile Include="victory_scene.cpp">
+      <Filter>源文件\scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="util.h">
@@ -217,6 +226,24 @@
     </ClInclude>
     <ClInclude Include="level2.h">
       <Filter>头文件\level</Filter>
+    </ClInclude>
+    <ClInclude Include="level3.h">
+      <Filter>头文件\level</Filter>
+    </ClInclude>
+    <ClInclude Include="level4.h">
+      <Filter>头文件\level</Filter>
+    </ClInclude>
+    <ClInclude Include="game_config.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="particle_mgr.h">
+      <Filter>头文件\manager</Filter>
+    </ClInclude>
+    <ClInclude Include="projectile_mgr.h">
+      <Filter>头文件\manager</Filter>
+    </ClInclude>
+    <ClInclude Include="victory_scene.h">
+      <Filter>头文件\scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,7 +1,13 @@
 ﻿#include "level_mgr.h"
 #include "level1.h"
 #include "level2.h"
+#include "level3.h"
+#include "level4.h"
 #include "player_ins.h"
+#include "particle_mgr.h"
+#include "projectile_mgr.h"
+
+#include <cmath>
 
 LevelMgr::LevelMgr() = default;
 
@@ -40,6 +46,8 @@ void LevelMgr::destory() {
 	item_list.clear();
 	pending_remove_enemies.clear();
 	is_win = false;
+	ParticleMgr::instance()->clear();
+	ProjectileMgr::instance()->clear();
 }
 
 void LevelMgr::queue_enemy_death(Enemy* enemy) {
@@ -61,16 +69,23 @@ void LevelMgr::destory_enemy(Enemy* enemy) {
 		current_level->death_buff();
 	}
 
+	if (current_level) {
+		current_level->remove_enemy_from_list(enemy);
+	}
 	auto it = std::find_if(enemy_list.begin(), enemy_list.end(),
 		[enemy](Enemy* e) { return e == enemy; });
 	if (it != enemy_list.end()) {
 		delete* it;
 		enemy_list.erase(it);
 	}
+	total_kills++;
 }
 
 void LevelMgr::remove_enemy(Enemy* enemy) {
 	if (!enemy) return;
+	if (current_level) {
+		current_level->remove_enemy_from_list(enemy);
+	}
 	auto it = std::find_if(enemy_list.begin(), enemy_list.end(),
 		[enemy](Enemy* e) { return e == enemy; });
 	if (it != enemy_list.end()) {
@@ -114,6 +129,8 @@ void LevelMgr::load_level(int n) {
 	switch (n) {
 	case 1: current_level = new Level1();	break;
 	case 2: current_level = new Level2();	break;
+	case 3: current_level = new Level3();	break;
+	case 4: current_level = new Level4();	break;
 
 	default:
 		SDL_Log("level_num ERROR !!! n = %d", n);
@@ -162,12 +179,40 @@ void LevelMgr::clear_objects() {
 	hitstop_timer = 0;
 }
 
-void LevelMgr::trigger_hit_feedback(float shake_strength, float hit_stop) {
+void LevelMgr::trigger_hit_feedback(float shake_strength, float hit_stop, float shake_duration) {
 	if (active_camera) {
-		active_camera->add_shake(shake_strength);
+		active_camera->add_shake(shake_strength, shake_duration);
 	}
 	if (hit_stop > hitstop_timer) {
 		hitstop_timer = hit_stop;
+	}
+}
+
+void LevelMgr::separate_enemies() {
+	if (enemy_list.size() < 2) return;
+	for (size_t i = 0; i < enemy_list.size(); i++) {
+		Enemy* a = enemy_list[i];
+		if (!a || a->get_hp() <= 0) continue;
+		Vector2 a_size = a->get_hurt_box()->get_size();
+		for (size_t j = i + 1; j < enemy_list.size(); j++) {
+			Enemy* b = enemy_list[j];
+			if (!b || b->get_hp() <= 0) continue;
+			Vector2 a_pos = a->get_pos();
+			Vector2 b_pos = b->get_pos();
+			if (std::abs(a_pos.y - b_pos.y) > 80.0f) continue;
+
+			Vector2 b_size = b->get_hurt_box()->get_size();
+			float min_dist = (a_size.x + b_size.x) * 0.5f * 0.85f;
+			float dx = b_pos.x - a_pos.x;
+			float abs_dx = std::abs(dx);
+			if (abs_dx >= min_dist) continue;
+
+			float sign = dx > 0 ? 1.0f : (dx < 0 ? -1.0f : ((i + j) % 2 == 0 ? 1.0f : -1.0f));
+			float push = (min_dist - abs_dx) * 0.5f;
+			if (push > 2.0f) push = 2.0f;
+			a->set_pos(Vector2(a_pos.x - sign * push, a_pos.y));
+			b->set_pos(Vector2(b_pos.x + sign * push, b_pos.y));
+		}
 	}
 }
 
@@ -178,6 +223,10 @@ void LevelMgr::on_update(float delta) {
 		hitstop_timer -= delta;
 		if (hitstop_timer < 0) hitstop_timer = 0;
 		return;
+	}
+
+	if (SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::GameOn) {
+		run_time += delta;
 	}
 
 	bool edit_mode = SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Edit;
@@ -208,6 +257,9 @@ void LevelMgr::on_update(float delta) {
 				destory_enemy(enemy);
 			}
 		}
+	}
+	if (!edit_mode) {
+		separate_enemies();
 	}
 	if (!player) return;
 	player->on_update(delta);

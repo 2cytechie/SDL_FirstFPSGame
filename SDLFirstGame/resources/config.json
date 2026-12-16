@@ -1,0 +1,23 @@
+{
+  "enemy_hitstop": 0.035,
+  "enemy_death_hitstop": 0.06,
+  "player_hitstop": 0.05,
+  "player_death_hitstop": 0.08,
+  "enemy_shake": 4.0,
+  "enemy_death_shake": 8.0,
+  "player_shake": 7.0,
+  "player_death_shake": 11.0,
+  "enemy_shake_duration": 0.22,
+  "player_shake_duration": 0.22,
+  "hit_flash_time": 0.08,
+  "combo_window": 0.55,
+  "combo_time_scale": 0.85,
+  "combo_damage_1": 1.15,
+  "combo_damage_2": 1.5,
+  "projectile_speed": 1100.0,
+  "projectile_cooldown": 0.28,
+  "projectile_life": 1.6,
+  "projectile_size": 14.0,
+  "projectile_damage_mult": 1.0,
+  "projectile_max": 64
+}

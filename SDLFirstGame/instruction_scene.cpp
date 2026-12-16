@@ -17,7 +17,8 @@ void InstructionScene::on_enter() {
 	instructions.push_back(Text(u8"  移动:    A  D  左右移动", font, { window_size.x / 16,window_size.y / 16 * 6 }, Text::TextType::Left));
 	instructions.push_back(Text(u8"  跳跃:    空格 或 W", font, { window_size.x / 16,window_size.y / 16 * 7 }, Text::TextType::Left));
 	instructions.push_back(Text(u8"  闪避:    左 Shift 或 S", font, { window_size.x / 16,window_size.y / 16 * 8 }, Text::TextType::Left));
-	instructions.push_back(Text(u8"  攻击:    鼠标左键", font, { window_size.x / 16,window_size.y / 16 * 9 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  攻击:    鼠标左键（近战连段 / 远程射击）", font, { window_size.x / 16,window_size.y / 16 * 9 }, Text::TextType::Left));
+	instructions.push_back(Text(u8"  切换武器: Q（近战 / 远程）", font, { window_size.x / 16,window_size.y / 16 * 10 }, Text::TextType::Left));
 
 	instructions.push_back(Text(u8"制作人名单:", font, { window_size.x / 16,window_size.y / 16 * 13 }, Text::TextType::Left));
 	instructions.push_back(Text(u8"2cytechie", font_min, { window_size.x / 16,window_size.y / 16 * 14 }, Text::TextType::Left));

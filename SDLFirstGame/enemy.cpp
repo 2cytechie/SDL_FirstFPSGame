@@ -2,6 +2,10 @@
 #include "res_mgr.h"
 #include "enemy_state_node.h"
 #include "level_mgr.h"
+#include "collision_mgr.h"
+#include "game_config.h"
+
+#include <algorithm>
 
 Enemy::Enemy(Vector2 revive_pos) {
 	pos_revive = revive_pos;
@@ -210,6 +214,7 @@ void Enemy::on_hurt() {
 	is_attack_cd_comp = true;
 	hit_box->set_enabled(false);
 
+	const GameConfig& cfg = GameConfig::instance();
 	if (hp > 0) {
 		// 被击退
 		if (Player* player = LevelMgr::instance()->get_player()) {
@@ -217,18 +222,19 @@ void Enemy::on_hurt() {
 			velocity.x = dir * 150.0f;
 		}
 		state_machine.switch_state("TakeHit");
-		LevelMgr::instance()->trigger_hit_feedback(4.0f, 0.035f);
+		LevelMgr::instance()->trigger_hit_feedback(cfg.enemy_shake, cfg.enemy_hitstop, cfg.enemy_shake_duration);
 	}
 	else {
 		// 死亡反馈：立即进入死亡状态，避免受击动画延迟死亡表现
 		state_machine.switch_state("Death");
 		Mix_PlayChannel(-1, ResMgr::instance()->find_audio("enemy_takehit"), 0);
-		LevelMgr::instance()->trigger_hit_feedback(8.0f, 0.06f);
+		LevelMgr::instance()->trigger_hit_feedback(cfg.enemy_death_shake, cfg.enemy_death_hitstop, cfg.enemy_shake_duration);
 	}
 }
 
 void Enemy::attack() {
-	velocity.x = 0;
+	if (hp <= 0) return;
+	velocity = Vector2(0, 0);
 	timer_attack_cd.restart();
 	is_attack_cd_comp = false;
 	hit_box->set_enabled(true);
@@ -238,22 +244,72 @@ void Enemy::take_hit() {
 
 }
 
+bool Enemy::can_move_horizontally(float dir) const {
+	// 飞行敌人不受平台边缘限制
+	if (!enable_gravity) return true;
+	return CollisionMgr::instance()->has_ground_ahead(pos, hurt_box->get_size().x * 0.45f, dir, 24.0f);
+}
+
 void Enemy::walk() {
-	is_facing_right = (pos.x - pos_revive.x) < 0;
+	bool dir_right = (pos.x - pos_revive.x) < 0;
+	if (!can_move_horizontally(dir_right ? 1.0f : -1.0f)) {
+		is_facing_right = !dir_right;
+		velocity.x = 0;
+		return;
+	}
+	is_facing_right = dir_right;
 	velocity.x = is_facing_right ? SPEED_WALK : -SPEED_WALK;
 }
 
 void Enemy::idle() {
 	velocity.x = 0;
+	if (!enable_gravity) {
+		velocity.y = 0;
+	}
 }
 
 void Enemy::pursuit(Vector2& player_pos) {
 	is_facing_right = (player_pos.x - pos.x) > 0;
+	if (!enable_gravity) {
+		// 飞行敌人：水平追向玩家，并保持略高于玩家的高度
+		Vector2 distance = player_pos - pos;
+		if (std::abs(distance.x) > 6.0f) {
+			velocity.x = is_facing_right ? SPEED_PURSUIT : -SPEED_PURSUIT;
+		}
+		else {
+			velocity.x = 0;
+		}
+		float target_y = player_pos.y - 90.0f;
+		float dy = target_y - pos.y;
+		float vy = dy * 2.0f;
+		vy = std::max(-SPEED_FLY_VERTICAL, std::min(SPEED_FLY_VERTICAL, vy));
+		velocity.y = vy;
+		return;
+	}
+
+	if (!can_move_horizontally(is_facing_right ? 1.0f : -1.0f)) {
+		velocity.x = 0;
+		return;
+	}
 	velocity.x = is_facing_right ? SPEED_PURSUIT : -SPEED_PURSUIT;
 }
 
 void Enemy::return_revive() {
 	is_facing_right = (pos.x - pos_revive.x) < 0;
+	if (!enable_gravity) {
+		Vector2 distance = pos_revive - pos;
+		if (distance.length() < 4.0f) {
+			velocity = Vector2(0, 0);
+			return;
+		}
+		Vector2 dir = distance.normalize();
+		velocity = dir * SPEED_WALK;
+		return;
+	}
+	if (!can_move_horizontally(is_facing_right ? 1.0f : -1.0f)) {
+		velocity.x = 0;
+		return;
+	}
 	velocity.x = is_facing_right ? SPEED_WALK : -SPEED_WALK;
 }
 

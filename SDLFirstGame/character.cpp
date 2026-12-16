@@ -1,6 +1,8 @@
 ﻿#include "character.h"
 #include "collision_mgr.h"
 #include "res_mgr.h"
+#include "game_config.h"
+#include "particle_mgr.h"
 
 Character::Character() {
 	hit_box = CollisionMgr::instance()->creat();
@@ -75,8 +77,22 @@ Character::~Character() {
 }
 
 void Character::decrease_hp(int damage) {
-	if (is_invulnerable) return;
+	// 已死亡或处于无敌状态时不再结算伤害，避免死亡后重复受击
+	if (is_invulnerable || hp <= 0) return;
+	int actual_damage = damage > hp ? hp : damage;
 	hp = hp - damage < 0 ? 0 : hp - damage;
+	hit_flash_timer = GameConfig::instance().hit_flash_time;
+
+	if (actual_damage > 0) {
+		SDL_Color color = get_damage_color();
+		Vector2 box_pos = hurt_box->get_pos();
+		Vector2 box_size = hurt_box->get_size();
+		ParticleMgr::instance()->spawn_damage_number(
+			Vector2(box_pos.x, box_pos.y - box_size.y / 2 - 10), actual_damage, color);
+		ParticleMgr::instance()->spawn_hit_burst(
+			Vector2(box_pos.x, box_pos.y), color, hp <= 0 ? 16 : 6);
+	}
+
 	if (hp > 0) {
 		make_invulnerable();
 	}
@@ -99,6 +115,10 @@ void Character::on_update(float delta) {
 	pos += velocity * delta;
 
 	timer_invulnerable_status.on_update(delta);
+	if (hit_flash_timer > 0) {
+		hit_flash_timer -= delta;
+		if (hit_flash_timer < 0) hit_flash_timer = 0;
+	}
 
 	Vector2 pos_hurt_box = {
 		pos.x,
@@ -115,8 +135,22 @@ void Character::on_update(float delta) {
 
 void Character::on_render(Camera& camera) {
 	// 绘制动画
-	if (!current_animation) return;
-	current_animation->on_render(camera, is_facing_right);
+	if (current_animation) {
+		current_animation->on_render(camera, is_facing_right);
+	}
+
+	// 受击闪白覆盖
+	if (hit_flash_timer > 0) {
+		Vector2 box_pos = hurt_box->get_pos();
+		Vector2 box_size = hurt_box->get_size();
+		SDL_Rect flash_rect{
+			(int)(box_pos.x - box_size.x / 2),
+			(int)(box_pos.y - box_size.y / 2),
+			(int)box_size.x,
+			(int)box_size.y
+		};
+		camera.fill_rect(&flash_rect, SDL_Color{ 255,255,255,170 });
+	}
 }
 
 // 受击后

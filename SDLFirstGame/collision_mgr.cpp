@@ -55,6 +55,22 @@ void CollisionMgr::process_collide() {
 	}
 }
 
+bool CollisionMgr::has_ground_ahead(const Vector2& feet_pos, float half_width, float dir, float probe_distance) {
+	float probe_x = feet_pos.x + dir * (half_width + probe_distance);
+	for (CollisionBox* box : collision_box_list) {
+		if (!box || !box->enabled) continue;
+		// 地形碰撞箱：layer_src = None, layer_dst = Item
+		if (box->layer_src != CollisionLayer::None || box->layer_dst != CollisionLayer::Item) continue;
+		float top = box->pos.y - box->size.y / 2;
+		float left = box->pos.x - box->size.x / 2;
+		float right = box->pos.x + box->size.x / 2;
+		if (probe_x >= left && probe_x <= right && top >= feet_pos.y - 40.0f && top <= feet_pos.y + 16.0f) {
+			return true;
+		}
+	}
+	return false;
+}
+
 void CollisionMgr::on_debug_render(Camera& camera) {
 	for (CollisionBox* collision_box : collision_box_list)
 	{

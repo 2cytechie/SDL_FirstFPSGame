@@ -48,7 +48,12 @@ void EnemyAttackState::on_update(Enemy* enemy, float delta) {
         enemy->switch_state("Death");
     else if (!enemy->get_attacking())
     {
-        Vector2 player_pos = LevelMgr::instance()->get_player()->get_pos();
+        Player* player = LevelMgr::instance()->get_player();
+        if (!player) {
+            enemy->switch_state("Idle");
+            return;
+        }
+        Vector2 player_pos = player->get_pos();
         if (enemy->can_pursuit(player_pos)) {
             enemy->switch_state("Pursuit");
         }
@@ -104,7 +109,8 @@ void EnemyIdleState::on_enter(Enemy* enemy)
     timer.set_wait_time(range_randomF(2.0f,4.0f));
     timer.set_one_shot(true);
     timer.set_on_timeout([enemy]() {
-        if (SceneMgr::instance()->get_scene_type() != SceneMgr::SceneType::Edit) {
+        if (SceneMgr::instance()->get_scene_type() != SceneMgr::SceneType::Edit &&
+            enemy->is_gravity_enabled()) {
             enemy->switch_state("Walk");
         }
         });
@@ -116,7 +122,9 @@ void EnemyIdleState::on_enter(Enemy* enemy)
 void EnemyIdleState::on_update(Enemy* enemy, float delta)
 {
     timer.on_update(delta);
-    Vector2 player_pos = LevelMgr::instance()->get_player()->get_pos();
+    Player* player = LevelMgr::instance()->get_player();
+    if (!player) return;
+    Vector2 player_pos = player->get_pos();
 
     if (SceneMgr::instance()->get_scene_type() != SceneMgr::SceneType::Edit) {
         if (enemy->get_hp() <= 0)
@@ -147,6 +155,9 @@ void EnemyTakeHitState::on_enter(Enemy* enemy) {
 
 void EnemyTakeHitState::on_update(Enemy* enemy, float delta) {
     timer.on_update(delta);
+    if (enemy->get_hp() <= 0) {
+        enemy->switch_state("Death");
+    }
 }
 
 void EnemyWalkState::on_enter(Enemy* enemy)
@@ -166,7 +177,9 @@ void EnemyWalkState::on_enter(Enemy* enemy)
 void EnemyWalkState::on_update(Enemy* enemy, float delta)
 {
     timer.on_update(delta);
-    Vector2 player_pos = LevelMgr::instance()->get_player()->get_pos();
+    Player* player = LevelMgr::instance()->get_player();
+    if (!player) return;
+    Vector2 player_pos = player->get_pos();
 
     if (enemy->get_hp() <= 0)
         enemy->switch_state("Death");
@@ -188,7 +201,9 @@ void EnemyPursuitState::on_enter(Enemy* enemy)
 
 void EnemyPursuitState::on_update(Enemy* enemy, float delta)
 {
-    Vector2 player_pos = LevelMgr::instance()->get_player()->get_pos();
+    Player* player = LevelMgr::instance()->get_player();
+    if (!player) return;
+    Vector2 player_pos = player->get_pos();
     enemy->pursuit(player_pos);
 
     if (enemy->get_hp() <= 0)
@@ -211,7 +226,9 @@ void EnemyReturnState::on_enter(Enemy* enemy)
 
 void EnemyReturnState::on_update(Enemy* enemy, float delta)
 {
-    Vector2 player_pos = LevelMgr::instance()->get_player()->get_pos();
+    Player* player = LevelMgr::instance()->get_player();
+    if (!player) return;
+    Vector2 player_pos = player->get_pos();
 
     enemy->return_revive();
     if (enemy->get_hp() <= 0)

@@ -22,7 +22,7 @@ public:
 private:
 	int edit_level = 2;						// 当前编辑的关卡编号
 	const int MIN_LEVEL = 1;
-	const int MAX_LEVEL = 2;
+	const int MAX_LEVEL = 4;
 	const float GRID_SIZE = 32.0f;			// 网格吸附尺寸
 	const size_t MAX_HISTORY = 64;			// 撤销栈上限
 

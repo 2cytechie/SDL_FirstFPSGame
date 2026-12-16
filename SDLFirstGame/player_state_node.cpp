@@ -2,21 +2,25 @@
 #include "level_mgr.h"
 #include "scene_mgr.h"
 #include "util.h"
+#include "game_config.h"
 
 void PlayerAttackState::on_enter(Player* player) {
 	player->set_animation("Attack");
+	player->set_attacking(true);
+	player->get_hit_box()->set_enabled(true);
+	update_hit_box_pos(player);
+	player->attack();
 
-	timer.set_wait_time(player->get_current_animation_time());
+	float duration = player->get_current_animation_time();
+	if (player->get_combo_step() > 0) {
+		duration *= GameConfig::instance().combo_time_scale;
+	}
+	timer.set_wait_time(duration);
 	timer.set_one_shot(true);
 	timer.set_on_timeout([player]()
 		{
 			player->set_attacking(false);
 		});
-
-	player->get_hit_box()->set_enabled(true);
-	player->set_attacking(true);
-	update_hit_box_pos(player);
-	player->attack();
 	timer.restart();
 
 	switch (range_random(1, 3))

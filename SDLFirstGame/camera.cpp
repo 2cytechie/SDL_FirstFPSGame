@@ -6,6 +6,8 @@
 
 Camera::Camera(SDL_Renderer* renderer) {
 	this->renderer = renderer;
+	// 允许半透明矩形用于受击闪白/粒子等表现
+	SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 }
 
 Camera::~Camera() = default;

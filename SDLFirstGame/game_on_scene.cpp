@@ -2,6 +2,8 @@
 #include "level_mgr.h"
 
 #include "scene_mgr.h"
+#include "projectile_mgr.h"
+#include "particle_mgr.h"
 
 GameOnScene::GameOnScene() = default;
 
@@ -23,17 +25,18 @@ void GameOnScene::on_update(float delta) {
 	// 启用碰撞箱
 	if (!LevelMgr::instance()->is_hit_stopped()) {
 		CollisionMgr::instance()->process_collide();
+		ProjectileMgr::instance()->on_update(delta);
 	}
+	ParticleMgr::instance()->on_update(delta);
 
 	if (LevelMgr::instance()->check_win()) {
 		if (playtest) {
 			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Edit);
 			return;
 		}
-		// 目前仅实现 level1/level2，通关 level2 后返回主菜单（后续可在 TODO 中扩展更多关卡）
-		if (level_num >= 2) {
-			level_num = 1;
-			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
+		// 通关第 4 关进入通关结算页
+		if (level_num >= 4) {
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Victory);
 			return;
 		}
 		level_num++;
@@ -46,6 +49,8 @@ void GameOnScene::on_update(float delta) {
 
 void GameOnScene::on_render(Camera& camera) {
 	LevelMgr::instance()->on_render(camera);
+	ProjectileMgr::instance()->on_render(camera);
+	ParticleMgr::instance()->on_render(camera);
 
 	// DEBUG 碰撞箱
 	if (DEBUG) {

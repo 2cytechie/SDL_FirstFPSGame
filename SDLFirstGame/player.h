@@ -4,6 +4,12 @@
 
 class Player : public Character {
 public:
+	enum class Weapon {
+		Melee,
+		Ranged
+	};
+
+public:
 
 	Player();
 	
@@ -50,7 +56,21 @@ public:
 	}
 
 	bool can_attack()const {
-		return is_attack_cd_comp && !is_attacking && (is_attack_key_down || attack_buffer_timer > 0);
+		return weapon == Weapon::Melee && is_attack_cd_comp && !is_attacking &&
+			(is_attack_key_down || attack_buffer_timer > 0);
+	}
+
+	bool can_fire_ranged()const {
+		return weapon == Weapon::Ranged && is_attack_cd_comp && !is_attacking &&
+			(is_attack_key_down || attack_buffer_timer > 0);
+	}
+
+	bool is_ranged() const {
+		return weapon == Weapon::Ranged;
+	}
+
+	int get_combo_step() const {
+		return combo_step;
 	}
 
 	bool can_jump()const {
@@ -72,8 +92,13 @@ public:
 	void on_render(Camera& camera)override;
 
 	void on_hurt() override;
+	SDL_Color get_damage_color() const override {
+		return SDL_Color{ 255,90,90,255 };
+	}
 
 	void attack();
+	void fire_ranged();
+	void toggle_weapon();
 	void jump();
 	void dash();
 	void hp_returning(int return_hp);
@@ -95,9 +120,14 @@ private:
 	bool is_attacking = false;
 	bool is_attack_cd_comp = true;				// 攻击冷却是否结束
 
+	Weapon weapon = Weapon::Melee;				// 当前武器
+	int combo_step = 0;							// 当前近战连段序号（0/1/2）
+	float combo_timer = 0;						// 连段保持窗口
+
 	TTF_Font* font = nullptr;					// 字体
 	Text text_hp;								// 血量
 	Text text_attack;							// 攻击力
+	Text text_weapon;							// 当前武器与连段
 
 	bool is_left_key_down = false;
 	bool is_right_key_down = false;

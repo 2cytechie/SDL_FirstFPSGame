@@ -21,6 +21,8 @@
 #include "game_over_scene.h"
 #include "exit_scene.h"
 #include "edit_scene.h"
+#include "victory_scene.h"
+#include "game_config.h"
 
 
 const bool DEBUG = false;
@@ -33,6 +35,7 @@ void scene_init() {
     SceneMgr::instance()->add(SceneMgr::SceneType::GameOver, new GameOverScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::Exit, new ExitScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::Edit, new EditScene());
+    SceneMgr::instance()->add(SceneMgr::SceneType::Victory, new VictoryScene());
 
     SceneMgr::instance()->set_current_scene(SceneMgr::SceneType::Menu);
 }
@@ -60,6 +63,7 @@ int main(int argc, char** argv)
     SDL_StopTextInput();
 
     // 加载数据
+    GameConfig::instance().load("resources/config.json");
     ResMgr::instance()->load(renderer);
     scene_init();
     

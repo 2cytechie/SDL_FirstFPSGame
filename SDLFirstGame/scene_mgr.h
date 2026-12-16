@@ -14,7 +14,8 @@ public:
 		PlayingInstrution,
 		GameOver,
 		Exit,
-		Edit
+		Edit,
+		Victory
 	};
 
 	void add(SceneType type, Scene* scene) {

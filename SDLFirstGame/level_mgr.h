@@ -30,10 +30,15 @@ public:
 	void clear_objects();
 
 	// 命中反馈：屏幕震动 + 极短顿帧
-	void trigger_hit_feedback(float shake_strength, float hit_stop);
+	void trigger_hit_feedback(float shake_strength, float hit_stop, float shake_duration = 0.22f);
 	bool is_hit_stopped() const {
 		return hitstop_timer > 0;
 	}
+
+	// 单局统计
+	int get_total_kills() const { return total_kills; }
+	float get_run_time() const { return run_time; }
+	void reset_run_stats() { total_kills = 0; run_time = 0; }
 	std::vector<Enemy*> get_enemy_list() {
 		return enemy_list;
 	}
@@ -76,5 +81,9 @@ private:
 	Level* current_level = nullptr;				// 当前关卡
 	Camera* active_camera = nullptr;			// 当前渲染使用的摄像机
 	float hitstop_timer = 0;					// 命中顿帧剩余时间
+	int total_kills = 0;						// 单局击杀数
+	float run_time = 0;							// 单局用时（秒）
+
+	void separate_enemies();					// 敌人之间相互分离，避免堆叠
 
 };

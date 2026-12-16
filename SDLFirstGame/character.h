@@ -89,6 +89,10 @@ public:
 		return hit_box;
 	}
 
+	bool is_gravity_enabled() const {
+		return enable_gravity;
+	}
+
 	CollisionBox* get_hurt_box() {
 		return hurt_box;
 	}
@@ -116,6 +120,9 @@ public:
 
 	virtual void on_hurt();
 	virtual void decrease_hp(int damage);
+	virtual SDL_Color get_damage_color() const {
+		return SDL_Color{ 255,220,120,255 };
+	}
 
 	void set_animation(const std::string& id);
 
@@ -135,6 +142,7 @@ protected:
 	bool enable_gravity = true;										// 启用重力模拟
 	bool is_invulnerable = false;									// 角色是否进入无敌状态
 	Timer timer_invulnerable_status;								// 无敌状态定时器
+	float hit_flash_timer = 0;										// 受击闪白剩余时间
 	CollisionBox* block_box = nullptr;								// 阻挡碰撞箱
 	CollisionBox* hit_box = nullptr;								// 攻击碰撞箱
 	CollisionBox* hurt_box = nullptr;								// 受击碰撞箱
