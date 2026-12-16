@@ -145,10 +145,36 @@ void LevelMgr::load_level(int n) {
 		player->reset();
 		player->plus_max_hp(25);
 		player->plus_attack(5);
+		// 应用关卡元数据中的出生点
+		if (current_level) {
+			player->set_pos(current_level->get_spawn_point());
+		}
 
 		if (DEBUG) {
 			SDL_Log("player plus max_hp and attack");
 		}
+	}
+}
+
+Vector2 LevelMgr::get_spawn_point() const {
+	return current_level ? current_level->get_spawn_point() : Vector2(200.0f, 0.0f);
+}
+
+void LevelMgr::set_spawn_point(const Vector2& p) {
+	if (current_level) current_level->set_spawn_point(p);
+}
+
+LevelBounds LevelMgr::get_level_bounds() const {
+	return current_level ? current_level->get_bounds() : LevelBounds{};
+}
+
+void LevelMgr::set_level_bounds(const LevelBounds& b) {
+	if (current_level) current_level->set_bounds(b);
+}
+
+void LevelMgr::recompute_default_bounds() {
+	if (current_level) {
+		current_level->compute_default_bounds();
 	}
 }
 
@@ -267,9 +293,19 @@ void LevelMgr::on_render(Camera& camera) {
 	bool edit_mode = SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Edit;
 	// 设置摄像机跟随（编辑模式由编辑器自行控制视图）
 	if (!edit_mode && player) {
+		if (current_level) {
+			LevelBounds b = current_level->get_bounds();
+			camera.set_bounds(b.min_x, b.min_y, b.max_x, b.max_y);
+		}
+		else {
+			camera.clear_bounds();
+		}
 		Vector2 player_pos = player->get_pos();
 		bool is_facing_right = player->facing_right();
 		camera.follow_pos(player_pos, is_facing_right);
+	}
+	else {
+		camera.clear_bounds();
 	}
 	if (show_level_name) {
 		camera.reset();

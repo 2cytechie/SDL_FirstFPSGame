@@ -1,4 +1,5 @@
 ﻿#include "camera.h"
+#include "game_config.h"
 
 #include <algorithm>
 #include <cmath>
@@ -40,10 +41,59 @@ void Camera::follow_pos(Vector2 target_pos) {
 	set_pos(offset);
 }
 
+void Camera::clamp_to_bounds() {
+	if (!bounds_enabled) return;
+	const float view_w = window_size.x;
+	const float view_h = window_size.y;
+
+	if (bounds_max_x - bounds_min_x <= view_w) {
+		pos.x = (bounds_min_x + bounds_max_x - view_w) / 2;
+	}
+	else {
+		pos.x = std::max(bounds_min_x, std::min(pos.x, bounds_max_x - view_w));
+	}
+
+	if (bounds_max_y - bounds_min_y <= view_h) {
+		pos.y = (bounds_min_y + bounds_max_y - view_h) / 2;
+	}
+	else {
+		pos.y = std::max(bounds_min_y, std::min(pos.y, bounds_max_y - view_h));
+	}
+}
+
 void Camera::follow_pos(Vector2 follow_pos, bool is_facing_right) {
+	const GameConfig& cfg = GameConfig::instance();
+	follow_speed = cfg.camera_follow_speed > 0 ? cfg.camera_follow_speed : 0.01f;
+
+	if (!vertical_focus_initialized) {
+		vertical_focus_y = follow_pos.y;
+		vertical_focus_initialized = true;
+	}
+	// 垂直死区：角色在死区内上下移动时镜头不跟，越界后只移动超出部分
+	float deadzone = std::max(0.0f, cfg.camera_vertical_deadzone);
+	if (follow_pos.y < vertical_focus_y - deadzone) {
+		vertical_focus_y = follow_pos.y + deadzone;
+	}
+	else if (follow_pos.y > vertical_focus_y + deadzone) {
+		vertical_focus_y = follow_pos.y - deadzone;
+	}
+
 	Vector2 offset;
-	offset.x = follow_pos.x - window_size.x / 2 + (is_facing_right ? window_size.x / 8 : -window_size.x / 8);
-	offset.y = follow_pos.y - window_size.y * 2 / 3;
+	offset.x = follow_pos.x - window_size.x / 2 + (is_facing_right ? cfg.camera_lookahead : -cfg.camera_lookahead);
+	offset.y = vertical_focus_y - window_size.y * 2 / 3;
+
+	if (bounds_enabled) {
+		float min_offset_x = bounds_min_x;
+		float max_offset_x = std::max(bounds_min_x, bounds_max_x - window_size.x);
+		offset.x = (bounds_max_x - bounds_min_x <= window_size.x)
+			? (bounds_min_x + bounds_max_x - window_size.x) / 2
+			: std::max(min_offset_x, std::min(offset.x, max_offset_x));
+		float min_offset_y = bounds_min_y;
+		float max_offset_y = std::max(bounds_min_y, bounds_max_y - window_size.y);
+		offset.y = (bounds_max_y - bounds_min_y <= window_size.y)
+			? (bounds_min_y + bounds_max_y - window_size.y) / 2
+			: std::max(min_offset_y, std::min(offset.y, max_offset_y));
+	}
 
 	Vector2 distance = offset - pos;
 
@@ -54,6 +104,7 @@ void Camera::follow_pos(Vector2 follow_pos, bool is_facing_right) {
 	if (distance.length() < 0.5f) {
 		pos = offset;
 	}
+	clamp_to_bounds();
 }
 
 void Camera::add_shake(float strength, float duration) {

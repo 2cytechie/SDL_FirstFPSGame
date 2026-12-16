@@ -43,6 +43,10 @@ public:
 
     void register_state(T* owner, const std::string& id, StateNode<T>* state_node) {
         this->owner = owner;
+        auto it = state_pool.find(id);
+        if (it != state_pool.end() && it->second != state_node) {
+            delete it->second;
+        }
         state_pool[id] = state_node;
     }
 

@@ -16,7 +16,7 @@ void GameOverScene::on_enter() {
 	menu.set(u8"游戏菜单", font, { window_size.x / 2,window_size.y / 10 * 6 });					// 游戏菜单
 	exit_game.set(u8"退出游戏", font, { window_size.x / 2,window_size.y / 10 * 7 });			// 退出游戏
 
-	Mix_PlayChannel(1, ResMgr::instance()->find_audio("loss"), 0);
+	ResMgr::instance()->play_sfx_on_channel("loss", 1, 0);
 }
 void GameOverScene::on_update(float delta) {
 
@@ -62,7 +62,7 @@ void GameOverScene::on_input(const SDL_Event& msg) {
 				SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
 			}
 			else if (select_game == 2) {
-				Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_confirm"), 0);
+				ResMgr::instance()->play_sfx("ui_confirm");
 				SceneMgr::instance()->switch_to(SceneMgr::SceneType::Exit);
 			}
 			return;
@@ -70,7 +70,7 @@ void GameOverScene::on_input(const SDL_Event& msg) {
 
 		}
 
-		Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
+		ResMgr::instance()->play_sfx("ui_switch");
 	}
 }
 void GameOverScene::on_exit() {

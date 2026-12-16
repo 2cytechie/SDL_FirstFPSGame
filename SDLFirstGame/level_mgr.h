@@ -29,6 +29,13 @@ public:
 	// 清空当前关卡的敌人与物件（保留关卡对象，供编辑器撤销/重做使用）
 	void clear_objects();
 
+	// 关卡元数据（出生点 / 摄像机边界）
+	Vector2 get_spawn_point() const;
+	void set_spawn_point(const Vector2& p);
+	LevelBounds get_level_bounds() const;
+	void set_level_bounds(const LevelBounds& b);
+	void recompute_default_bounds();
+
 	// 命中反馈：屏幕震动 + 极短顿帧
 	void trigger_hit_feedback(float shake_strength, float hit_stop, float shake_duration = 0.22f);
 	bool is_hit_stopped() const {

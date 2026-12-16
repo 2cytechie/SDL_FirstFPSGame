@@ -141,8 +141,13 @@ void Character::on_update(float delta) {
 }
 
 void Character::on_render(Camera& camera) {
-	// 绘制动画
+	// 视锥裁剪：角色完全在摄像机可视区域外时不绘制精灵与闪白
 	if (current_animation) {
+		Vector2 draw_size = current_animation->get_size();
+		Vector2 draw_center{ pos.x, pos.y - draw_size.y / 2 };
+		if (!camera.is_rect_visible(draw_center, draw_size)) {
+			return;
+		}
 		current_animation->on_render(camera, is_facing_right);
 
 		// 受击闪白：按当前帧的白色 alpha 剪影叠加，仅影响精灵不透明/半透明像素

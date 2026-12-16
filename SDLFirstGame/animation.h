@@ -206,6 +206,14 @@ public:
 		return frame_size;
 	}
 
+	void collect_textures(std::vector<SDL_Texture*>& out) const {
+		if (texture) out.push_back(texture);
+		if (flash_texture) out.push_back(flash_texture);
+		for (SDL_Texture* tex : animation_list) {
+			if (tex) out.push_back(tex);
+		}
+	}
+
 private:
 	Timer timer;
 	Vector2 pos;

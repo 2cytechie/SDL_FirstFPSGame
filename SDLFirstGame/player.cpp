@@ -298,7 +298,7 @@ void Player::on_render(Camera& camera) {
 
 void Player::on_hurt() {
     // 受击音效与镜头反馈
-    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("player_hurt"), 0);
+    ResMgr::instance()->play_sfx("player_hurt");
     const GameConfig& cfg = GameConfig::instance();
     if (hp > 0) {
         LevelMgr::instance()->trigger_hit_feedback(cfg.player_shake, cfg.player_hitstop, cfg.player_shake_duration);

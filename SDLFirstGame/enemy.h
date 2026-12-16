@@ -22,6 +22,14 @@ public:
 		is_attacking = flag;
 	}
 
+	void set_saved_gravity_enabled(bool flag) {
+		saved_gravity_enabled = flag;
+	}
+
+	bool get_saved_gravity_enabled() const {
+		return saved_gravity_enabled;
+	}
+
 	bool get_attacking() {
 		return is_attacking;
 	}

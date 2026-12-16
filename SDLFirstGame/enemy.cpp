@@ -35,16 +35,6 @@ Enemy::Enemy(Vector2 revive_pos) {
 	timer_render_hp.set_on_timeout([&]() {
 		is_render_hp = false;
 		});
-
-	state_machine.register_state(this, "Attack", new EnemyAttackState());
-	state_machine.register_state(this, "Death", new EnemyDeathState());
-	state_machine.register_state(this, "Idle", new EnemyIdleState());
-	state_machine.register_state(this, "TakeHit", new EnemyTakeHitState());
-	state_machine.register_state(this, "Walk", new EnemyWalkState());
-	state_machine.register_state(this, "Pursuit", new EnemyPursuitState());
-	state_machine.register_state(this, "Return", new EnemyReturnState());
-
-	state_machine.set_entry("Idle");
 }
 
 Enemy::Enemy(nlohmann::json& json) {
@@ -150,6 +140,10 @@ void Enemy::init() {
 		is_render_hp = false;
 		});
 
+	for (auto& kv : animation_pool) {
+		delete kv.second;
+	}
+	animation_pool.clear();
 	animation_pool["Attack"] = ResMgr::instance()->copy_animation(name + "_Attack");
 	animation_pool["Death"] = ResMgr::instance()->copy_animation(name + "_Death");
 	animation_pool["Idle"] = ResMgr::instance()->copy_animation(name + "_Idle");
@@ -178,11 +172,13 @@ void Enemy::on_render(Camera& camera) {
 	Character::on_render(camera);
 	
 	if (is_render_hp) {
-		// 绘制血条
+		// 绘制血条（视锥裁剪，屏幕外不绘制）
+		Vector2 size = hurt_box->get_size();
+		Vector2 bar_center{ pos.x, pos.y - size.y - 20 + 5 };
+		Vector2 bar_size{ (float)max_hp, 10.0f };
+		if (!camera.is_rect_visible(bar_center, bar_size)) return;
 		SDL_Color color_rect = { 200,0,0,255 };
 		SDL_Color color_hp = { 255,0,0,255 };
-
-		Vector2 size = hurt_box->get_size();
 		SDL_Rect rect_rect = {
 			pos.x - max_hp / 2,
 			pos.y - size.y - 20,
@@ -227,7 +223,7 @@ void Enemy::on_hurt() {
 	else {
 		// 死亡反馈：立即进入死亡状态，避免受击动画延迟死亡表现
 		state_machine.switch_state("Death");
-		Mix_PlayChannel(-1, ResMgr::instance()->find_audio("enemy_takehit"), 0);
+		ResMgr::instance()->play_sfx("enemy_takehit");
 		LevelMgr::instance()->trigger_hit_feedback(cfg.enemy_death_shake, cfg.enemy_death_hitstop, cfg.enemy_shake_duration);
 	}
 }

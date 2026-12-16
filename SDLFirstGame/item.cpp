@@ -68,21 +68,32 @@ Item::~Item() {
 }
 
 void Item::init() {
-	animation = ResMgr::instance()->copy_animation(name);
+	if (!animation) {
+		animation = ResMgr::instance()->copy_animation(name);
+	}
     if (animation) {
         animation->set_size(animation_magnification);
         animation->set_interval(animation_frame_delta);
     }
 
-	block_box = CollisionMgr::instance()->creat();
+	// 子类可能在 init 前已设置 block_box 尺寸（stone/tree 等），复用已有碰撞箱避免覆盖
+	bool had_box = (block_box != nullptr);
+	Vector2 preset_size = had_box ? block_box->get_size() : Vector2(0, 0);
+	if (!block_box) {
+		block_box = CollisionMgr::instance()->creat();
+	}
 	block_box->set_layer_src(CollisionLayer::None);
 	block_box->set_layer_dst(CollisionLayer::Item);
 	block_box->set_enabled(is_block);
 
-	// 编辑模式
-    if (animation && block_box_size == Vector2(0,0)) {
-        Vector2 size = animation->get_size();
-        block_box_size = size;
+	// 编辑模式：未指定尺寸时使用动画尺寸；已有预设置尺寸则保留
+    if (block_box_size == Vector2(0,0)) {
+        if (had_box && preset_size.x > 0 && preset_size.y > 0) {
+            block_box_size = preset_size;
+        }
+        else if (animation) {
+            block_box_size = animation->get_size();
+        }
     }
 
 	block_box->set_size(block_box_size);
@@ -102,6 +113,9 @@ void Item::on_update(float delta) {
 
 void Item::on_render(Camera& camera) {
 	if (!animation) return;
+	Vector2 draw_size = animation->get_size();
+	Vector2 center{ pos.x, pos.y - draw_size.y / 2 };
+	if (!camera.is_rect_visible(center, draw_size)) return;
 	animation->on_render(camera, is_facing_right);
 }
 

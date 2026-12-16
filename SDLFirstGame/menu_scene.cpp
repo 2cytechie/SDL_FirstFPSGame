@@ -72,7 +72,7 @@ void MenuScene::on_input(const SDL_Event& msg) {
 		case SDLK_KP_ENTER:
 		case SDLK_RETURN:
 		{
-			Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_confirm"), 0);
+			ResMgr::instance()->play_sfx("ui_confirm");
 			if (select_game == 0) {
 				LevelMgr::instance()->select_player(select_player);
 				LevelMgr::instance()->reset_run_stats();
@@ -96,7 +96,7 @@ void MenuScene::on_input(const SDL_Event& msg) {
 
 		}
 
-		Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
+		ResMgr::instance()->play_sfx("ui_switch");
 	}
 }
 void MenuScene::on_exit() {

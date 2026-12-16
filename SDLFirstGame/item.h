@@ -62,6 +62,22 @@ public:
 		}
 	}
 
+	Vector2 get_block_box_size() const {
+		return block_box_size;
+	}
+
+	void set_block_box_size(const Vector2& size) {
+		block_box_size = Vector2(size.x < 0 ? 0 : size.x, size.y < 0 ? 0 : size.y);
+		if (block_box) {
+			block_box->set_size(block_box_size);
+		}
+	}
+
+	void set_animation_frame_delta(float delta) {
+		animation_frame_delta = delta > 0 ? delta : 0.1f;
+		if (animation) animation->set_interval(animation_frame_delta);
+	}
+
 	nlohmann::json to_json() const;
 
 	void init();

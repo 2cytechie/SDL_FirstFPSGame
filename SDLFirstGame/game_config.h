@@ -25,6 +25,15 @@ struct GameConfig {
 	float combo_damage_1 = 1.15f;			// 第二段伤害倍率
 	float combo_damage_2 = 1.5f;			// 第三段伤害倍率
 
+	// 摄像机
+	float camera_follow_speed = 12.0f;		// 摄像机跟随平滑速度
+	float camera_lookahead = 160.0f;		// 朝向前瞻距离（像素）
+	float camera_vertical_deadzone = 100.0f;	// 垂直死区半高（像素）
+
+	// 音频（0~100）
+	int music_volume = 100;					// 音乐音量
+	int sfx_volume = 100;					// 音效音量
+
 	static GameConfig& instance() {
 		static GameConfig config;
 		return config;
@@ -63,6 +72,11 @@ struct GameConfig {
 			set_float("combo_time_scale", combo_time_scale);
 			set_float("combo_damage_1", combo_damage_1);
 			set_float("combo_damage_2", combo_damage_2);
+			set_float("camera_follow_speed", camera_follow_speed);
+			set_float("camera_lookahead", camera_lookahead);
+			set_float("camera_vertical_deadzone", camera_vertical_deadzone);
+			set_int("music_volume", music_volume);
+			set_int("sfx_volume", sfx_volume);
 		}
 		catch (...) {
 			// 配置错误时保留默认值

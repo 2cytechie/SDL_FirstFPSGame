@@ -152,11 +152,13 @@ void ParticleMgr::on_render(Camera& camera) {
 	ensure_loaded(camera.renderer);
 
 	for (const auto& fx : effects) {
+		if (!camera.is_rect_visible(fx.pos, Vector2(64.0f, 64.0f))) continue;
 		render_clip(camera, fx);
 	}
 
 	for (auto& n : damage_numbers) {
 		if (n.life <= 0) continue;
+		if (!camera.is_rect_visible(n.pos, Vector2(64.0f, 32.0f), 32.0f)) continue;
 		if (!n.texture) {
 			if (!font) {
 				font = TTF_OpenFont("resources/IPix.ttf", 24);

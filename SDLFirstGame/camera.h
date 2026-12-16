@@ -29,6 +29,30 @@ public:
 		pos.y = 0;
 		shake_offset = Vector2(0, 0);
 		shaking_time = 0;
+		vertical_focus_initialized = false;
+	}
+
+	// 关卡摄像机边界（世界坐标）
+	void set_bounds(float min_x, float min_y, float max_x, float max_y) {
+		bounds_enabled = true;
+		bounds_min_x = min_x;
+		bounds_min_y = min_y;
+		bounds_max_x = max_x;
+		bounds_max_y = max_y;
+	}
+
+	void clear_bounds() {
+		bounds_enabled = false;
+	}
+
+	// 视锥裁剪：判断世界矩形是否与摄像机可见区域相交
+	bool is_rect_visible(const Vector2& center, const Vector2& size, float margin = 64.0f) const {
+		float left = pos.x - margin;
+		float top = pos.y - margin;
+		float right = pos.x + window_size.x + margin;
+		float bottom = pos.y + window_size.y + margin;
+		return center.x + size.x / 2 >= left && center.x - size.x / 2 <= right &&
+			center.y + size.y / 2 >= top && center.y - size.y / 2 <= bottom;
 	}
 
 	void set_window_size(Vector2 size) {
@@ -67,6 +91,15 @@ public:
 	float shaking_duration = 0;				// 抖动总时长
 	float shaking_time = 0;					// 剩余抖动时间
 	Vector2 shake_offset;					// 当前抖动偏移
+	bool vertical_focus_initialized = false;	// 垂直死区焦点是否已初始化
+	float vertical_focus_y = 0.0f;				// 垂直死区跟踪焦点
+	bool bounds_enabled = false;				// 是否启用关卡边界
+	float bounds_min_x = 0.0f;
+	float bounds_min_y = 0.0f;
+	float bounds_max_x = 0.0f;
+	float bounds_max_y = 0.0f;
 
+private:
+	void clamp_to_bounds();
 };
 

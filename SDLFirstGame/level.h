@@ -7,6 +7,13 @@
 #include "enemy.h"
 #include "item.h"
 
+struct LevelBounds {
+	float min_x = -10000.0f;
+	float min_y = -2000.0f;
+	float max_x = 20000.0f;
+	float max_y = 2000.0f;
+};
+
 class Level {
 public:
 	Level() = default;
@@ -34,6 +41,23 @@ public:
 
 	void remove_enemy_from_list(Enemy* enemy) {
 		enemy_list.erase(std::remove(enemy_list.begin(), enemy_list.end(), enemy), enemy_list.end());
+	}
+
+	Vector2 get_spawn_point() const {
+		return spawn_point;
+	}
+
+	void set_spawn_point(const Vector2& p) {
+		spawn_point = p;
+	}
+
+	LevelBounds get_bounds() const {
+		return bounds;
+	}
+
+	void set_bounds(const LevelBounds& b) {
+		bounds = b;
+		has_custom_bounds = true;
 	}
 
     virtual void death_buff() = 0;
@@ -94,6 +118,53 @@ public:
                 item_list.push_back(new Item(item_piece));
             }
         }
+
+        // 关卡元数据：出生点与摄像机边界；旧关卡无 meta 时自动根据实心地形推算
+        if (data.contains("meta") && data["meta"].is_object()) {
+            const auto& meta = data["meta"];
+            if (meta.contains("spawn") && meta["spawn"].is_array() && meta["spawn"].size() >= 2) {
+                spawn_point = Vector2(meta["spawn"][0].get<float>(), meta["spawn"][1].get<float>());
+            }
+            if (meta.contains("bounds") && meta["bounds"].is_array() && meta["bounds"].size() >= 4) {
+                bounds.min_x = meta["bounds"][0].get<float>();
+                bounds.min_y = meta["bounds"][1].get<float>();
+                bounds.max_x = meta["bounds"][2].get<float>();
+                bounds.max_y = meta["bounds"][3].get<float>();
+                has_custom_bounds = true;
+            }
+        }
+        if (!has_custom_bounds) {
+            compute_default_bounds();
+        }
+	}
+
+	void compute_default_bounds() {
+		bool found = false;
+		float min_x = 0, min_y = 0, max_x = 0, max_y = 0;
+		for (Item* item : item_list) {
+			if (!item || !item->get_is_block()) continue;
+			Vector2 size = item->get_block_box_size();
+			if (size.x <= 0 || size.y <= 0) continue;
+			Vector2 p = item->get_pos();
+			float left = p.x - size.x / 2;
+			float right = p.x + size.x / 2;
+			float top = p.y - size.y;
+			float bottom = p.y;
+			if (!found) {
+				min_x = left; max_x = right; min_y = top; max_y = bottom; found = true;
+			}
+			else {
+				min_x = std::min(min_x, left);
+				max_x = std::max(max_x, right);
+				min_y = std::min(min_y, top);
+				max_y = std::max(max_y, bottom);
+			}
+		}
+		if (!found) return;
+		bounds.min_x = min_x - 100.0f;
+		bounds.max_x = max_x + 100.0f;
+		bounds.min_y = min_y - 300.0f;
+		bounds.max_y = max_y + 200.0f;
 	}
 
 protected:
@@ -103,5 +174,8 @@ protected:
 	Text* name = nullptr;
 	std::vector<Enemy*> enemy_list;
 	std::vector<Item*> item_list;
+	Vector2 spawn_point{ 200.0f, 0.0f };
+	LevelBounds bounds;
+	bool has_custom_bounds = false;
 
 };

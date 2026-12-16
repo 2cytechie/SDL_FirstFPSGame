@@ -28,7 +28,128 @@ static SDL_Texture* create_flash_texture(SDL_Renderer* renderer, SDL_Surface* so
 
 Mix_Chunk* ResMgr::find_audio(const std::string& name)
 {
-    return audio_pool[name];
+    auto it = audio_pool.find(name);
+    return it == audio_pool.end() ? nullptr : it->second;
+}
+
+Mix_Music* ResMgr::find_music(const std::string& name)
+{
+    auto it = music_pool.find(name);
+    return it == music_pool.end() ? nullptr : it->second;
+}
+
+int ResMgr::play_sfx(const std::string& name, int loops, int channel)
+{
+    if (muted) return -1;
+    Mix_Chunk* chunk = find_audio(name);
+    if (!chunk) return -1;
+    int target = channel;
+    if (target < 0) {
+        // 音效通道池：优先寻找空闲通道，全忙时按轮转复用
+        for (int i = 0; i < SFX_CHANNEL_COUNT; i++) {
+            if (!Mix_Playing(i)) {
+                target = i;
+                break;
+            }
+        }
+        if (target < 0) {
+            target = next_sfx_channel;
+            next_sfx_channel = (next_sfx_channel + 1) % SFX_CHANNEL_COUNT;
+        }
+    }
+    if (target < 0 || target >= SFX_CHANNEL_COUNT) return -1;
+    Mix_Volume(target, sfx_volume_percent * MIX_MAX_VOLUME / 100);
+    return Mix_PlayChannel(target, chunk, loops);
+}
+
+int ResMgr::play_sfx_on_channel(const std::string& name, int channel, int loops)
+{
+    if (muted) return -1;
+    if (channel < 0 || channel >= SFX_CHANNEL_COUNT) return -1;
+    Mix_Chunk* chunk = find_audio(name);
+    if (!chunk) return -1;
+    Mix_Volume(channel, sfx_volume_percent * MIX_MAX_VOLUME / 100);
+    return Mix_PlayChannel(channel, chunk, loops);
+}
+
+int ResMgr::play_music(const std::string& name, int loops)
+{
+    Mix_Music* music = find_music(name);
+    if (!music) return -1;
+    Mix_VolumeMusic(muted ? 0 : music_volume_percent * MIX_MAX_VOLUME / 100);
+    return Mix_PlayMusic(music, loops);
+}
+
+void ResMgr::stop_channel(int channel)
+{
+    if (channel >= 0 && channel < SFX_CHANNEL_COUNT) {
+        Mix_HaltChannel(channel);
+    }
+}
+
+void ResMgr::stop_music()
+{
+    Mix_HaltMusic();
+}
+
+void ResMgr::apply_volumes()
+{
+    Mix_VolumeMusic(muted ? 0 : music_volume_percent * MIX_MAX_VOLUME / 100);
+    for (int i = 0; i < SFX_CHANNEL_COUNT; i++) {
+        Mix_Volume(i, muted ? 0 : sfx_volume_percent * MIX_MAX_VOLUME / 100);
+    }
+}
+
+void ResMgr::set_music_volume(int percent)
+{
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+    music_volume_percent = percent;
+    apply_volumes();
+}
+
+void ResMgr::set_sfx_volume(int percent)
+{
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+    sfx_volume_percent = percent;
+    apply_volumes();
+}
+
+void ResMgr::toggle_mute()
+{
+    set_muted(!muted);
+}
+
+void ResMgr::set_muted(bool flag)
+{
+    muted = flag;
+    apply_volumes();
+    SDL_Log("Audio muted: %s", muted ? "on" : "off");
+}
+
+void ResMgr::release()
+{
+    stop_music();
+    for (int i = 0; i < SFX_CHANNEL_COUNT; i++) {
+        Mix_HaltChannel(i);
+    }
+    for (auto& [name, chunk] : audio_pool) {
+        if (chunk) Mix_FreeChunk(chunk);
+    }
+    audio_pool.clear();
+    for (auto& [name, music] : music_pool) {
+        if (music) Mix_FreeMusic(music);
+    }
+    music_pool.clear();
+    for (auto& [name, animation] : animation_pool) {
+        delete animation;
+    }
+    animation_pool.clear();
+    for (SDL_Texture* texture : owned_textures) {
+        if (texture) SDL_DestroyTexture(texture);
+    }
+    owned_textures.clear();
 }
 
 Animation* ResMgr::copy_animation(const std::string& name)
@@ -55,6 +176,9 @@ ResMgr::~ResMgr() = default;
 void ResMgr::load(SDL_Renderer* renderer)
 {
     using namespace std::filesystem;
+
+    Mix_AllocateChannels(SFX_CHANNEL_COUNT);
+    apply_volumes();
 
     for (const auto& entry : directory_iterator("resources")) {
         // resources 文件夹下的文件夹
@@ -88,6 +212,8 @@ void ResMgr::load(SDL_Renderer* renderer)
                             if (flash_texture) SDL_DestroyTexture(flash_texture);
                             continue;
                         }
+                        owned_textures.push_back(texture);
+                        if (flash_texture) owned_textures.push_back(flash_texture);
 
                         std::string file_name = file_path.stem().string();
                         Animation* animation = new Animation();
@@ -109,27 +235,43 @@ void ResMgr::load(SDL_Renderer* renderer)
                     }
                     else if (file_path.extension() == ".gif") {
                         IMG_Animation* animation_JPG = IMG_LoadAnimation(file_path.u8string().c_str());
+                        if (!animation_JPG) continue;
                         Animation* animation = new Animation();
                         std::vector<SDL_Texture*> textures;
 
                         for (int i = 0; i < animation_JPG->count; i++) {
                             SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, animation_JPG->frames[i]);
+                            if (!texture) continue;
                             textures.push_back(texture);
+                            owned_textures.push_back(texture);
                         }
 
-                        animation->load(textures, *animation_JPG->delays / 1000.0f);
-                        animation_pool[file_path.stem().u8string()] = animation;
+                        if (!textures.empty()) {
+                            animation->load(textures, *animation_JPG->delays / 1000.0f);
+                            animation_pool[file_path.stem().u8string()] = animation;
+                        }
+                        else {
+                            delete animation;
+                        }
 
                         IMG_FreeAnimation(animation_JPG);
                     }
                     else if (file_path.extension() == ".mp3")
                     {
-                        Mix_Chunk* audio = Mix_LoadWAV(file_path.u8string().c_str());
-                        audio_pool[file_path.stem().u8string()] = audio;
+                        std::string stem = file_path.stem().u8string();
+                        if (stem == "bgm") {
+                            // 背景音乐走 Mix_LoadMUS，不占用音效通道
+                            Mix_Music* music = Mix_LoadMUS(file_path.u8string().c_str());
+                            if (music) music_pool[stem] = music;
+                        }
+                        else {
+                            Mix_Chunk* audio = Mix_LoadWAV(file_path.u8string().c_str());
+                            if (audio) audio_pool[stem] = audio;
+                        }
                     }
                     else if (file_path.extension() == ".wav") {
                         Mix_Chunk* audio = Mix_LoadWAV(file_path.u8string().c_str());
-                        audio_pool[file_path.stem().u8string()] = audio;
+                        if (audio) audio_pool[file_path.stem().u8string()] = audio;
                     }
 
                 }

@@ -3,6 +3,7 @@
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include <string>
+#include <utility>
 
 #include "vector2.h"
 
@@ -23,8 +24,54 @@ public:
         const SDL_Color bg_color = { 0, 0, 0, 0 })
         : text(text), font(font), position(pos), type(type), color(color), background_color(bg_color) {}
 
+    Text(const Text& other)
+        : text(other.text), type(other.type), font(other.font), color(other.color),
+          background_color(other.background_color), position(other.position), size(other.size), texture(nullptr) {}
+
+    Text& operator=(const Text& other) {
+        if (this == &other) return *this;
+        if (texture) {
+            SDL_DestroyTexture(texture);
+            texture = nullptr;
+        }
+        text = other.text;
+        type = other.type;
+        font = other.font;
+        color = other.color;
+        background_color = other.background_color;
+        position = other.position;
+        size = other.size;
+        return *this;
+    }
+
+    Text(Text&& other) noexcept
+        : text(std::move(other.text)), type(other.type), font(other.font), color(other.color),
+          background_color(other.background_color), position(other.position), size(other.size), texture(other.texture) {
+        other.texture = nullptr;
+    }
+
+    Text& operator=(Text&& other) noexcept {
+        if (this == &other) return *this;
+        if (texture) {
+            SDL_DestroyTexture(texture);
+        }
+        text = std::move(other.text);
+        type = other.type;
+        font = other.font;
+        color = other.color;
+        background_color = other.background_color;
+        position = other.position;
+        size = other.size;
+        texture = other.texture;
+        other.texture = nullptr;
+        return *this;
+    }
+
     ~Text() {
-        SDL_DestroyTexture(texture);
+        if (texture) {
+            SDL_DestroyTexture(texture);
+            texture = nullptr;
+        }
     }
 
     void set(const std::string& text, TTF_Font* font,

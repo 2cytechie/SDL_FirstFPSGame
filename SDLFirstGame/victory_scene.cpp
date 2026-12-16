@@ -20,7 +20,7 @@ void VictoryScene::on_enter() {
 
 	hint.set(u8"按 Enter / Esc 返回主菜单", font, { window_size.x / 2, window_size.y / 10 * 8 });
 
-	Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_confirm"), 0);
+	ResMgr::instance()->play_sfx("ui_confirm");
 }
 
 void VictoryScene::on_update(float delta) {

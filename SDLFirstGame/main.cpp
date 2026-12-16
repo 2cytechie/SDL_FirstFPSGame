@@ -65,14 +65,16 @@ int main(int argc, char** argv)
     // 加载数据
     GameConfig::instance().load("resources/config.json");
     ResMgr::instance()->load(renderer);
+    ResMgr::instance()->set_music_volume(GameConfig::instance().music_volume);
+    ResMgr::instance()->set_sfx_volume(GameConfig::instance().sfx_volume);
     scene_init();
     
     Camera* camera = new Camera(renderer);
     SDL_Event event;
     bool is_quit = false;
 
-    // 播放背景音乐
-    Mix_PlayChannel(0, ResMgr::instance()->find_audio("bgm"), -1);
+    // 播放背景音乐（Mix_LoadMUS）
+    ResMgr::instance()->play_music("bgm", -1);
 
     constexpr int TARGET_FPS = 144;
     const nanoseconds frame_duration(1000000000 / TARGET_FPS);
@@ -83,6 +85,13 @@ int main(int argc, char** argv)
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) {
                 is_quit = true;
+            }
+            // M 键全局静音（编辑器内 M 保留为放置物件快捷键）
+            if (event.type == SDL_KEYDOWN && !event.key.repeat &&
+                event.key.keysym.sym == SDLK_m &&
+                SceneMgr::instance()->get_scene_type() != SceneMgr::SceneType::Edit) {
+                ResMgr::instance()->toggle_mute();
+                continue;
             }
             SceneMgr::instance()->on_input(event);
             if (!is_quit) {
@@ -112,6 +121,7 @@ int main(int argc, char** argv)
 
     // 释放资源
     delete camera;
+    ResMgr::instance()->release();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 

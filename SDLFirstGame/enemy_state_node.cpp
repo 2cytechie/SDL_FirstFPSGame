@@ -150,7 +150,7 @@ void EnemyTakeHitState::on_enter(Enemy* enemy) {
         SDL_Log("Enemy: %s TakeHit", enemy->get_name().c_str());
     }
 
-    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("enemy_takehit"), 0);
+    ResMgr::instance()->play_sfx("enemy_takehit");
 }
 
 void EnemyTakeHitState::on_update(Enemy* enemy, float delta) {
