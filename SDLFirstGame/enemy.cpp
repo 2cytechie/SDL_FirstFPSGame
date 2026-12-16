@@ -104,9 +104,6 @@ Enemy::Enemy(nlohmann::json& json) {
 	init();
 }
 
-
-Enemy::~Enemy() = default;
-
 void Enemy::init() {
 	pos = pos_revive;
 	hp = max_hp;

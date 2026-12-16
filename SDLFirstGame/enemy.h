@@ -9,7 +9,8 @@ public:
 	Enemy(Vector2 revive_pos);
 	Enemy(nlohmann::json& json);
 
-	virtual ~Enemy();
+	// 内联默认析构，避免 MSVC 在跨源文件删除 Enemy* 时出现 LNK2001
+	virtual ~Enemy() = default;
 
 	void init();
 
