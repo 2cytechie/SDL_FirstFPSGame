@@ -126,6 +126,15 @@ public:
 
 	void set_animation(const std::string& id);
 
+	float get_animation_frame_delta() const {
+		return animation_frame_delta;
+	}
+
+	void set_animation_interval(float interval) {
+		if (current_animation) {
+			current_animation->set_interval(interval);
+		}
+	}
 
 protected:
 	const float GRAVITY = 980 * 2;									// 重力大小

@@ -11,9 +11,15 @@ void PlayerAttackState::on_enter(Player* player) {
 	update_hit_box_pos(player);
 	player->attack();
 
+	// 攻击状态时长取完整一轮动画时间，确保最后一帧（含白色剑光帧）播完再退出
 	float duration = player->get_current_animation_time();
 	if (player->get_combo_step() > 0) {
-		duration *= GameConfig::instance().combo_time_scale;
+		float scale = GameConfig::instance().combo_time_scale;
+		if (scale > 0.0f) {
+			duration *= scale;
+			// 同时缩放动画帧间隔，避免连段加速只截断状态时长而吃掉动画末尾帧
+			player->set_animation_interval(player->get_animation_frame_delta() * scale);
+		}
 	}
 	timer.set_wait_time(duration);
 	timer.set_one_shot(true);
