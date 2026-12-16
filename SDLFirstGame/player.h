@@ -23,6 +23,11 @@ public:
 		if (flag) {
 			velocity.x = 0;
 		}
+		else {
+			// 冲刺结束回到正常跑速，避免长距离滑行
+			if (velocity.x > SPEED_RUN) velocity.x = SPEED_RUN;
+			if (velocity.x < -SPEED_RUN) velocity.x = -SPEED_RUN;
+		}
 	}
 
 	void set_attacking(bool flag) {
@@ -45,14 +50,14 @@ public:
 	}
 
 	bool can_attack()const {
-		return is_attack_cd_comp && !is_attacking && is_attack_key_down;
+		return is_attack_cd_comp && !is_attacking && (is_attack_key_down || attack_buffer_timer > 0);
 	}
 
-	bool can_jump() {
-		if (is_on_floor()) {
-			jump_count = 0;
-		}
-		return is_jump_key_down && jump_count < max_jump_count;
+	bool can_jump()const {
+		if (jump_buffer_timer <= 0) return false;
+		if (jump_count >= max_jump_count) return false;
+		// 地面、离开地面后的短暂宽限（土狼时间），或空中二段跳
+		return is_on_floor() || coyote_timer > 0 || jump_count > 0;
 	}
 
 	bool can_dash()const {
@@ -78,6 +83,9 @@ private:
 
 	int jump_count = 0;							// 跳跃次数
 	int max_jump_count = 2;						// 最大跳跃次数
+	float jump_buffer_timer = 0;				// 跳跃输入缓冲
+	float attack_buffer_timer = 0;				// 攻击输入缓冲
+	float coyote_timer = 0;						// 离地宽限时间
 
 	Timer timer_dash_cd;
 	bool is_dashing = false;
@@ -97,10 +105,21 @@ private:
 	bool is_dash_key_down = false;
 	bool is_attack_key_down = false;
 
+	void clear_input();
+
 private:
 	const float CD_DASH = 0.5f;
 	const float CD_ATTACK = 0.3f;
 	const float SPEED_RUN = 300.0f;
 	const float SPEED_JUMP = 800.0f;
 	const float SPEED_DASH = 1500.0f;
+	const float GROUND_ACCEL = 3000.0f;			// 地面加速度
+	const float GROUND_DECEL = 3600.0f;			// 地面减速度
+	const float AIR_ACCEL = 2200.0f;			// 空中加速度
+	const float AIR_DECEL = 1200.0f;			// 空中减速度
+	const float JUMP_BUFFER_TIME = 0.12f;		// 跳跃缓冲时间
+	const float ATTACK_BUFFER_TIME = 0.15f;		// 攻击缓冲时间
+	const float COYOTE_TIME = 0.1f;				// 土狼时间
+	const float JUMP_CUT_MIN_SPEED = 180.0f;	// 松键截断跳跃的最小速度
+	const float JUMP_CUT_FACTOR = 0.45f;		// 松键截断跳跃比例
 };

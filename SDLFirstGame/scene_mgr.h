@@ -49,6 +49,11 @@ public:
 		return scene_type;
 	}
 
+	Scene* get_scene(SceneType type) {
+		auto it = scene_loop.find(type);
+		return it == scene_loop.end() ? nullptr : it->second;
+	}
+
 private:
 	SceneMgr() = default;
 	~SceneMgr() = default;

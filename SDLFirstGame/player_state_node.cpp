@@ -75,6 +75,7 @@ PlayerDeathState::PlayerDeathState()
 void PlayerDeathState::on_enter(Player* player)
 {
 	player->set_animation("Death");
+	timer.restart();
 }
 
 void PlayerDeathState::on_update(Player* player, float delta)

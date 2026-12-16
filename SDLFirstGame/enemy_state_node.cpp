@@ -80,14 +80,17 @@ void EnemyDeathState::on_enter(Enemy* enemy)
     timer.set_on_timeout([enemy]()
         {
             // 杀死敌人固定回复5点生命
-            LevelMgr::instance()->get_player()->hp_returning(5);
+            if (LevelMgr::instance()->get_player()) {
+                LevelMgr::instance()->get_player()->hp_returning(5);
+            }
 
             if (DEBUG) {
                 SDL_Log("Enemy: %s Death !!!",enemy->get_name().c_str());
             }
 
-            LevelMgr::instance()->destory_enemy(enemy);
+            LevelMgr::instance()->queue_enemy_death(enemy);
         });
+    timer.restart();
 }
 
 void EnemyDeathState::on_update(Enemy* enemy, float delta) {
@@ -132,10 +135,12 @@ void EnemyTakeHitState::on_enter(Enemy* enemy) {
     timer.set_one_shot(true);
     timer.set_on_timeout([enemy]()
         {
-            SDL_Log("TakeHit Over");
             enemy->switch_state("Idle");
         });
     timer.restart();
+    if (DEBUG) {
+        SDL_Log("Enemy: %s TakeHit", enemy->get_name().c_str());
+    }
 
     Mix_PlayChannel(-1, ResMgr::instance()->find_audio("enemy_takehit"), 0);
 }

@@ -9,14 +9,33 @@ GameOnScene::~GameOnScene() = default;
 
 void GameOnScene::on_enter() {
 	LevelMgr::instance()->load_level(level_num);
+	if (playtest) {
+		LevelMgr::instance()->hide_level_name();
+	}
+	// 编辑器试玩时玩家曾被关闭重力，进入正式关卡需要恢复
+	if (LevelMgr::instance()->get_player()) {
+		LevelMgr::instance()->get_player()->set_gravity_enabled(true);
+	}
 }
 
 void GameOnScene::on_update(float delta) {
 	LevelMgr::instance()->on_update(delta);
 	// 启用碰撞箱
-	CollisionMgr::instance()->process_collide();
+	if (!LevelMgr::instance()->is_hit_stopped()) {
+		CollisionMgr::instance()->process_collide();
+	}
 
 	if (LevelMgr::instance()->check_win()) {
+		if (playtest) {
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Edit);
+			return;
+		}
+		// 目前仅实现 level1/level2，通关 level2 后返回主菜单（后续可在 TODO 中扩展更多关卡）
+		if (level_num >= 2) {
+			level_num = 1;
+			SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
+			return;
+		}
 		level_num++;
 		SceneMgr::instance()->switch_to(SceneMgr::SceneType::GameOn);
 		if (DEBUG) {
@@ -35,15 +54,16 @@ void GameOnScene::on_render(Camera& camera) {
 }
 
 void GameOnScene::on_input(const SDL_Event& msg) {
-	LevelMgr::instance()->on_input(msg);
+	// 试玩模式下按 ESC 返回编辑器
+	if (playtest && msg.type == SDL_KEYDOWN && msg.key.keysym.sym == SDLK_ESCAPE) {
+		SceneMgr::instance()->switch_to(SceneMgr::SceneType::Edit);
+		return;
+	}
 
-	//if (msg.type == SDL_KEYDOWN) {
-	//	if (msg.key.keysym.sym == SDLK_RETURN) {
-	//		SceneMgr::instance()->switch_to(SceneMgr::SceneType::Menu);
-	//	}
-	//}
+	LevelMgr::instance()->on_input(msg);
 }
 
 void GameOnScene::on_exit() {
+	playtest = false;
 	LevelMgr::instance()->destory();
 }

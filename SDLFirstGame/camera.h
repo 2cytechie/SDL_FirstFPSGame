@@ -20,9 +20,15 @@ public:
 		return pos;
 	}
 
+	const Vector2& get_shake_offset()const {
+		return shake_offset;
+	}
+
 	void reset() {
 		pos.x = 0;
 		pos.y = 0;
+		shake_offset = Vector2(0, 0);
+		shaking_time = 0;
 	}
 
 	void set_window_size(Vector2 size) {
@@ -37,6 +43,8 @@ public:
 	// 跟随点
 	void follow_pos(Vector2 target_pos);
 	void follow_pos(Vector2 follow_pos,bool is_facing_right);
+	// 屏幕震动
+	void add_shake(float strength, float duration = 0.22f);
 	// 绘制矩形
 	void fill_rect(const SDL_Rect* rect, SDL_Color color);
 	// 绘制矩形框
@@ -53,8 +61,12 @@ public:
 
 	SDL_Renderer* renderer;					// 
 	Vector2 pos;							// 摄像机位置
-	float move_speed = 0.01f;				// 摄像机移动速度
-	float shaking_strength = 0;				// 抖动幅度大小
+	float follow_speed = 12.0f;				// 摄像机跟随速度（与帧率无关）
+	float last_delta = 1.0f / 144.0f;		// 上一帧耗时
+	float shaking_strength = 0;				// 当前抖动幅度
+	float shaking_duration = 0;				// 抖动总时长
+	float shaking_time = 0;					// 剩余抖动时间
+	Vector2 shake_offset;					// 当前抖动偏移
 
 };
 

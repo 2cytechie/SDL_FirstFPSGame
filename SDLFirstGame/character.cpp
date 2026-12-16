@@ -91,6 +91,11 @@ void Character::on_update(float delta) {
 		velocity.y += GRAVITY * delta;
 	}
 
+	// 每帧重新判定是否站在地面，避免走下平台后仍残留 on_floor 状态
+	if (enable_gravity) {
+		on_floor = false;
+	}
+
 	pos += velocity * delta;
 
 	timer_invulnerable_status.on_update(delta);

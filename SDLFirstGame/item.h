@@ -29,15 +29,37 @@ public:
 	}
 
 	void plus_magnification(float val) {
-		animation_magnification += val;
-		animation->set_size(animation_magnification);
-		block_box->set_size(animation->get_size());
+		set_magnification(animation_magnification + val);
 	}
 
 	void minus_magnification(float val) {
-		animation_magnification -= val;
+		set_magnification(animation_magnification - val);
+	}
+
+	void set_magnification(float val) {
+		if (val < 0.1f) val = 0.1f;
+		if (animation_magnification <= 0) return;
+		float ratio = val / animation_magnification;
+		animation_magnification = val;
+		if (!animation) return;
 		animation->set_size(animation_magnification);
-		block_box->set_size(animation->get_size());
+		block_box_size = block_box_size * ratio;
+		block_box->set_size(block_box_size);
+	}
+
+	float get_magnification() const {
+		return animation_magnification;
+	}
+
+	bool get_is_block() const {
+		return is_block;
+	}
+
+	void set_is_block(bool flag) {
+		is_block = flag;
+		if (block_box) {
+			block_box->set_enabled(flag);
+		}
 	}
 
 	nlohmann::json to_json() const;

@@ -32,7 +32,7 @@ public:
 		bool facing_player = (is_facing_right && direction.x > 0) ||
 			(!is_facing_right && direction.x < 0);
 
-		return !is_attacking && in_range && facing_player;
+		return is_attack_cd_comp && !is_attacking && in_range && facing_player;
 	}
 
 	bool can_pursuit(const Vector2& player_pos) {
@@ -86,6 +86,7 @@ private:
 
 	Vector2 pos_revive;							// 出生点
 	bool is_pursuiting = false;
+	bool saved_gravity_enabled = true;			// 保存关卡时写回的重力设置（编辑模式会临时关闭重力）
 
 	float MAX_PURSUIT_DIS = 1000;				// 最大追击距离
 	const float SPEED_WALK = 150.0f;			// 行走速度

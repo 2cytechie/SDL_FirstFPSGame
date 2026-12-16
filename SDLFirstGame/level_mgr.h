@@ -12,6 +12,8 @@ class LevelMgr : public Singleton<LevelMgr> {
 public:
 	void select_player(int select);
 	void destory_enemy(Enemy* enemy);
+	void queue_enemy_death(Enemy* enemy);	// 延迟到本帧更新结束后再销毁，避免在自身状态更新中析构
+	void remove_enemy(Enemy* enemy);		// 仅移除，不触发死亡事件（编辑模式使用）
 	void destory_item(Item* item);
 	void destory();
 
@@ -23,6 +25,14 @@ public:
 	}
 	void add_item(Item* item) {
         item_list.push_back(item);
+	}
+	// 清空当前关卡的敌人与物件（保留关卡对象，供编辑器撤销/重做使用）
+	void clear_objects();
+
+	// 命中反馈：屏幕震动 + 极短顿帧
+	void trigger_hit_feedback(float shake_strength, float hit_stop);
+	bool is_hit_stopped() const {
+		return hitstop_timer > 0;
 	}
 	std::vector<Enemy*> get_enemy_list() {
 		return enemy_list;
@@ -39,6 +49,9 @@ public:
 	}
 
 	void load_level(int n);
+	void hide_level_name() {
+		show_level_name = false;
+	}
 	
 	void on_input(const SDL_Event& msg);
 	void on_update(float delta);
@@ -54,11 +67,14 @@ private:
 	Player* player = nullptr;
 	std::vector<Enemy*> enemy_list;
 	std::vector<Item*> item_list;
+	std::vector<Enemy*> pending_remove_enemies;
 
 	Timer timer_show_name;
 	bool show_level_name = true;
 	Animation* background = nullptr;
 	Text* level_name = nullptr;					// 关卡名字
 	Level* current_level = nullptr;				// 当前关卡
+	Camera* active_camera = nullptr;			// 当前渲染使用的摄像机
+	float hitstop_timer = 0;					// 命中顿帧剩余时间
 
 };

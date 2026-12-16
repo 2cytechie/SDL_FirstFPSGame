@@ -27,6 +27,7 @@ void LevelMgr::select_player(int select) {
 void LevelMgr::destory() {
 	delete current_level;
 	current_level = nullptr;
+	level_name = nullptr;
 
 	for (auto& enemy : enemy_list) {
 		delete enemy;
@@ -37,14 +38,28 @@ void LevelMgr::destory() {
 
 	enemy_list.clear();
 	item_list.clear();
+	pending_remove_enemies.clear();
+	is_win = false;
+}
+
+void LevelMgr::queue_enemy_death(Enemy* enemy) {
+	if (!enemy) return;
+	if (std::find(pending_remove_enemies.begin(), pending_remove_enemies.end(), enemy) == pending_remove_enemies.end()) {
+		pending_remove_enemies.push_back(enemy);
+	}
 }
 
 void LevelMgr::destory_enemy(Enemy* enemy) {
+	if (!enemy) return;
+
 	if (DEBUG) {
-		SDL_Log("destory enemy : %s",enemy->get_name().c_str());
+		SDL_Log("destory enemy : %s", enemy->get_name().c_str());
 	}
 
-	if(!enemy) return;
+	// 死亡触发关卡事件：先结算 Buff，再删除对象，避免访问已释放的敌人
+	if (current_level) {
+		current_level->death_buff();
+	}
 
 	auto it = std::find_if(enemy_list.begin(), enemy_list.end(),
 		[enemy](Enemy* e) { return e == enemy; });
@@ -52,9 +67,16 @@ void LevelMgr::destory_enemy(Enemy* enemy) {
 		delete* it;
 		enemy_list.erase(it);
 	}
+}
 
-	// 死亡触发关卡事件
-	current_level->death_buff();
+void LevelMgr::remove_enemy(Enemy* enemy) {
+	if (!enemy) return;
+	auto it = std::find_if(enemy_list.begin(), enemy_list.end(),
+		[enemy](Enemy* e) { return e == enemy; });
+	if (it != enemy_list.end()) {
+		delete* it;
+		enemy_list.erase(it);
+	}
 }
 
 void LevelMgr::destory_item(Item* item) {
@@ -70,12 +92,16 @@ void LevelMgr::destory_item(Item* item) {
 }
 
 void LevelMgr::load_level(int n) {
+	bool edit_mode = SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Edit;
 	timer_show_name.set_wait_time(1.5f);
 	timer_show_name.set_one_shot(true);
 	timer_show_name.set_on_timeout([&]() {
 		show_level_name = false;
 		});
-	timer_show_name.restart();
+	show_level_name = !edit_mode;
+	if (!edit_mode) {
+		timer_show_name.restart();
+	}
 
 	if (!background) {
 		background = ResMgr::instance()->find_animation("background");
@@ -83,15 +109,17 @@ void LevelMgr::load_level(int n) {
 
 	// 删除 new 的对象
 	destory();
+	hitstop_timer = 0;
 
 	switch (n) {
 	case 1: current_level = new Level1();	break;
 	case 2: current_level = new Level2();	break;
 
 	default:
-		SDL_Log("level_num ERROR !!!");
+		SDL_Log("level_num ERROR !!! n = %d", n);
 	}
 
+	if (!current_level) return;
 	current_level->load();
 	level_name = current_level->get_name();
 	enemy_list = current_level->get_enemy_list();
@@ -118,12 +146,44 @@ void LevelMgr::on_input(const SDL_Event& msg) {
 	player->on_input(msg);
 }
 
+void LevelMgr::clear_objects() {
+	for (auto enemy : enemy_list) {
+		delete enemy;
+	}
+	enemy_list.clear();
+	for (auto item : item_list) {
+		delete item;
+	}
+	item_list.clear();
+	pending_remove_enemies.clear();
+	if (current_level) {
+		current_level->clear_object_lists();
+	}
+	hitstop_timer = 0;
+}
+
+void LevelMgr::trigger_hit_feedback(float shake_strength, float hit_stop) {
+	if (active_camera) {
+		active_camera->add_shake(shake_strength);
+	}
+	if (hit_stop > hitstop_timer) {
+		hitstop_timer = hit_stop;
+	}
+}
+
 void LevelMgr::on_update(float delta) {
 	timer_show_name.on_update(delta);
 
+	if (hitstop_timer > 0) {
+		hitstop_timer -= delta;
+		if (hitstop_timer < 0) hitstop_timer = 0;
+		return;
+	}
+
+	bool edit_mode = SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Edit;
 	for (auto item : item_list) {
 		item->on_update(delta);
-		if (item->get_name().substr(0, 10) == "next_level") {
+		if (!edit_mode && item->get_name().substr(0, 10) == "next_level") {
 			if (!player) return;
 			Vector2 dis = player->get_pos() - item->get_pos();
 			if (dis.length() < 500 && dis.x < 10) {
@@ -133,15 +193,30 @@ void LevelMgr::on_update(float delta) {
 			}
 		}
 	}
-	for (auto enemy : enemy_list) {
+	// 使用列表副本遍历，敌人可能在 on_update 中死亡并从列表中移除
+	auto enemies_snapshot = enemy_list;
+	for (auto enemy : enemies_snapshot) {
+		if (std::find(enemy_list.begin(), enemy_list.end(), enemy) == enemy_list.end()) continue;
 		enemy->on_update(delta);
+	}
+	// 处理本帧死亡待移除的敌人，避免在状态机回调执行过程中析构对象
+	if (!pending_remove_enemies.empty()) {
+		auto dead_list = pending_remove_enemies;
+		pending_remove_enemies.clear();
+		for (Enemy* enemy : dead_list) {
+			if (std::find(enemy_list.begin(), enemy_list.end(), enemy) != enemy_list.end()) {
+				destory_enemy(enemy);
+			}
+		}
 	}
 	if (!player) return;
 	player->on_update(delta);
 }
 void LevelMgr::on_render(Camera& camera) {
-	// 设置摄像机跟随
-	if (player) {
+	active_camera = &camera;
+	bool edit_mode = SceneMgr::instance()->get_scene_type() == SceneMgr::SceneType::Edit;
+	// 设置摄像机跟随（编辑模式由编辑器自行控制视图）
+	if (!edit_mode && player) {
 		Vector2 player_pos = player->get_pos();
 		bool is_facing_right = player->facing_right();
 		camera.follow_pos(player_pos, is_facing_right);
@@ -151,7 +226,9 @@ void LevelMgr::on_render(Camera& camera) {
 		if (background) {
 			background->on_render(camera);
 		}
-		camera.draw_text(level_name);
+		if (level_name) {
+			camera.draw_text(level_name);
+		}
 	}
 	else {
 		for (auto item : item_list) {

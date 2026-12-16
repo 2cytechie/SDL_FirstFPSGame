@@ -10,6 +10,7 @@ public:
 
         animation_magnification = 2.0f;
         animation_frame_delta = 0.15f;
+        enable_gravity = false;
 
         hit_box->set_size({ 100,120 });
         hurt_box->set_size({ 70,60});

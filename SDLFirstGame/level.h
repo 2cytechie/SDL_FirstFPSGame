@@ -26,6 +26,11 @@ public:
 		return item_list;
 	}
 
+	void clear_object_lists() {
+		enemy_list.clear();
+		item_list.clear();
+	}
+
     virtual void death_buff() = 0;
 	virtual void load() {
         font = TTF_OpenFont("resources/IPix.ttf", 100);

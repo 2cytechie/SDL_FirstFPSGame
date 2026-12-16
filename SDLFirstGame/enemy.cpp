@@ -1,6 +1,7 @@
 ﻿#include "enemy.h"
 #include "res_mgr.h"
 #include "enemy_state_node.h"
+#include "level_mgr.h"
 
 Enemy::Enemy(Vector2 revive_pos) {
 	pos_revive = revive_pos;
@@ -115,6 +116,7 @@ Enemy::~Enemy() = default;
 void Enemy::init() {
 	pos = pos_revive;
 	hp = max_hp;
+	saved_gravity_enabled = enable_gravity;
 
 	hit_box->set_layer_src(CollisionLayer::None);
 	hit_box->set_layer_dst(CollisionLayer::Player);
@@ -201,16 +203,28 @@ void Enemy::switch_state(const std::string& id) {
 void Enemy::on_hurt() {
 	// 是否绘制血条
 	is_render_hp = true;
-	if (is_invulnerable) return;
+	timer_render_hp.restart();
 
-	// 转换受击动画
+	// 注意：Character::decrease_hp 只在未处于无敌状态时调用本函数
 	is_attacking = false;
 	is_attack_cd_comp = true;
+	hit_box->set_enabled(false);
+
 	if (hp > 0) {
+		// 被击退
+		if (Player* player = LevelMgr::instance()->get_player()) {
+			float dir = (pos.x >= player->get_pos().x) ? 1.0f : -1.0f;
+			velocity.x = dir * 150.0f;
+		}
 		state_machine.switch_state("TakeHit");
+		LevelMgr::instance()->trigger_hit_feedback(4.0f, 0.035f);
 	}
-	// 受击音效
-	Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
+	else {
+		// 死亡反馈：立即进入死亡状态，避免受击动画延迟死亡表现
+		state_machine.switch_state("Death");
+		Mix_PlayChannel(-1, ResMgr::instance()->find_audio("enemy_takehit"), 0);
+		LevelMgr::instance()->trigger_hit_feedback(8.0f, 0.06f);
+	}
 }
 
 void Enemy::attack() {
@@ -246,7 +260,6 @@ void Enemy::return_revive() {
 nlohmann::json Enemy::to_json() const {
 	Vector2 hit_box_size = hit_box->get_size();
 	Vector2 hurt_box_size = hurt_box->get_size();
-	int damage = 1000 / hit_box->get_size().x;
 
 	return nlohmann::json{
 		{"name", name},
@@ -256,7 +269,7 @@ nlohmann::json Enemy::to_json() const {
 		{"max_hp",max_hp},
 		{"animation_magnification", animation_magnification},
 		{"animation_frame_delta", animation_frame_delta},
-		{"attack",damage},
-		{"enable_gravity",enable_gravity}
+		{"attack",attack},
+		{"enable_gravity",saved_gravity_enabled}
 	};
 }

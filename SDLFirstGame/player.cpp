@@ -1,6 +1,9 @@
 ﻿#include "player.h"
 #include "res_mgr.h"
 #include "player_state_node.h"
+#include "level_mgr.h"
+
+#include <cmath>
 
 Player::Player() {
     max_hp = 75;
@@ -67,14 +70,25 @@ void Player::set_current_animation(std::string state) {
     current_animation->set_loop(true);
 }
 
-void Player::reset() {
+void Player::clear_input() {
     is_left_key_down = false;
     is_right_key_down = false;
     is_jump_key_down = false;
     is_dash_key_down = false;
     is_attack_key_down = false;
+    jump_buffer_timer = 0;
+    attack_buffer_timer = 0;
+}
+
+void Player::reset() {
+    clear_input();
     is_attack_cd_comp = true;
     is_attacking = false;
+    is_dashing = false;
+    is_invulnerable = false;
+    is_jump_key_down = false;
+    jump_count = 0;
+    coyote_timer = 0;
 
     hp = max_hp;
     pos = Vector2(200, 0);
@@ -83,6 +97,15 @@ void Player::reset() {
 }
 
 void Player::on_input(const SDL_Event& msg) {
+    // 窗口失焦时清空按键状态，避免按键卡住
+    if (msg.type == SDL_WINDOWEVENT) {
+        if (msg.window.event == SDL_WINDOWEVENT_FOCUS_LOST ||
+            msg.window.event == SDL_WINDOWEVENT_HIDDEN) {
+            clear_input();
+        }
+        return;
+    }
+
     if (hp <= 0) return;
 
     switch (msg.type) {
@@ -92,6 +115,9 @@ void Player::on_input(const SDL_Event& msg) {
         case SDLK_w:
         case SDLK_SPACE:
             is_jump_key_down = true;
+            if (!msg.key.repeat) {
+                jump_buffer_timer = JUMP_BUFFER_TIME;
+            }
             break;
         case SDLK_DOWN:
         case SDLK_s:
@@ -122,6 +148,10 @@ void Player::on_input(const SDL_Event& msg) {
         case SDLK_w:
         case SDLK_SPACE:
             is_jump_key_down = false;
+            // 松开跳跃键提前截断上升速度，实现跳跃高度可控
+            if (!on_floor && velocity.y < -JUMP_CUT_MIN_SPEED) {
+                velocity.y *= JUMP_CUT_FACTOR;
+            }
             break;
         case SDLK_DOWN:
         case SDLK_s:
@@ -142,16 +172,13 @@ void Player::on_input(const SDL_Event& msg) {
     case SDL_MOUSEBUTTONDOWN:
         if (msg.button.button == SDL_BUTTON_LEFT) {
             is_attack_key_down = true;
-            // 启用攻击碰撞箱
-            hit_box->set_enabled(true);
+            attack_buffer_timer = ATTACK_BUFFER_TIME;
         }
         break;
 
     case SDL_MOUSEBUTTONUP:
         if (msg.button.button == SDL_BUTTON_LEFT) {
             is_attack_key_down = false;
-            // 禁用攻击碰撞箱
-            hit_box->set_enabled(false);
         }
         break;
     }
@@ -160,8 +187,43 @@ void Player::on_input(const SDL_Event& msg) {
 void Player::on_update(float delta) {
     state_machine.on_update(delta);
 
+    jump_buffer_timer -= delta;
+    if (jump_buffer_timer < 0) jump_buffer_timer = 0;
+    attack_buffer_timer -= delta;
+    if (attack_buffer_timer < 0) attack_buffer_timer = 0;
+
+    if (on_floor) {
+        jump_count = 0;
+        coyote_timer = COYOTE_TIME;
+    }
+    else {
+        coyote_timer -= delta;
+        if (coyote_timer < 0) coyote_timer = 0;
+    }
+
     if (hp > 0 && !is_dashing) {
-        velocity.x = get_move_axis() * SPEED_RUN;
+        float axis = (float)get_move_axis();
+        float target = axis * SPEED_RUN;
+        float rate;
+        if (axis == 0) {
+            rate = on_floor ? GROUND_DECEL : AIR_DECEL;
+        }
+        else if (velocity.x != 0 && (velocity.x > 0) != (axis > 0)) {
+            // 反向输入时使用更大的转向减速度
+            rate = on_floor ? GROUND_DECEL * 1.5f : AIR_DECEL * 1.5f;
+        }
+        else {
+            rate = on_floor ? GROUND_ACCEL : AIR_ACCEL;
+        }
+
+        float diff = target - velocity.x;
+        float max_step = rate * delta;
+        if (std::fabs(diff) <= max_step) {
+            velocity.x = target;
+        }
+        else {
+            velocity.x += (diff > 0 ? 1.0f : -1.0f) * max_step;
+        }
     }
 
     if (get_move_axis() != 0) {
@@ -187,7 +249,8 @@ void Player::on_render(Camera& camera) {
     SDL_Color color_hp = { 200,0,0,255 };
 
     Vector2 window_size = camera.get_window_size();
-    Vector2 camera_pos = camera.get_pos();
+    // 叠加抖动偏移，保证 HUD 固定在屏幕上不随镜头震动
+    Vector2 camera_pos = camera.get_pos() + camera.get_shake_offset();
     std::string tex_hp = u8"血量 : " + std::to_string(hp);
     text_hp.set(tex_hp.c_str(), font, Vector2(camera_pos.x + 20, camera_pos.y + window_size.y - 30), Text::TextType::Left, color_hp);
     SDL_Rect rect_max_hp = {
@@ -220,18 +283,20 @@ void Player::on_render(Camera& camera) {
 }
 
 void Player::on_hurt() {
-    // 受击音效
-    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("ui_switch"), 0);
+    // 受击音效与镜头反馈
+    Mix_PlayChannel(-1, ResMgr::instance()->find_audio("player_hurt"), 0);
+    LevelMgr::instance()->trigger_hit_feedback(hp > 0 ? 7.0f : 11.0f, hp > 0 ? 0.05f : 0.08f);
 }
 
 void Player::attack() {
     timer_attack_cd.restart();
     is_attack_cd_comp = false;
+    attack_buffer_timer = 0;
     hit_box->set_enabled(true);
 }
 
 void Player::jump() {
-    is_jump_key_down = false;
+    jump_buffer_timer = 0;
     jump_count++;
     velocity.y = 0;
     velocity.y -= SPEED_JUMP;

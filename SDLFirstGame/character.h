@@ -33,23 +33,28 @@ public:
 	}
 
 	void plus_magnification(float val) {
-		animation_magnification += val;
-		for (auto& anim : animation_pool) {
-            anim.second->set_size(animation_magnification);
-		}
-		Vector2 box_size = hurt_box->get_size();
-		hurt_box->set_size(box_size * animation_magnification);
-		block_box->set_size(box_size * animation_magnification);
+		set_magnification(animation_magnification + val);
 	}
 
 	void minus_magnification(float val) {
-        animation_magnification -= val;
+		set_magnification(animation_magnification - val);
+	}
+
+	void set_magnification(float val) {
+		float new_mag = val < 0.2f ? 0.2f : val;
+		if (animation_magnification <= 0) return;
+		float ratio = new_mag / animation_magnification;
+		animation_magnification = new_mag;
 		for (auto& anim : animation_pool) {
-			anim.second->set_interval(animation_magnification);
+			if (anim.second) anim.second->set_size(animation_magnification);
 		}
-		Vector2 box_size = hurt_box->get_size();
-		hurt_box->set_size(box_size * animation_magnification);
-		block_box->set_size(box_size * animation_magnification);
+		// 按比例缩放碰撞箱，避免多次缩放后尺寸指数累积
+		hurt_box->set_size(hurt_box->get_size() * ratio);
+		block_box->set_size(block_box->get_size() * ratio);
+	}
+
+	float get_magnification() const {
+		return animation_magnification;
 	}
 
 	int get_damagge() {

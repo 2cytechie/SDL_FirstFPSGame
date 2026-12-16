@@ -40,12 +40,20 @@ public:
 		if (paused) return;
 		pass_time += delta;
 		if (pass_time >= wait_time) {
-			bool can_shot = (!one_shot || (one_shot && shotted));
-			shotted = true;
-			if (can_shot && on_timeout) {
-				on_timeout();
+			if (!one_shot || !shotted) {
+				if (one_shot) {
+					shotted = true;
+				}
+				if (on_timeout) {
+					on_timeout();
+				}
 			}
-			pass_time -= wait_time;
+			if (one_shot) {
+				pass_time = 0;
+			}
+			else {
+				pass_time -= wait_time;
+			}
 		}
 	}
 

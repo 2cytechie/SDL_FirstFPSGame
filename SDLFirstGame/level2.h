@@ -4,7 +4,7 @@
 class Level2 : public Level {
 	void load() override {
 		level_name = u8"余影渐拓";
-		level_config_path = "resources\\level\\level2.json";
+		level_config_path = "resources/level/level2.json";
 
 		Level::load();
 	}

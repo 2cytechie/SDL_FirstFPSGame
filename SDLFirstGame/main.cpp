@@ -7,6 +7,8 @@
 
 #include <chrono>
 #include <thread>
+#include <cstdlib>
+#include <ctime>
 
 #include "vector2.h"
 #include "res_mgr.h"
@@ -40,6 +42,7 @@ int main(int argc, char** argv)
     using namespace std::chrono;
 
     // 初始化
+    srand(static_cast<unsigned>(time(nullptr)));
     SDL_Init(SDL_INIT_EVERYTHING);
     IMG_Init(IMG_INIT_JPG | IMG_INIT_PNG);
     Mix_Init(MIX_INIT_MP3);
@@ -67,7 +70,8 @@ int main(int argc, char** argv)
     // 播放背景音乐
     Mix_PlayChannel(0, ResMgr::instance()->find_audio("bgm"), -1);
 
-    const nanoseconds frame_duration(100000000 / 144);
+    constexpr int TARGET_FPS = 144;
+    const nanoseconds frame_duration(1000000000 / TARGET_FPS);
     steady_clock::time_point last_tick = steady_clock::now();
 
     while (!is_quit)
@@ -83,10 +87,13 @@ int main(int argc, char** argv)
         }
         steady_clock::time_point frame_start = steady_clock::now();
         duration<float> delta = duration<float>(frame_start - last_tick);
+        // 限制单帧时间，避免窗口拖动/卡顿后出现巨额步长导致穿墙或动画瞬移
+        constexpr float MAX_DELTA = 0.05f;
+        float delta_seconds = delta.count() > MAX_DELTA ? MAX_DELTA : delta.count();
           
         // 更新游戏数据
-        SceneMgr::instance()->on_update(delta.count());
-        camera->on_update(delta.count());
+        SceneMgr::instance()->on_update(delta_seconds);
+        camera->on_update(delta_seconds);
 
         // 清除上一次数据并渲染
         SDL_RenderClear(renderer);
