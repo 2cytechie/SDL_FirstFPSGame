@@ -28,7 +28,7 @@
 const bool DEBUG = false;
 
 
-void scene_init() {
+static void scene_init() {
     SceneMgr::instance()->add(SceneMgr::SceneType::Menu, new MenuScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::GameOn, new GameOnScene());
     SceneMgr::instance()->add(SceneMgr::SceneType::PlayingInstrution, new InstructionScene());

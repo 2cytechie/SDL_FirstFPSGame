@@ -1,4 +1,5 @@
 #include "collision_mgr.h"
+#include <algorithm>
 
 CollisionMgr::CollisionMgr() = default;
 

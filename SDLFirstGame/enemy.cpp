@@ -316,6 +316,7 @@ void Enemy::return_revive() {
 nlohmann::json Enemy::to_json() const {
 	Vector2 hit_box_size = hit_box->get_size();
 	Vector2 hurt_box_size = hurt_box->get_size();
+	int attack_value = Character::attack;
 
 	return nlohmann::json{
 		{"name", name},
@@ -325,7 +326,7 @@ nlohmann::json Enemy::to_json() const {
 		{"max_hp",max_hp},
 		{"animation_magnification", animation_magnification},
 		{"animation_frame_delta", animation_frame_delta},
-		{"attack",Character::attack},
+		{"attack", attack_value},
 		{"enable_gravity",saved_gravity_enabled}
 	};
 }

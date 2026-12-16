@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Enemy.h"
+#include "enemy.h"
 #include "state_node.h"
 #include "timer.h"
 
