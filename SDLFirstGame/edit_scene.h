@@ -30,13 +30,33 @@ private:
 	const size_t MAX_HISTORY = 64;			// 撤销栈上限
 
 	Vector2 mouse_pos;						// 鼠标相对窗口位置
-	Vector2 window_pos;						// 窗口位置（摄像机偏移）
-
+	Vector2 window_pos;						// 视口左上角对应的世界坐标（摄像机位置）
+	float view_zoom = 1.0f;					// 视口缩放倍率
+	bool grid_visible = true;				// 是否显示网格
 	bool is_left_button_down = false;		// 鼠标左键是否按下
 	bool is_right_button_down = false;		// 鼠标右键是否按下
+	bool is_middle_button_down = false;		// 鼠标中键是否按下
+	bool is_panning = false;				// 是否正在平移视口
 	bool is_dragging = false;				// 是否正在拖动选中物体
 	bool drag_snapshot_taken = false;		// 本次拖动是否已记录撤销快照
 	bool snap_enabled = true;				// 是否开启网格吸附
+
+	// Godot 风格编辑器面板状态
+	bool enemies_expanded = true;
+	bool items_expanded = true;
+	int scene_tree_scroll = 0;
+	int bottom_tab = 0;						// 0 输出 1 快捷键
+	std::vector<std::string> log_lines;
+
+	struct TreeRow {
+		int kind = 0;						// 0 根节点 1 分类 2 敌人 3 物件
+		Enemy* enemy = nullptr;
+		Item* item = nullptr;
+		std::string label;
+		int depth = 0;
+		int count = 0;
+	};
+	std::vector<TreeRow> tree_rows;
 
 	// 多选 / 框选
 	std::vector<Enemy*> selected_enemies;
@@ -86,6 +106,7 @@ private:
 	Text ui_hint3;
 	Text ui_status;
 	Text panel_lines[10];
+	Text ui_pool[128];						// 编辑器 UI 文本缓存
 
 	bool mouse_in_box(CollisionBox* box) const;
 	bool point_in_box(CollisionBox* box, const Vector2& world_pos) const;
@@ -123,4 +144,27 @@ private:
 	void move_selected(const Vector2& axis);
 	void enter_playtest();
 	void set_status(const std::string& msg);
+
+	// Godot 风格编辑器布局与交互
+	SDL_Rect viewport_rect() const;
+	bool mouse_in_viewport() const;
+	Vector2 world_to_screen(const Vector2& world) const;
+	void zoom_view(float factor, const Vector2& screen_pivot);
+	void center_view_on(const Vector2& world_pos);
+	void rebuild_tree_rows();
+	void scroll_tree_to_selected();
+	void append_log(const std::string& msg);
+	void draw_cached_text(Camera& camera, int slot, const std::string& s, const Vector2& pos,
+		SDL_Color color, Text::TextType type = Text::TextType::Left);
+	void render_viewport_world(Camera& camera);
+	void render_top_bar(Camera& camera);
+	void render_toolbar(Camera& camera);
+	void render_scene_tree(Camera& camera);
+	void render_inspector(Camera& camera);
+	void render_bottom_panel(Camera& camera);
+	void render_status_bar(Camera& camera);
+	bool handle_ui_click(int x, int y);
+	void handle_toolbar_action(int action);
+	void toggle_rect_brush();
+	void toggle_metadata();
 };

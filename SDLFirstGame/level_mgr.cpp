@@ -561,9 +561,10 @@ void LevelMgr::on_render(Camera& camera) {
 		for (auto enemy : enemy_list) {
 			enemy->on_render(camera);
 		}
-		if (!player) return;
-		player->on_render(camera);
+		// 编辑模式不绘制玩家角色与游戏内 HUD，避免干扰编辑器视口
 		if (!edit_mode) {
+			if (!player) return;
+			player->on_render(camera);
 			render_objective_hud(camera);
 		}
 	}
