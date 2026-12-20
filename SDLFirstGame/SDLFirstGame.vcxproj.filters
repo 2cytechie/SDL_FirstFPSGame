@@ -123,6 +123,9 @@
     <ClCompile Include="boss.cpp">
       <Filter>源文件\characer\enemy</Filter>
     </ClCompile>
+    <ClCompile Include="game_config.cpp">
+      <Filter>源文件\manager</Filter>
+    </ClCompile>
     <ClCompile Include="input_mgr.cpp">
       <Filter>源文件\manager</Filter>
     </ClCompile>

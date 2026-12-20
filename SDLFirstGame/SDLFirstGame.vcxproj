@@ -135,6 +135,7 @@
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="character.cpp" />
     <ClCompile Include="edit_scene.cpp" />
+    <ClCompile Include="game_config.cpp" />
     <ClCompile Include="enemy.cpp" />
     <ClCompile Include="enemy_state_node.cpp" />
     <ClCompile Include="game_on_scene.cpp" />
