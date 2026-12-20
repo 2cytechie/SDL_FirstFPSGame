@@ -6,6 +6,12 @@
 #include <vector>
 #include "json.hpp"
 
+#ifdef _MSC_VER
+// 如未来再次调整 GameConfig 布局/内联定义，请递增版本号；
+// 混用旧目标文件时 MSVC 会以 LNK2038 明确提示，而不是运行期访问冲突。
+#pragma detect_mismatch("SDLFirstGame_GameConfig", "2")
+#endif
+
 // 战斗表现、难度成长、掉落与 Boss 参数集中配置，可通过 resources/config.json 覆盖默认值
 struct GameConfig {
 	float enemy_hitstop = 0.035f;			// 命中敌人顿帧

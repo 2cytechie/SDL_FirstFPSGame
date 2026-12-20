@@ -253,3 +253,4 @@ void Boss::on_render(Camera& camera) {
 		camera.draw_text(&phase_text);
 	}
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

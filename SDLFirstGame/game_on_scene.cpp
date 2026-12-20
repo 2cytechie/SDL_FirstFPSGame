@@ -175,3 +175,4 @@ void GameOnScene::on_exit() {
 	pause_font_big = nullptr;
 	LevelMgr::instance()->destory();
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

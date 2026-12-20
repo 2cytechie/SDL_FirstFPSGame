@@ -323,3 +323,4 @@ nlohmann::json Enemy::to_json() const {
 		{"enable_gravity",saved_gravity_enabled}
 	};
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

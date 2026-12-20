@@ -590,3 +590,4 @@ void Player::hp_returning(int return_hp) {
 void Player::switch_state(const std::string& id) {
     state_machine.switch_state(id);
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

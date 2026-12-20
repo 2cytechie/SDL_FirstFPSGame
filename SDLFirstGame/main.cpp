@@ -170,3 +170,4 @@ int main(int argc, char** argv)
 
     return 0;
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

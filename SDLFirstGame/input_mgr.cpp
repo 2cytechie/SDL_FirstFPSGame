@@ -271,3 +271,4 @@ bool InputManager::held(Action a) const {
 bool InputManager::just(Action a) const {
 	return just_state[(size_t)a];
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

@@ -129,3 +129,4 @@ nlohmann::json Item::to_json() const {
 		{"animation_frame_delta", animation_frame_delta}
 	};
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

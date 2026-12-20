@@ -95,3 +95,4 @@ void GameOverScene::on_exit() {
 	font = nullptr;
 	font_max = nullptr;
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

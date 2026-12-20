@@ -2181,3 +2181,4 @@ bool EditScene::save() {
 	set_status(u8"保存失败: " + out_file_name);
 	return false;
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

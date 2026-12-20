@@ -159,3 +159,4 @@ void MenuScene::update() {
 		(int)cfg.get_char_move_speed(select_player));
 	player_skill.set(buf, font, { window_size.x / 4 * 3, window_size.y / 10 * 7 + 52 }, Text::TextType::Center, SDL_Color{ 30, 30, 70, 255 });
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

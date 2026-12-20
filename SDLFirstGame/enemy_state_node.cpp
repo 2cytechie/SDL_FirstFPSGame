@@ -239,3 +239,4 @@ void EnemyReturnState::on_update(Enemy* enemy, float delta)
 void EnemyReturnState::on_exit(Enemy* enemy){
 
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

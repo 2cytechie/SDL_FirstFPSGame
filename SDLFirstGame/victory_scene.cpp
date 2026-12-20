@@ -94,3 +94,4 @@ void VictoryScene::on_exit() {
 	font_max = nullptr;
 	font_small = nullptr;
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

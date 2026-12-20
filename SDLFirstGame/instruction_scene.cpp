@@ -103,3 +103,4 @@ void InstructionScene::update() {
 	attack_animation->set_size(200 / attack_animation->get_frame_size().y);
 	player_name.set(attack_player_name, font, { window_size.x / 4 * 3 ,window_size.y / 10 * 6 + 30 });
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

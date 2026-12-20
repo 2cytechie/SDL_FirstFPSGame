@@ -350,3 +350,4 @@ void GameConfig::save(const std::string& path) const {
 	if (!out.is_open()) return;
 	out << j.dump(2) << "\n";
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

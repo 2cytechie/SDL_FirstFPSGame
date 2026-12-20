@@ -130,3 +130,4 @@ void CollisionMgr::on_debug_render(Camera& camera) {
 		camera.draw_rect(&rect, color);
 	}
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

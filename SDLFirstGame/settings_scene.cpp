@@ -317,3 +317,4 @@ void SettingsScene::on_render(Camera& camera) {
 		Text::TextType::Center, SDL_Color{ 180, 200, 225, 255 });
 	camera.draw_text(&text_hint);
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

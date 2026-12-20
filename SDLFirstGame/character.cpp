@@ -175,3 +175,4 @@ void Character::set_animation(const std::string& id) {
 	current_animation->set_size(animation_magnification);
 	current_animation->reset();
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

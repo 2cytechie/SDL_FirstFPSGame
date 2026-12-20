@@ -602,3 +602,4 @@ void LevelMgr::render_objective_hud(Camera& camera) {
 	camera.draw_text(&hud_objective);
 }
 
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

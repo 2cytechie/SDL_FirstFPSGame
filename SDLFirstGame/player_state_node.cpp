@@ -202,3 +202,4 @@ void PlayerRunState::on_update(Player* player, float delta)
 void PlayerRunState::on_exit(Player* player) {
 	ResMgr::instance()->stop_channel(1);
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

@@ -279,3 +279,4 @@ void ResMgr::load(SDL_Renderer* renderer)
         }
     }
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split

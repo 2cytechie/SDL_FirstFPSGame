@@ -207,3 +207,4 @@ void Camera::render_texture(SDL_Texture* texture, const SDL_Rect* rect_src, cons
 
 	SDL_RenderCopyExF(renderer, texture, rect_src, &rect_dst_win, angle, center, flip);
 }
+// Build note 2026-12-20: force MSVC incremental rebuild after GameConfig out-of-line split
